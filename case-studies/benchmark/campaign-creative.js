@@ -163,6 +163,118 @@
       objective: "Give participants a response plan to keep after the class, including where to report.",
       role: "Post-event response plan",
       alt: "Series C participant response plan: When fear says send money, pause. Stop the payment, end the call, check another way, bring in someone you trust, and report the incident."
+    },
+    {
+      id: "D01", series: "D", set: "07", file: "d01-facebook-post.jpg", w: 1190, h: 1322,
+      format: "Organic social - Facebook post", audience: "Older adults and families",
+      headline: "A Little Learning. A Lot of Connection.", cta: "Register for the Free Event", stage: "Awareness",
+      objective: "Announce the free Connected with Confidence event at Hingham Public Library on Benchmark's Facebook page.",
+      role: "Event announcement post",
+      alt: "Facebook post announcing Connected with Confidence: A Little Learning. A Lot of Connection. Everyday technology tips, online safety and scam prevention, and a simple introduction to AI. Register for the free event."
+    },
+    {
+      id: "D02", series: "D", set: "07", file: "d02-instagram-post.jpg", w: 1111, h: 1416,
+      format: "Organic social - Instagram post", audience: "Older adults and families",
+      headline: "A Little Learning. A Lot of Connection.", cta: "Register for the free event", stage: "Awareness",
+      objective: "Carry the same event invitation to Benchmark's Instagram followers.",
+      role: "Event announcement post",
+      alt: "Instagram post: A Little Learning. A Lot of Connection. Join us for a free community event to explore simple ways to use technology, stay safe online, and discover AI together."
+    },
+    {
+      id: "D03", series: "D", set: "07", file: "d03-thought-leadership.jpg", w: 1199, h: 1312,
+      format: "Thought leadership - article", audience: "Adult child",
+      headline: "When Is It Time to Consider a Senior Living Community?", cta: "Start the conversation early", stage: "Education",
+      objective: "Give adult children a practical guide to the signs it may be time, building trust before any inquiry.",
+      role: "Thought leadership article",
+      alt: "Article mockup: When Is It Time to Consider a Senior Living Community? A practical guide for adult children, with signs it may be time and key indicators to watch for."
+    },
+    {
+      id: "D04", series: "D", set: "07", file: "d04-email-and-facebook-ad.jpg", w: 1600, h: 828,
+      format: "Email invitation and Facebook ad", audience: "Older adults and families",
+      headline: "Little Things That Bring Us Closer", cta: "Register for the Event", stage: "Awareness",
+      objective: "Invite local older adults and their families to a hands-on technology session; bring a family member or friend.",
+      role: "Event invitation pair",
+      alt: "Sample email invitation, Little Things That Bring Us Closer, beside a sample Facebook ad, A Little Learning. A Lot of Connection. Join a local community event."
+    },
+    {
+      id: "D05", series: "D", set: "07", file: "d05-event-email.jpg", w: 701, h: 617,
+      format: "Email - event blast", audience: "Prospects and families",
+      headline: "Little Things That Bring Us Closer", cta: "Register for the Free Event", stage: "Consideration",
+      objective: "Invite contacts to Connected with Confidence, a free community event hosted by Benchmark Senior Living.",
+      role: "Event email blast",
+      alt: "Event email: You're invited to Connected with Confidence, a free community event. Explore ways to stay connected, everyday uses for AI, and how to recognize common online scams."
+    },
+    {
+      id: "D06", series: "D", set: "08", file: "d06-landing-page-short.jpg", w: 1024, h: 1536,
+      format: "Landing page - mobile", audience: "Older adults and families",
+      headline: "Connected with Confidence: Technology Made Simple", cta: "Reserve Your Spot", stage: "Consideration",
+      objective: "Mobile event page with location, date and time above the fold.",
+      role: "Event registration page",
+      alt: "Mobile landing page: Connected with Confidence, Technology Made Simple. Free AI and Online Safety Workshop at Benchmark at Hingham. Reserve Your Spot."
+    },
+    {
+      id: "D07", series: "D", set: "08", file: "d07-landing-page-form.jpg", w: 1024, h: 1536,
+      format: "Landing page - mobile with form", audience: "Older adults and families",
+      headline: "Connected with Confidence: Technology Made Simple", cta: "Reserve My Spot; Schedule a Tour", stage: "Consideration",
+      objective: "Full registration page: what attendees will learn, event details, a short form, and a tour option.",
+      role: "Event registration page",
+      alt: "Mobile landing page with registration form: what attendees will learn, event details, Reserve My Spot, and Schedule a Tour."
+    },
+    {
+      id: "D08", series: "D", set: "08", file: "d08-social-stories.jpg", w: 1600, h: 900,
+      format: "Social stories - 9:16, three frames", audience: "Older adults and families",
+      headline: "AI doesn't have to be intimidating.", cta: "Reserve Your Spot", stage: "Awareness",
+      objective: "A three-frame story sequence that moves from reassurance to the free workshop offer.",
+      role: "Story and reel sequence",
+      alt: "Three sponsored story frames: AI doesn't have to be intimidating. Learn how to use AI safely in everyday life. Free AI and Online Safety Workshop, Reserve Your Spot."
+    },
+    {
+      id: "D09", series: "D", set: "09", file: "d09-practical-guide.jpg", w: 1199, h: 1312,
+      format: "Class handout - guide", audience: "Class participants",
+      headline: "A Practical Guide to AI", cta: "Start with one tool", stage: "Education",
+      objective: "Explain what AI is, common tools, how to spot something fake, and how to stay safe online.",
+      role: "Class handout",
+      alt: "Handout: A Practical Guide to AI. What is AI, common types of AI, how to spot something fake, easy ways to get started, and staying safe online."
+    },
+    {
+      id: "D10", series: "D", set: "09", file: "d10-reference-guide.jpg", w: 1103, h: 1426,
+      format: "Class handout - reference guide", audience: "Class participants",
+      headline: "Your Everyday AI Reference Guide", cta: "Double-check important information", stage: "Education",
+      objective: "Show who makes common AI tools, define key terms, and match tools to everyday tasks.",
+      role: "Class handout",
+      alt: "Handout: Your Everyday AI Reference Guide. Who's who in AI, AI terms made simple, and which tool might help with everyday tasks."
+    },
+    {
+      id: "D11", series: "D", set: "09", file: "d11-take-home-pamphlet.jpg", w: 1536, h: 1024,
+      format: "Take-home pamphlet", audience: "Families",
+      headline: "Staying Connected Is Just the Beginning.", cta: "Schedule a Tour", stage: "Solution",
+      objective: "Thank attendees, explain care options and the questions to ask, and invite a tour.",
+      role: "Post-event take-home",
+      alt: "Take-home pamphlet: Staying Connected Is Just the Beginning. Thank you for joining us, why families choose Benchmark, questions to ask, and Schedule a Tour."
+    },
+    {
+      id: "D12", series: "D", set: "09", file: "d12-follow-up-email.jpg", w: 700, h: 716,
+      format: "Email - post-event follow-up", audience: "Event attendees",
+      headline: "Thanks for Connecting With Us!", cta: "Download Your Free Guide; Schedule a Tour", stage: "Follow-up",
+      objective: "Keep the conversation going after the event with the AI and Online Safety Guide and a tour invitation.",
+      role: "Post-event follow-up",
+      alt: "Follow-up email: Thanks for Connecting With Us. Download your free AI and Online Safety Guide, and come see us with a scheduled tour."
+    },
+    {
+      id: "D13", series: "D", set: "10", file: "d13-resident-journey-set.jpg", w: 1536, h: 1024,
+      format: "Journey set - six pieces", audience: "Prospective resident",
+      headline: "Creative along the resident journey", cta: "Register; Schedule a Tour", stage: "Education to selection",
+      objective: "Map six pieces to the resident's buying stages: Facebook ad, event invitation, take-home guide, tour invitation, lifestyle and cost guide, and welcome packet.",
+      role: "Journey-mapped creative",
+      alt: "Six resident creatives labeled by stage: Facebook ad, event invitation, take-home guide, tour invitation, lifestyle and cost guide, and welcome packet."
+    },
+    {
+      id: "D14", series: "D", set: "10", file: "d14-adult-child-journey-map.jpg", w: 1600, h: 898,
+      format: "Journey map", audience: "Adult child",
+      headline: "How campaign creatives support the adult child buyer's journey", cta: "Invite, educate, build trust, explore options", stage: "Education to selection",
+      objective: "Map adult-child pieces by stage: Facebook event ad, library poster, email invitation, take-home family pamphlet, family questions checklist, and AI guides.",
+      role: "Journey-mapped creative",
+      alt: "Adult child journey map: Facebook event ad, library or gym poster, email invitation, take-home family pamphlet, family questions checklist, and AI guides, grouped by education, solution and selection."
     }
   ];
 
@@ -172,7 +284,11 @@
     { id: "03", title: "Social content", copy: "Tip and case content that earns attention first: voice cloning, fake faces, a retirement savings case, and the trend in reported losses." },
     { id: "04", title: "Landing pages", copy: "Registration page concepts for each audience. Practical details first, then the form, with a clear note that this is not a sales call." },
     { id: "05", title: "Event flyers and posters", copy: "The local print and digital pieces for partner boards, front desks and hand-offs, in a senior-resident, family, and savings-led version." },
-    { id: "06", title: "Participant materials", copy: "What people take home: a checklist, a family conversation guide, and a scam-response plan that names where to report a loss." }
+    { id: "06", title: "Participant materials", copy: "What people take home: a checklist, a family conversation guide, and a scam-response plan that names where to report a loss." },
+    { id: "07", title: "Event invitations and thought leadership", copy: "Series D, from the team's event program: Facebook and Instagram event posts, an email invitation with a matching Facebook ad, an event email, and an adult-child article on when to consider senior living." },
+    { id: "08", title: "Registration pages and stories", copy: "Two mobile registration pages, one short and one with the form and a tour option, plus a three-frame story sequence for the workshop." },
+    { id: "09", title: "Class handouts and follow-up", copy: "What participants use and keep: a practical guide to AI, an everyday AI reference guide, the take-home family pamphlet, and the post-event follow-up email." },
+    { id: "10", title: "Creative mapped to the journey", copy: "How the pieces line up with each buyer journey: six resident creatives by stage, and the adult-child creative map from education through selection." }
   ];
 
   var INTERVAL = 4000;
@@ -211,7 +327,8 @@
     { id: "all", label: "All", name: "All creatives" },
     { id: "A", label: "Series A", name: "Senior resident" },
     { id: "B", label: "Series B", name: "Adult child" },
-    { id: "C", label: "Series C", name: "Scam lead" }
+    { id: "C", label: "Series C", name: "Scam lead" },
+    { id: "D", label: "Series D", name: "Event program" }
   ];
 
   var filtersEl = document.getElementById("crFilters");

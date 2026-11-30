@@ -320,6 +320,71 @@
       ],
       "destination": "https://www.futureinsites.com/ai-readiness",
       "permanent": false
+    },
+    {
+      "source": "/case-studies/benchmark/research-decision-network",
+      "destination": "/case-studies/benchmark/research#decision-network",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/benchmark/research-price-gate",
+      "destination": "/case-studies/benchmark/research#price-gate",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/benchmark/research-findings",
+      "destination": "/case-studies/benchmark/research#campaign-findings",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/benchmark/journey-framework",
+      "destination": "/case-studies/benchmark/journeys#journey-framework",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/benchmark/journey-price-gate",
+      "destination": "/case-studies/benchmark/journeys#price-gate",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/benchmark/journey-materials",
+      "destination": "/case-studies/benchmark/journeys#materials-assessment",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/benchmark/implementation-pilot",
+      "destination": "/case-studies/benchmark/implementation#pilot",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/benchmark/implementation-operations",
+      "destination": "/case-studies/benchmark/implementation#operations",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/benchmark/implementation-requirements",
+      "destination": "/case-studies/benchmark/implementation#requirements",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/benchmark/appendix-method",
+      "destination": "/case-studies/benchmark/team-references#method",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/benchmark/appendix-materials",
+      "destination": "/case-studies/benchmark/team-references#materials",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/benchmark/appendix-references",
+      "destination": "/case-studies/benchmark/team-references#references",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/benchmark/deliverables",
+      "destination": "/case-studies/benchmark",
+      "permanent": true
     }
   ]
 }

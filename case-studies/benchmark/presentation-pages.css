@@ -12,5 +12,4 @@
 .presentation-band{margin-top:1.5rem;padding:1.6rem;color:#fff;background:#004d7c;border-radius:14px}
 .presentation-band h2{margin-top:0;font-family:Merriweather,Georgia,serif}
 .presentation-band a{color:#cde89d}
-body.research-overview #decision-network,body.research-overview #decision-network~*,body.persona-page #journey-framework,body.persona-page #journey-framework~*,body.roadmap-page #pilot,body.roadmap-page #pilot~*,body.team-page #method,body.team-page #method~*{display:none}
 @media(max-width:850px){.presentation-grid,.presentation-grid.two{grid-template-columns:1fr}}
