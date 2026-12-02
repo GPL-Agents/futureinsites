@@ -543,6 +543,7 @@
     }</style>
   <link rel="stylesheet" href="../css/site-nav.css">
 <script src="../cookie-banner.js"></script>
+  <link rel="canonical" href="https://www.futureinsites.com/blog">
 </head>
 <body>
 
@@ -671,9 +672,10 @@
           const dateStr = date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
           const tags = (p.tags || []).map(t => `<span class="blog-tag">${t}</span>`).join('');
           const imageSrc = p.image
-            ? (p.image.startsWith('../') ? `/${p.image.replace(/^\.\.\//, '')}` : `/blog/${p.image}`)
+            ? (p.image.startsWith('../') ? '/' + p.image.replace(/^\.\.\//, '') : '/blog/' + p.image)
             : '/images/fis.blog.hero.final.png';
-          return `<a href="/blog/${p.slug}.html" class="blog-card">
+          const postHref = '/blog/' + p.slug + '.html';
+          return `<a href="${postHref}" class="blog-card">
             <img class="blog-card-image" src="${imageSrc}" alt="" loading="lazy">
             <div class="blog-card-content">
               <div class="blog-card-date">${dateStr}</div>
