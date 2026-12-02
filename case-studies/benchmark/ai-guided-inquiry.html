@@ -109,46 +109,37 @@
       .journeylegend { grid-template-columns: 1fr; }
       .conversation { padding: 1.25rem; }
     }
-    /* Inquiry design layout: the explanation sits beside the demo. */
+    /* Inquiry design layout: three stages, then the demo with its scores beside it. */
     .heroimage img { height:220px; }
-    .designintro { max-width:900px; margin-bottom:1.5rem; }
-    .designintro h2 { margin-bottom:.8rem; }
+    .designintro { max-width:none; margin-bottom:1.25rem; }
+    .designintro h2 { max-width:none; margin-bottom:.8rem; }
+    .designintro p { max-width:none !important; }
     .designintro p:last-child { margin:0; color:#50615c; font-size:1.05rem; }
-    .designintro a, .architecture a, .scorelabel a { color:#007672; font-weight:600; }
-    .designgrid { display:grid; grid-template-columns:minmax(280px,.8fr) minmax(0,1.6fr); gap:1.25rem; align-items:start; }
-    .explainer { position:sticky; top:1rem; display:grid; gap:.9rem; }
-    .pathcard, .whycard { padding:1rem 1.15rem; border-radius:14px; background:#fff; border:1px solid #ded9cf; }
-    .pathcard.chosen { border-color:#297064; background:#edf6f3; }
-    .pathlabel { display:block; margin-bottom:.3rem; color:#a85c31; text-transform:uppercase; letter-spacing:.12em; font-size:.66rem; font-weight:700; }
-    .pathcard strong { display:block; font-size:1.1rem; }
-    .pathcard p, .whycard p { margin:.35rem 0 0; color:#50615c; font-size:.92rem; }
-    .whycard h3 { margin:0; font-family:"Newsreader",Georgia,serif; font-size:1.35rem; }
-    .stagerail { margin:0; padding:0; list-style:none; display:grid; gap:.5rem; }
-    .stagerail > li { padding:.75rem 1rem; border-radius:12px; border:1px solid #ded9cf; background:#faf8f4; }
-    .stagerail .num { display:block; color:#d5824b; font-size:.68rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
-    .stagerail h3 { margin:.15rem 0 0; font-size:.98rem; }
-    .stagerail .stagebody { display:none; }
-    .stagerail > li.current { background:#fff; border-color:#297064; box-shadow:0 8px 24px rgba(21,52,47,.08); }
-    .stagerail > li.current .stagebody { display:block; }
-    .stagerail p, .stagerail ul { margin:.45rem 0 0; color:#667671; font-size:.84rem; }
-    .stagerail ul { padding-left:1.1rem; } .stagerail ul li { padding:.1rem 0; border:0; background:none; }
-    .simulator .conversation { min-height:420px; padding-top:1.5rem; }
+    .designintro a, .architecture a, .fullview { color:#007672; font-weight:600; }
+    .stagerow { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-bottom:1.5rem; }
+    .stagecard { padding:1.1rem 1.2rem; border:1px solid #ded9cf; border-radius:14px; background:#fff; }
+    .stagecard.current { border-color:#297064; background:#edf6f3; }
+    .stagetag { display:block; margin-bottom:.4rem; color:#a85c31; font-size:.72rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
+    .stagecard h3 { margin-bottom:.4rem; font-size:1.05rem; }
+    .stagecard p { margin:0; color:#5d6d68; font-size:.88rem; }
+    .stepmeta > span { display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; }
+    .pathtag { padding:.15rem .6rem; border-radius:99px; background:#edf6f3; color:#15342f; font-weight:600; }
     .option.selected { border-color:#007672; background:#edf6f3; }
+    .whynote { max-width:680px; margin-top:1.4rem; padding:1rem 1.1rem; border-radius:12px; background:#f8f6f2; border:1px solid #ece6dc; }
+    .whynote strong { display:block; margin-bottom:.25rem; font-size:.85rem; }
+    .whynote p { margin:0; color:#52645e; font-size:.88rem; }
+    .whynote p + p { margin-top:.45rem; }
     .contactgrid { display:grid; grid-template-columns:1fr 1fr; gap:.8rem; max-width:620px; margin-bottom:1.2rem; }
     .contactgrid label { color:#60706b; font-size:.8rem; }
     .contactgrid input { width:100%; margin-top:.25rem; padding:.8rem; border:1px solid #d4cec4; border-radius:9px; font:inherit; }
     .contactgrid .wide { grid-column:1/-1; }
-    .scorestrip { padding:1rem 1.5rem; background:#eef3f1; border-bottom:1px solid #d7dfdc; }
-    .scorestrip .scorelabel { display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:1rem; }
-    .scorestrip .scorelabel a { text-transform:none; letter-spacing:0; font-size:.78rem; }
-    .signals { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; }
-    .scorestrip .signal { margin:0; } .scorestrip .signalhead span:last-child { white-space:nowrap; }
-    .scorestrip .scoretext { min-height:0; margin:.8rem 0 0; padding:.6rem .8rem; }
+    .signalhead span:last-child { white-space:nowrap; }
+    .fullview { display:block; font-size:.8rem; }
     .finalactions { display:flex; gap:.6rem; flex-wrap:wrap; }
     .finalactions .restart { text-decoration:none; display:inline-block; }
     .restart.secondary { color:#15342f !important; background:#fff !important; border:1px solid #bdb7ad !important; }
     .architecture { margin-top:2.5rem; }
-    @media (max-width: 950px) { .designgrid { grid-template-columns:1fr; } .explainer { position:static; } .signals { grid-template-columns:1fr 1fr; } }
+    @media (max-width: 850px) { .stagerow { grid-template-columns:1fr; } }
     @media (max-width: 560px) { .contactgrid { grid-template-columns:1fr; } }
   </style>
   <link rel="stylesheet" href="benchmark-theme.css?v=balanced-heroes">
@@ -176,37 +167,33 @@
     <section class="designintro" aria-labelledby="inquiry-title">
       <p class="eyebrow" style="color:#a85c31">Inquiry design</p>
       <h2 id="inquiry-title">The inquiry, as the buyer experiences it</h2>
-      <p>Try the inquiry as a resident, an adult child, or a professional. Alongside the demo, each step explains what the question does for that person and where it sits in the journey. Your answers carry over to the <a href="lead-scorer.html">Lead Scorer</a>, which shows the same inquiry from Benchmark's sales and CRM side.</p>
+      <p>An inquiry moves through three stages. The demo below is the first one. Try it as a resident, an adult child, or a professional; your answers carry over to the <a href="lead-scorer.html">Lead Scorer</a>, which shows the same inquiry from Benchmark's sales and CRM side.</p>
     </section>
 
-    <div class="designgrid">
-      <aside class="explainer" aria-live="polite">
-        <div class="pathcard" id="pathCard"><span class="pathlabel">Path</span><strong id="pathName">Not chosen yet</strong><p id="pathText">The first answer decides which journey the rest of the inquiry follows.</p></div>
-        <div class="whycard"><span class="pathlabel" id="whyStep">Step 1</span><h3 id="whyTitle">Why this question</h3><p id="whyText"></p></div>
-        <ol class="stagerail" aria-label="Journey stages">
-          <li data-stage="1"><span class="num">01 · Online</span><h3>Earn the next interaction</h3><div class="stagebody"><p>Collect four strong signals before contact details, then ask for email so the conversation can be saved.</p><ul><li>Relationship to resident</li><li>What help is wanted</li><li>Primary trigger</li><li>Move timeline</li></ul></div></li>
-          <li data-stage="2"><span class="num">02 · Human follow-up</span><h3>Resolve sensitive ambiguity</h3><div class="stagebody"><p>A counselor confirms needs instead of asking the visitor to diagnose a care level.</p><ul><li>Decision participants and approval</li><li>Family agreement</li><li>Budget and location fit</li><li>Daily living and memory needs</li></ul></div></li>
-          <li data-stage="3"><span class="num">03 · Behavior</span><h3>Let actions update readiness</h3><div class="stagebody"><p>Observed engagement is often more reliable than another form field.</p><ul><li>Guide downloaded</li><li>Call completed</li><li>Tour requested or completed</li><li>Email response and stated changes</li></ul></div></li>
-        </ol>
-      </aside>
+    <div class="stagerow">
+      <article class="stagecard current"><span class="stagetag">Online inquiry · the demo below</span><h3>Earn the next interaction</h3><p>Collect four strong signals before contact details, then ask for email so the conversation can be saved: relationship to resident, what help is wanted, primary trigger, move timeline.</p></article>
+      <article class="stagecard"><span class="stagetag">Advisor follow-up</span><h3>Resolve sensitive ambiguity</h3><p>A counselor confirms needs instead of asking the visitor to diagnose a care level: decision participants and approval, family agreement, budget and location fit, daily living and memory needs.</p></article>
+      <article class="stagecard"><span class="stagetag">Behavior</span><h3>Let actions update readiness</h3><p>Observed engagement is often more reliable than another form field: guide downloads, completed calls, tour requests or visits, email responses.</p></article>
+    </div>
 
-      <div class="simulator">
-        <div class="simhead"><strong>Benchmark inquiry guide</strong><span>Interactive demonstration, no information is submitted</span></div>
-        <div class="scorestrip">
-          <div class="scorelabel">What Benchmark learns as you answer <a href="lead-scorer.html">See the full Lead Scorer view</a></div>
-          <div class="signals">
-            <div class="signal"><div class="signalhead"><span>Who is searching</span><span id="roleValue">Unknown</span></div><div class="meter"><i id="roleMeter"></i></div></div>
-            <div class="signal"><div class="signalhead"><span>Likelihood to convert</span><span id="readyValue">49, Nurture</span></div><div class="meter"><i id="readyMeter"></i></div></div>
-            <div class="signal"><div class="signalhead"><span>Likely care level</span><span id="careValue">Unknown</span></div><div class="meter"><i id="careMeter"></i></div></div>
-            <div class="signal"><div class="signalhead"><span>Data coverage</span><span id="coverValue">19%</span></div><div class="meter"><i id="coverMeter"></i></div></div>
-          </div>
-          <div class="scoretext" id="scoreText">The model begins neutral. Missing information lowers certainty rather than counting against the lead.</div>
-        </div>
+    <div class="simulator">
+      <div class="simhead"><strong>Benchmark inquiry guide</strong><span>Interactive demonstration, no information is submitted</span></div>
+      <div class="simbody">
         <div class="conversation">
-          <div class="stepmeta"><span id="stepLabel">Step 1 of 7</span><div class="progress" aria-hidden="true"><i id="progressBar"></i></div></div>
+          <div class="stepmeta"><span><span id="stepLabel">Step 1 of 7</span><span class="pathtag" id="pathTag" hidden></span></span><div class="progress" aria-hidden="true"><i id="progressBar"></i></div></div>
           <div id="questionArea"></div>
+          <div class="whynote" aria-live="polite"><strong>Why we ask this</strong><p id="whyText"></p><p id="pathText" hidden></p></div>
           <button class="back" id="backButton" type="button" hidden>Back</button>
         </div>
+        <aside class="scorepanel">
+          <div class="scorelabel">What Benchmark learns</div>
+          <div class="signal"><div class="signalhead"><span>Who is searching</span><span id="roleValue">Unknown</span></div><div class="meter"><i id="roleMeter"></i></div></div>
+          <div class="signal"><div class="signalhead"><span>Likelihood to convert</span><span id="readyValue">49, Nurture</span></div><div class="meter"><i id="readyMeter"></i></div></div>
+          <div class="signal"><div class="signalhead"><span>Likely care level</span><span id="careValue">Unknown</span></div><div class="meter"><i id="careMeter"></i></div></div>
+          <div class="signal"><div class="signalhead"><span>Data coverage</span><span id="coverValue">19%</span></div><div class="meter"><i id="coverMeter"></i></div></div>
+          <div class="scoretext" id="scoreText">The model begins neutral. Missing information lowers certainty rather than counting against the lead.</div>
+          <a class="fullview" href="lead-scorer.html">See all five predictions in the Lead Scorer</a>
+        </aside>
       </div>
     </div>
 
@@ -258,16 +245,16 @@
     ];
 
     function updateExplainer() {
-      const path = PATHS[flow.pathOf(state.values.relationship)];
-      document.getElementById("pathName").textContent = path ? path[0] : "Not chosen yet";
-      document.getElementById("pathText").textContent = path ? path[1] : "The first answer decides which journey the rest of the inquiry follows.";
-      document.getElementById("pathCard").classList.toggle("chosen", Boolean(path));
-      const why = WHY[state.step];
-      document.getElementById("whyStep").textContent = state.step === flow.steps.length - 1 ? "Handoff" : `Step ${state.step + 1}: why this question`;
-      document.getElementById("whyTitle").textContent = why[0];
-      document.getElementById("whyText").textContent = why[1];
-      const stage = state.step === flow.steps.length - 1 ? "2" : "1";
-      document.querySelectorAll(".stagerail > li").forEach(li => li.classList.toggle("current", li.dataset.stage === stage));
+      const key = flow.pathOf(state.values.relationship);
+      const path = PATHS[key];
+      const tag = document.getElementById("pathTag");
+      tag.hidden = !path; tag.textContent = path ? path[0] : "";
+      const last = state.step === flow.steps.length - 1;
+      document.querySelector(".whynote").hidden = last;
+      document.getElementById("whyText").textContent = WHY[state.step][1];
+      const pathText = document.getElementById("pathText");
+      pathText.hidden = !path || state.step === 0;
+      pathText.textContent = path ? "On the " + path[0].toLowerCase() + ": " + path[1].charAt(0).toLowerCase() + path[1].slice(1) : "";
     }
 
     function updateScore() {
