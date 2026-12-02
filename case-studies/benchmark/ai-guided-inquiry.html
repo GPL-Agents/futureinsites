@@ -124,7 +124,9 @@
     .stagecard p { margin:0; color:#5d6d68; font-size:.88rem; }
     .stepmeta > span { display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; }
     .pathtag { padding:.15rem .6rem; border-radius:99px; background:#edf6f3; color:#15342f; font-weight:600; }
-    .option.selected { border-color:#007672; background:#edf6f3; }
+    .option.selected { border-color:#007672; background:#edf6f3; box-shadow:inset 4px 0 0 #007672; }
+    .option.selected small::before { content:"Your answer · "; color:#007672; font-weight:700; }
+    .startover { padding:0; border:0; background:none; color:#007672; font-size:.75rem; font-weight:600; text-decoration:underline; cursor:pointer; }
     .whynote { max-width:680px; margin-top:1.4rem; padding:1rem 1.1rem; border-radius:12px; background:#f8f6f2; border:1px solid #ece6dc; }
     .whynote strong { display:block; margin-bottom:.25rem; font-size:.85rem; }
     .whynote p { margin:0; color:#52645e; font-size:.88rem; }
@@ -180,7 +182,7 @@
       <div class="simhead"><strong>Benchmark inquiry guide</strong><span>Interactive demonstration, no information is submitted</span></div>
       <div class="simbody">
         <div class="conversation">
-          <div class="stepmeta"><span><span id="stepLabel">Step 1 of 7</span><span class="pathtag" id="pathTag" hidden></span></span><div class="progress" aria-hidden="true"><i id="progressBar"></i></div></div>
+          <div class="stepmeta"><span><span id="stepLabel">Step 1 of 7</span><span class="pathtag" id="pathTag" hidden></span><button class="startover" id="startOver" type="button" hidden>Start over</button></span><div class="progress" aria-hidden="true"><i id="progressBar"></i></div></div>
           <div id="questionArea"></div>
           <div class="whynote" aria-live="polite"><strong>Why we ask this</strong><p id="whyText"></p><p id="pathText" hidden></p></div>
           <button class="back" id="backButton" type="button" hidden>Back</button>
@@ -249,6 +251,7 @@
       const path = PATHS[key];
       const tag = document.getElementById("pathTag");
       tag.hidden = !path; tag.textContent = path ? path[0] : "";
+      document.getElementById("startOver").hidden = !path;
       const last = state.step === flow.steps.length - 1;
       document.querySelector(".whynote").hidden = last;
       document.getElementById("whyText").textContent = WHY[state.step][1];
@@ -313,6 +316,7 @@
     }
 
     back.addEventListener("click", () => { flow.back(state); render(); });
+    document.getElementById("startOver").addEventListener("click", () => { state = flow.reset(); render(); });
     render();
   </script>
   <footer class="page-footer">Boston College Carroll School of Management student project for Benchmark Senior Living.</footer>

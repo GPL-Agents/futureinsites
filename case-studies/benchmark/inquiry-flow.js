@@ -11,12 +11,12 @@
   // Each option: [model value, buyer wording, path or meaning]. The Lead Scorer
   // shows the model value; Inquiry Design shows the buyer wording.
   const ROLE = [
-    ["Self", "Self", "Prospective resident path"],
-    ["Spouse or partner", "Spouse or partner", "Prospective resident path"],
-    ["Adult child", "Adult child", "Adult child path"],
-    ["Other family member", "Other family member", "Adult child path"],
-    ["Friend or neighbor", "Friend or neighbor", "Adult child path"],
-    ["Professional (discharge planner, social worker, physician, care manager)", "Professional (discharge planner, social worker, physician, care manager)", "Referral path"]
+    ["Self", "Myself", "Prospective resident path"],
+    ["Spouse or partner", "My spouse or partner", "Prospective resident path"],
+    ["Adult child", "My parent or parents", "Adult child path"],
+    ["Other family member", "Another family member", "Adult child path"],
+    ["Friend or neighbor", "A friend or neighbor", "Adult child path"],
+    ["Professional (discharge planner, social worker, physician, care manager)", "A client or patient (I am a care professional)", "Referral path"]
   ];
   const INTENT = [
     ["Pricing or brochure", "See pricing or get a brochure", "Personalized information"],
