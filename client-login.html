@@ -166,19 +166,19 @@
     .hero {
       position: relative;
       overflow: hidden;
-      padding: calc(64px + 2.5rem) 2rem 4rem;
+      padding: 5.5rem 2rem 6.5rem;
       background:
         radial-gradient(760px 430px at 88% 8%, rgba(45,212,255,0.16), transparent 66%),
         radial-gradient(660px 420px at 4% 94%, rgba(37,99,235,0.10), transparent 68%),
         linear-gradient(180deg, #FBFDFF 0%, #F6F8FC 100%);
     }
     .hero-inner {
-      max-width: 1280px;
+      max-width: 1220px;
       margin: 0 auto;
-    }
-    .hero-heading {
-      max-width: 900px;
-      margin-bottom: 2.25rem;
+      display: grid;
+      grid-template-columns: minmax(0, 0.83fr) minmax(520px, 1.17fr);
+      align-items: end;
+      gap: 4rem;
     }
     .eyebrow {
       display: inline-flex;
@@ -193,36 +193,27 @@
     }
     .eyebrow::before { content: ''; width: 26px; height: 2px; background: linear-gradient(90deg, var(--cyan), var(--accent)); }
     h1 {
-      max-width: 900px;
-      margin-bottom: 0;
+      max-width: 560px;
+      margin-bottom: 1.3rem;
       color: var(--ink);
       font-family: var(--display);
-      font-size: clamp(2.35rem, 3.8vw, 3.6rem);
+      font-size: clamp(2.6rem, 5vw, 4.45rem);
       font-weight: 800;
       line-height: 1.03;
       letter-spacing: -0.05em;
     }
-    .hero-message { align-self: center; max-width: 620px; }
-    .hero-access { max-width: 560px; width: 100%; justify-self: end; }
-    .hero-copy { max-width: 620px; margin: 0; color: #526176; font-size: 1.05rem; line-height: 1.7; }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(360px, 0.82fr);
-      align-items: start;
-      gap: clamp(2.5rem, 7vw, 7rem);
-    }
+    .hero-copy { max-width: 545px; color: #526176; font-size: 1.08rem; line-height: 1.75; }
 
     .access-card {
-      max-width: 560px;
-      margin: 0;
+      max-width: 520px;
+      margin-top: 2rem;
       padding: 1.15rem;
       background: rgba(255,255,255,0.9);
       border: 1px solid rgba(203,213,225,0.9);
       border-radius: 16px;
       box-shadow: 0 18px 45px rgba(15,23,42,0.09);
     }
-    .access-heading { display: block; margin-bottom: 0.75rem; color: #1E293B; font-size: 0.96rem; font-weight: 800; }
+    .access-heading { display: block; margin-bottom: 0.75rem; color: #334155; font-size: 0.78rem; font-weight: 700; }
     .access-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
     .access-field { display: grid; gap: 0.35rem; color: #475569; font-size: 0.69rem; font-weight: 700; }
     .access-field input {
@@ -261,14 +252,11 @@
     .portal-window {
       position: relative;
       overflow: hidden;
-      width: 100%;
-      max-width: 860px;
-      margin: 0;
       background: #F8FAFC;
       border: 1px solid rgba(148,163,184,0.42);
       border-radius: 18px;
       box-shadow: 0 30px 70px rgba(15,23,42,0.19), 0 4px 16px rgba(15,23,42,0.08);
-      transform: none;
+      transform: perspective(1200px) rotateY(-2deg) rotateX(1deg);
     }
     .portal-topbar {
       height: 47px;
@@ -282,8 +270,8 @@
     .portal-brand { display: flex; align-items: center; gap: 0.55rem; font-family: var(--display); font-size: 0.72rem; font-weight: 700; }
     .portal-mark { width: 22px; height: 22px; display: grid; place-items: center; color: var(--white); background: linear-gradient(135deg, var(--cyan), var(--accent)); border-radius: 6px; font-size: 0.67rem; }
     .portal-label { color: #94A3B8; font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase; }
-    .portal-body { height: 330px; min-height: 0; display: grid; grid-template-columns: 150px 1fr; overflow: hidden; }
-    .portal-sidebar { padding: 0.85rem 0.75rem; color: #CBD5E1; background: #111B2E; }
+    .portal-body { min-height: 462px; display: grid; grid-template-columns: 176px 1fr; }
+    .portal-sidebar { padding: 1rem 0.9rem; color: #CBD5E1; background: #111B2E; }
     .client-name { margin-bottom: 0.8rem; color: var(--white); font-size: 0.76rem; font-weight: 700; }
     .status-line { display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.9rem; color: #8EE5B7; font-size: 0.6rem; font-weight: 700; }
     .status-dot { width: 6px; height: 6px; background: #3FD58A; border-radius: 50%; box-shadow: 0 0 0 3px rgba(63,213,138,0.12); }
@@ -296,39 +284,37 @@
     .side-list { display: grid; gap: 0.4rem; list-style: none; }
     .side-list li { position: relative; padding-left: 0.72rem; color: #AEBBD0; font-size: 0.54rem; line-height: 1.35; }
     .side-list li::before { content: ''; position: absolute; left: 0; top: 0.34rem; width: 4px; height: 4px; background: #4F8FFF; border-radius: 50%; }
-    .portal-main { padding: 0.9rem; background: #F8FAFC; }
+    .portal-main { padding: 1.15rem; background: #F8FAFC; }
     .portal-main h2 { margin-bottom: 0.18rem; font-family: var(--display); font-size: 1rem; letter-spacing: -0.025em; }
     .portal-main > p { margin-bottom: 0.9rem; color: var(--muted); font-size: 0.58rem; }
     .knowledge-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
-    .knowledge-card { min-height: 112px; padding: 0.7rem; background: var(--white); border: 1px solid var(--border); border-radius: 10px; }
+    .knowledge-card { min-height: 150px; padding: 0.8rem; background: var(--white); border: 1px solid var(--border); border-radius: 10px; }
     .knowledge-icon { width: 25px; height: 25px; margin-bottom: 0.55rem; display: grid; place-items: center; color: var(--accent); background: #EFF6FF; border-radius: 7px; }
     .knowledge-card h3 { margin-bottom: 0.42rem; font-size: 0.66rem; }
     .knowledge-card ul { display: grid; gap: 0.3rem; list-style: none; }
     .knowledge-card li { display: flex; align-items: center; justify-content: space-between; color: #56657A; font-size: 0.53rem; }
     .knowledge-card li::after { content: '›'; color: #94A3B8; font-size: 0.72rem; }
     .preview-badge {
-      position: static;
-      display: block;
-      width: max-content;
-      margin: 0.7rem auto 0.85rem;
-      padding: 0;
+      position: absolute;
+      right: -0.6rem;
+      bottom: -0.7rem;
+      padding: 0.55rem 0.75rem;
       color: #334155;
-      background: transparent;
-      border: 0;
-      border-radius: 0;
-      box-shadow: none;
+      background: rgba(255,255,255,0.95);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 10px 26px rgba(15,23,42,0.12);
       font-size: 0.66rem;
       font-weight: 600;
     }
 
-    .expect { padding: 5rem 2rem 5.5rem; background: var(--white); }
+    .expect { padding: 5.5rem 2rem; background: var(--white); }
     .section-inner { max-width: 1120px; margin: 0 auto; }
     .section-heading { max-width: 680px; margin: 0 auto 3rem; text-align: center; }
     .section-heading .eyebrow { justify-content: center; }
     .section-heading h2 { margin-bottom: 0.8rem; font-family: var(--display); font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.12; letter-spacing: -0.04em; }
     .section-heading p { color: var(--muted); font-size: 1rem; }
-    .showcase-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: start; gap: clamp(2rem, 5vw, 5rem); }
-    .feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .feature-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
     .feature-card { padding: 1.45rem; background: var(--soft); border: 1px solid #E9EDF4; border-radius: 14px; }
     .feature-number { margin-bottom: 1.2rem; color: var(--accent); font-family: var(--display); font-size: 0.72rem; font-weight: 800; }
     .feature-card h3 { margin-bottom: 0.55rem; font-family: var(--display); font-size: 1rem; line-height: 1.25; }
@@ -393,12 +379,8 @@
     .footer-col ul a:hover { color: #1769E0; }
 
     @media (max-width: 1080px) {
-      .hero-grid { grid-template-columns: 1fr; gap: 1.75rem; }
-      .hero-access { justify-self: start; }
-      .hero-message { order: 1; }
-      .hero-access { order: 2; }
+      .hero-inner { grid-template-columns: 1fr; gap: 3rem; }
       .hero-copy, .access-card { max-width: 620px; }
-      .showcase-grid { grid-template-columns: 1fr; gap: 2rem; }
       .portal-window { max-width: 720px; margin: 0 auto; transform: none; }
       .feature-grid { grid-template-columns: 1fr 1fr; }
       .nav-links { gap: 1rem; }
@@ -430,7 +412,7 @@
       }
       .nav-links > li > a { display: block; padding: 0.72rem 0; border-bottom: 1px solid #F1F5F9; }
       .nav-more-dropdown { display: none; }
-      .hero { padding-top: calc(64px + 2rem); }
+      .hero { padding-top: 5.5rem; }
       .portal-window { max-width: 650px; }
       .access-note-inner { align-items: flex-start; flex-direction: column; }
     }
@@ -441,8 +423,8 @@
       .nav-wordmark-text { width: 168px; }
       .nav-wordmark-tagline { font-size: 0.6rem; }
       .nav-cta { padding: 0.46rem 0.82rem; font-size: 0.74rem; }
-      .hero { padding: calc(64px + 1.5rem) 1rem 3.5rem; }
-      .hero-heading { margin-bottom: 1.8rem; }
+      .hero { padding: 5.25rem 1rem 4.5rem; }
+      .hero-inner { gap: 2.5rem; }
       h1 { font-size: clamp(2.45rem, 13vw, 3.55rem); }
       .access-row { grid-template-columns: 1fr; }
       .access-button { grid-column: auto; }
@@ -453,7 +435,7 @@
       .knowledge-card { min-height: 0; }
       .knowledge-card:nth-child(n+3) { display: none; }
       .preview-badge { right: 0.45rem; bottom: 0.45rem; }
-      .expect { padding: 3.5rem 1rem 4rem; }
+      .expect { padding: 4.2rem 1rem; }
       .feature-grid { grid-template-columns: 1fr; }
       .access-note { padding: 0 1rem 4rem; }
       .access-note-inner { padding: 1.6rem; }
@@ -521,33 +503,86 @@
   <main>
     <section class="hero">
       <div class="hero-inner">
-        <div class="hero-heading">
+        <div>
           <div class="eyebrow">Client Portal</div>
           <h1>Your engagement, all in one place.</h1>
+          <p class="hero-copy">Follow progress, find deliverables, review key documents, and keep the knowledge created during our work together organized and accessible.</p>
+
+          <form class="access-card" id="portal-form" novalidate>
+            <div class="access-heading">Sign in to your client portal</div>
+            <div class="access-row">
+              <label class="access-field" for="workspace">
+                <span>Workspace</span>
+                <input id="workspace" name="workspace" type="text" inputmode="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Your workspace" aria-describedby="access-help form-message" required />
+              </label>
+              <label class="access-field" for="password">
+                <span>Password</span>
+                <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Your password" aria-describedby="access-help form-message" required />
+              </label>
+              <button class="access-button" id="submit-button" type="submit">Sign in</button>
+            </div>
+            <p class="access-help" id="access-help">Use the workspace name and password included in your welcome email.</p>
+            <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+          </form>
         </div>
 
-        <div class="hero-grid">
-          <div class="hero-message">
-            <p class="hero-copy">Follow progress, find deliverables, review key documents, and keep the knowledge created during our work together organized and accessible.</p>
+        <div class="portal-window" aria-label="Example FutureInSites client portal">
+          <div class="portal-topbar">
+            <div class="portal-brand"><span class="portal-mark">F</span>FutureInSites</div>
+            <div class="portal-label">Client Portal</div>
           </div>
-          <div class="hero-access">
-            <form class="access-card" id="portal-form" novalidate>
-              <div class="access-heading">Sign in to your client portal</div>
-              <div class="access-row">
-                <label class="access-field" for="workspace">
-                  <span>Workspace</span>
-                  <input id="workspace" name="workspace" type="text" inputmode="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Your workspace" aria-describedby="access-help form-message" required />
-                </label>
-                <label class="access-field" for="password">
-                  <span>Password</span>
-                  <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Your password" aria-describedby="access-help form-message" required />
-                </label>
-                <button class="access-button" id="submit-button" type="submit">Sign in</button>
+          <div class="portal-body">
+            <aside class="portal-sidebar">
+              <div class="client-name">Your Organization</div>
+              <div class="status-line"><span class="status-dot"></span>Active engagement</div>
+              <div class="phase-pill">Phase: Discovery</div>
+              <div class="side-heading">Current Engagement</div>
+              <div class="side-meta">
+                <div><span>Status</span><strong>In progress</strong></div>
+                <div><span>Next milestone</span><strong>Recommendations review</strong></div>
+                <div><span>Target</span><strong>Upcoming</strong></div>
               </div>
-              <p class="access-help" id="access-help">Use the workspace name and password included in your welcome email.</p>
-              <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
-            </form>
+              <div class="side-heading">Deliverables</div>
+              <ul class="side-list">
+                <li>Discovery findings</li>
+                <li>Recommendations</li>
+                <li>Roadmap</li>
+                <li>Team workshop</li>
+              </ul>
+              <div class="side-heading">Key Documents</div>
+              <ul class="side-list">
+                <li>Meeting notes</li>
+                <li>Working documents</li>
+              </ul>
+            </aside>
+            <section class="portal-main">
+              <h2>Knowledge Base</h2>
+              <p>Everything created through your engagement, organized by workstream.</p>
+              <div class="knowledge-grid">
+                <article class="knowledge-card">
+                  <div class="knowledge-icon" aria-hidden="true">◇</div>
+                  <h3>Strategy</h3>
+                  <ul><li>Discovery</li><li>Current state</li><li>Opportunity assessment</li><li>AI roadmap</li></ul>
+                </article>
+                <article class="knowledge-card">
+                  <div class="knowledge-icon" aria-hidden="true">⌘</div>
+                  <h3>Engineering</h3>
+                  <ul><li>Architecture</li><li>Technical specs</li><li>Integrations</li><li>Testing</li></ul>
+                </article>
+                <article class="knowledge-card">
+                  <div class="knowledge-icon" aria-hidden="true">△</div>
+                  <h3>Adoption</h3>
+                  <ul><li>Training</li><li>User guides</li><li>Governance</li><li>Operating procedures</li></ul>
+                </article>
+                <article class="knowledge-card">
+                  <div class="knowledge-icon" aria-hidden="true">□</div>
+                  <h3>Project</h3>
+                  <ul><li>Meeting notes</li><li>Decision log</li><li>Timeline</li><li>Project documents</li></ul>
+                </article>
+              </div>
+            </section>
           </div>
+          <div class="preview-badge">Example portal view</div>
         </div>
       </div>
     </section>
@@ -559,71 +594,11 @@
           <h2>A clear view of the work we are doing together.</h2>
           <p>Your portal grows with the engagement, giving you a practical place to return to during the project and after it is complete.</p>
         </div>
-        <div class="showcase-grid">
-          <div class="feature-grid">
-            <article class="feature-card"><div class="feature-number">01</div><h3>Progress and next steps</h3><p>See the current phase, upcoming milestones, target dates, and what is moving forward.</p></article>
-            <article class="feature-card"><div class="feature-number">02</div><h3>Deliverables and documents</h3><p>Find presentations, working documents, notes, and final deliverables without searching through email.</p></article>
-            <article class="feature-card"><div class="feature-number">03</div><h3>Shared knowledge base</h3><p>Keep strategy, engineering, adoption, and project materials organized by workstream.</p></article>
-            <article class="feature-card"><div class="feature-number">04</div><h3>A lasting project record</h3><p>Return to recommendations, decisions, training materials, and operating guidance when you need them.</p></article>
-          </div>
-          <div class="portal-window" aria-label="Example FutureInSites client portal">
-            <div class="portal-topbar">
-              <div class="portal-brand"><span class="portal-mark">F</span>FutureInSites</div>
-              <div class="portal-label">Client Portal</div>
-            </div>
-            <div class="portal-body">
-              <aside class="portal-sidebar">
-                <div class="client-name">Your Organization</div>
-                <div class="status-line"><span class="status-dot"></span>Active engagement</div>
-                <div class="phase-pill">Phase: Discovery</div>
-                <div class="side-heading">Current Engagement</div>
-                <div class="side-meta">
-                  <div><span>Status</span><strong>In progress</strong></div>
-                  <div><span>Next milestone</span><strong>Recommendations review</strong></div>
-                  <div><span>Target</span><strong>Upcoming</strong></div>
-                </div>
-                <div class="side-heading">Deliverables</div>
-                <ul class="side-list">
-                  <li>Discovery findings</li>
-                  <li>Recommendations</li>
-                  <li>Roadmap</li>
-                  <li>Team workshop</li>
-                </ul>
-                <div class="side-heading">Key Documents</div>
-                <ul class="side-list">
-                  <li>Meeting notes</li>
-                  <li>Working documents</li>
-                </ul>
-              </aside>
-              <section class="portal-main">
-                <h2>Knowledge Base</h2>
-                <p>Everything created through your engagement, organized by workstream.</p>
-                <div class="knowledge-grid">
-                  <article class="knowledge-card">
-                    <div class="knowledge-icon" aria-hidden="true">◇</div>
-                    <h3>Strategy</h3>
-                    <ul><li>Discovery</li><li>Current state</li><li>Opportunity assessment</li><li>AI roadmap</li></ul>
-                  </article>
-                  <article class="knowledge-card">
-                    <div class="knowledge-icon" aria-hidden="true">⌘</div>
-                    <h3>Engineering</h3>
-                    <ul><li>Architecture</li><li>Technical specs</li><li>Integrations</li><li>Testing</li></ul>
-                  </article>
-                  <article class="knowledge-card">
-                    <div class="knowledge-icon" aria-hidden="true">△</div>
-                    <h3>Adoption</h3>
-                    <ul><li>Training</li><li>User guides</li><li>Governance</li><li>Operating procedures</li></ul>
-                  </article>
-                  <article class="knowledge-card">
-                    <div class="knowledge-icon" aria-hidden="true">□</div>
-                    <h3>Project</h3>
-                    <ul><li>Meeting notes</li><li>Decision log</li><li>Timeline</li><li>Project documents</li></ul>
-                  </article>
-                </div>
-              </section>
-            </div>
-            <div class="preview-badge">Example portal view</div>
-          </div>
+        <div class="feature-grid">
+          <article class="feature-card"><div class="feature-number">01</div><h3>Progress and next steps</h3><p>See the current phase, upcoming milestones, target dates, and what is moving forward.</p></article>
+          <article class="feature-card"><div class="feature-number">02</div><h3>Deliverables and documents</h3><p>Find presentations, working documents, notes, and final deliverables without searching through email.</p></article>
+          <article class="feature-card"><div class="feature-number">03</div><h3>Shared knowledge base</h3><p>Keep strategy, engineering, adoption, and project materials organized by workstream.</p></article>
+          <article class="feature-card"><div class="feature-number">04</div><h3>A lasting project record</h3><p>Return to recommendations, decisions, training materials, and operating guidance when you need them.</p></article>
         </div>
       </div>
     </section>
