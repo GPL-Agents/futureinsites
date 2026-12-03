@@ -166,7 +166,7 @@
     .hero {
       position: relative;
       overflow: hidden;
-      padding: 7.5rem 2rem 5.5rem;
+      padding: clamp(8rem, 10vw, 11rem) 2rem 3.5rem;
       background:
         radial-gradient(760px 430px at 88% 8%, rgba(45,212,255,0.16), transparent 66%),
         radial-gradient(660px 420px at 4% 94%, rgba(37,99,235,0.10), transparent 68%),
@@ -178,7 +178,7 @@
     }
     .hero-heading {
       max-width: 900px;
-      margin-bottom: 2.4rem;
+      margin-bottom: 2rem;
     }
     .eyebrow {
       display: inline-flex;
@@ -197,7 +197,7 @@
       margin-bottom: 1.3rem;
       color: var(--ink);
       font-family: var(--display);
-      font-size: clamp(2.6rem, 5vw, 4.45rem);
+      font-size: clamp(2.4rem, 4.2vw, 4rem);
       font-weight: 800;
       line-height: 1.03;
       letter-spacing: -0.05em;
@@ -206,13 +206,13 @@
 
     .hero-grid {
       display: grid;
-      grid-template-columns: minmax(320px, 0.72fr) minmax(0, 1.28fr);
+      grid-template-columns: minmax(320px, 0.82fr) minmax(0, 1.18fr);
       align-items: start;
-      gap: 3.5rem;
+      gap: 2.75rem;
     }
 
     .access-card {
-      max-width: 520px;
+      max-width: 560px;
       margin: 0;
       padding: 1.15rem;
       background: rgba(255,255,255,0.9);
@@ -259,6 +259,9 @@
     .portal-window {
       position: relative;
       overflow: hidden;
+      width: 100%;
+      max-width: 860px;
+      margin-left: auto;
       background: #F8FAFC;
       border: 1px solid rgba(148,163,184,0.42);
       border-radius: 18px;
@@ -277,8 +280,8 @@
     .portal-brand { display: flex; align-items: center; gap: 0.55rem; font-family: var(--display); font-size: 0.72rem; font-weight: 700; }
     .portal-mark { width: 22px; height: 22px; display: grid; place-items: center; color: var(--white); background: linear-gradient(135deg, var(--cyan), var(--accent)); border-radius: 6px; font-size: 0.67rem; }
     .portal-label { color: #94A3B8; font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase; }
-    .portal-body { min-height: 462px; display: grid; grid-template-columns: 176px 1fr; }
-    .portal-sidebar { padding: 1rem 0.9rem; color: #CBD5E1; background: #111B2E; }
+    .portal-body { min-height: 360px; display: grid; grid-template-columns: 150px 1fr; }
+    .portal-sidebar { padding: 0.85rem 0.75rem; color: #CBD5E1; background: #111B2E; }
     .client-name { margin-bottom: 0.8rem; color: var(--white); font-size: 0.76rem; font-weight: 700; }
     .status-line { display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.9rem; color: #8EE5B7; font-size: 0.6rem; font-weight: 700; }
     .status-dot { width: 6px; height: 6px; background: #3FD58A; border-radius: 50%; box-shadow: 0 0 0 3px rgba(63,213,138,0.12); }
@@ -291,31 +294,32 @@
     .side-list { display: grid; gap: 0.4rem; list-style: none; }
     .side-list li { position: relative; padding-left: 0.72rem; color: #AEBBD0; font-size: 0.54rem; line-height: 1.35; }
     .side-list li::before { content: ''; position: absolute; left: 0; top: 0.34rem; width: 4px; height: 4px; background: #4F8FFF; border-radius: 50%; }
-    .portal-main { padding: 1.15rem; background: #F8FAFC; }
+    .portal-main { padding: 0.9rem; background: #F8FAFC; }
     .portal-main h2 { margin-bottom: 0.18rem; font-family: var(--display); font-size: 1rem; letter-spacing: -0.025em; }
     .portal-main > p { margin-bottom: 0.9rem; color: var(--muted); font-size: 0.58rem; }
     .knowledge-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
-    .knowledge-card { min-height: 150px; padding: 0.8rem; background: var(--white); border: 1px solid var(--border); border-radius: 10px; }
+    .knowledge-card { min-height: 112px; padding: 0.7rem; background: var(--white); border: 1px solid var(--border); border-radius: 10px; }
     .knowledge-icon { width: 25px; height: 25px; margin-bottom: 0.55rem; display: grid; place-items: center; color: var(--accent); background: #EFF6FF; border-radius: 7px; }
     .knowledge-card h3 { margin-bottom: 0.42rem; font-size: 0.66rem; }
     .knowledge-card ul { display: grid; gap: 0.3rem; list-style: none; }
     .knowledge-card li { display: flex; align-items: center; justify-content: space-between; color: #56657A; font-size: 0.53rem; }
     .knowledge-card li::after { content: '›'; color: #94A3B8; font-size: 0.72rem; }
     .preview-badge {
-      position: absolute;
-      right: -0.6rem;
-      bottom: -0.7rem;
-      padding: 0.55rem 0.75rem;
+      position: static;
+      display: block;
+      width: max-content;
+      margin: 0.75rem auto 0.85rem;
+      padding: 0;
       color: #334155;
-      background: rgba(255,255,255,0.95);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      box-shadow: 0 10px 26px rgba(15,23,42,0.12);
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
       font-size: 0.66rem;
       font-weight: 600;
     }
 
-    .expect { padding: 5.5rem 2rem; background: var(--white); }
+    .expect { padding: 3.5rem 2rem 5rem; background: var(--white); }
     .section-inner { max-width: 1120px; margin: 0 auto; }
     .section-heading { max-width: 680px; margin: 0 auto 3rem; text-align: center; }
     .section-heading .eyebrow { justify-content: center; }
