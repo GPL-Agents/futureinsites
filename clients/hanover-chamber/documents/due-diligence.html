@@ -84,8 +84,7 @@
   .fm .tag { display: inline-block; margin-top: 2px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent); }
   .fm .tag.w { color: #B45309; }
   .fm .tag.g { color: #15803D; }
-</style>
-</head>
+</style></head>
 <body>
   <nav>
     <a href="https://futureinsites.com" class="nav-wordmark">
@@ -108,83 +107,312 @@
       <div class="eyebrow">Due Diligence</div>
       <h1>Website Discovery</h1>
       <div class="meta">Prepared for Hanover Chamber of Commerce &middot; December 3, 2026 &middot; FutureInSites</div>
+      <h2>Hanover Chamber Website Discovery</h2>
+      <p><strong>Prepared:</strong> December 3, 2026</p>
+      <p><strong>Scope:</strong> Hanover Chamber of Commerce is the project client and implementation scope. South Shore Chamber of Commerce is reviewed only as a separate reference/example organization because it is affiliated with Hanover and may use the backend platform Hanover should consider moving into.</p>
+      <p><strong>Important operating context:</strong> Hanover's current staff are new to the Chamber and do not currently know where the site is hosted, how it is administered, or which systems support it. They currently depend on South Shore staff for this information. This makes account ownership, administrator access, vendor contracts, and documentation a first-order discovery issue, not merely an implementation detail.</p>
+      <p><strong>Naming:</strong> this product has been renamed several times. The site displays a Personify MC Trade logo. Today the product is MC Trade from MemberClicks, now part of Momentive Software, built on the WebLink chamber system. Where this document says MC Trade, it means that platform.</p>
 
-      <p>Two platforms matter here: <strong>Weebly</strong>, which runs the public website, and <strong>MC Trade</strong>, which runs the member features. We looked at the current site, its page source, the member portal, and MC Trade's public documentation. Everything described here can be checked from outside. Anything that came from a conversation rather than a public source is marked as such.</p>
-
-      <h2>What we found</h2>
+      <h2>Executive summary</h2>
+      <p>The Hanover site appears to separate its public marketing/content layer from a hosted chamber-management platform. The South Shore site is included only as a comparative reference and possible target-platform example:</p>
+      <ul>
+      <li><strong>Hanover public site:</strong> Weebly, using a legacy/customized Chamber WebLink template.</li>
+      <li><strong>South Shore reference site:</strong> WordPress with the Hello Elementor theme and Elementor/Elementor Pro. This is not part of the requested redesign.</li>
+      <li><strong>Separate but apparently related member/data platforms:</strong> Each organization links to its own <code>web.&lt;domain&gt;</code> portal. Both portals expose <code>/atlas/</code> routes and use WebLink/MC Trade technology, but this does not establish that they share a tenant, database, or administrative account.</li>
+      <li><strong>Likely Hanover system of record:</strong> MC Trade from MemberClicks (now part of Momentive Software), built on the WebLink system, hosted by the vendor. Hanover’s public-facing directory, event calendar, registration, member login, member profiles, forms, listings, coupons, and possibly job-board data are likely maintained there rather than in the marketing CMS.</li>
+      <li><strong>Integration feasibility:</strong> A custom modern frontend should be possible without rebuilding the membership database. MC Trade publishes a REST API covering profile information, relationships, affiliations/committees, listings, event settings/registration, and users. API access is controlled per customer and may carry an additional subscription charge. This must be confirmed before committing to architecture.</li>
+      </ul>
+      <p>The safest initial architecture is therefore: custom responsive frontend + small custom content/admin system for Hanover-specific pages, announcements, and blog + server-side integration to MC Trade for directory/events/member actions. Do not connect directly to the vendor database or replicate sensitive member data until the client confirms ownership, API scope, privacy requirements, and synchronization rules.</p>
+      <h2>Evidence and confidence</h2>
+      <p>“Confirmed” below means directly visible in page source, HTTP headers, or vendor documentation. “Likely” is an inference from matching domains, routes, libraries, and linked behavior.</p>
+      <h2>Hanover Chamber of Commerce</h2>
+      <h3>Site overview</h3>
+      <p>Public domain: <a href="https://www.hanovermachamber.com/">hanovermachamber.com</a></p>
+      <p>Member/data portal: <a href="https://web.hanovermachamber.com/">web.hanovermachamber.com</a></p>
+      <p>Organization: Hanover Chamber of Commerce, Hanover, Massachusetts; presented as an affiliate of the South Shore Chamber.</p>
+      <p>The public homepage contains sponsor blocks, Business of the Year and grant recognition, upcoming events, latest news, new members, sponsor content, contact information, and links to the member directory, events, job board, and member-management portal.</p>
+      <h3>Technical findings</h3>
+      <ul>
+      <li>Built on <strong>Weebly</strong>: source contains <code>wsite-*</code> classes, <code>editmysite.com</code> assets, Weebly runtime variables, and <code>templateArtifacts.js</code>.</li>
+      <li>The public site is a hosted page-builder site, not a conventional self-hosted application.</li>
+      <li>It loads WebLink/MC Trade-related external assets from <code>southshoremacoc.wliinc30.com</code>.</li>
+      <li>It links to <code>web.hanovermachamber.com/atlas/directory/all-categories</code> and <code>/atlas/calendar</code>.</li>
+      <li>It displays a legacy <strong>Personify MC Trade</strong> product logo and links to <code>weblinkinternational.com</code>; the branding/link is stale or at least not a dependable current vendor reference.</li>
+      <li>It links to <code>southshoremacoc.mcjobboard.net/jobs</code>, indicating a separate hosted job-board product or subservice.</li>
+      <li>Google Custom Search is present in the page source.</li>
+      <li>Cloudflare is in front of the public domain based on response headers; this does not identify the application host.</li>
+      </ul>
+      <h3>Observable features</h3>
+      <ul>
+      <li>Homepage hero/content sections.</li>
+      <li>Business directory and searchable member listings.</li>
+      <li>Category/quicklink directory navigation.</li>
+      <li>Member profile pages with address, contact, website, map, category, and membership details.</li>
+      <li>Member login and member portal.</li>
+      <li>Online membership application / “Join Today” path.</li>
+      <li>Events calendar and event detail/registration path.</li>
+      <li>News submission form.</li>
+      <li>Latest news / blog-like content.</li>
+      <li>New-member display.</li>
+      <li>Business spotlights and sponsor/advertising placements.</li>
+      <li>Anchor, partner, and associate sponsor sections.</li>
+      <li>Business of the Year recognition.</li>
+      <li>Grant recognition.</li>
+      <li>Job-board link.</li>
+      <li>Contact form and chamber contact information.</li>
+      <li>Social/marketing support described in the sponsorship material, including website banners, email blasts, and social posts.</li>
+      </ul>
+      <h3>Hanover sitemap (current public structure)</h3>
+      <p>Marketing/content pages observed:</p>
+      <ul>
+      <li><code>/</code>,  homepage</li>
+      <li><code>/home.html</code>,  alternate/home content URL still indexed</li>
+      <li><code>/about-us.html</code>,  about the chamber</li>
+      <li><code>/membership.html</code>,  membership benefits and annual investment</li>
+      <li><code>/promotional-opportunities.html</code>,  sponsorship/promotional opportunities</li>
+      <li><code>/submitnews.html</code>,  submit news</li>
+      <li><code>/contacthcoc.html</code>,  contact</li>
+      <li><code>/board-of-directors.html</code>,  executive directors and board</li>
+      <li><code>/our-team1.html</code>,  team/staff page</li>
+      <li><code>/business-of-the-year.html</code>,  Business of the Year</li>
+      <li><code>/events</code>,  event listing/calendar entry point</li>
+      <li><code>/events--news.html</code>,  events and news entry point</li>
+      <li><code>/privacy-policy.html</code>,  verify whether present/needed in current navigation</li>
+      <li><code>/uploads/...</code>,  sponsor PDFs, member spotlights, and other downloadable content</li>
+      </ul>
+      <p>Hosted member/data routes:</p>
+      <ul>
+      <li><code>https://web.hanovermachamber.com/atlas/portal/profile</code>,  member profile/portal entry</li>
+      <li><code>https://web.hanovermachamber.com/atlas/directory/all-categories</code>,  directory</li>
+      <li><code>https://web.hanovermachamber.com/atlas/calendar</code>,  calendar</li>
+      <li><code>https://web.hanovermachamber.com/search</code> and <code>/ssedc/search</code>,  legacy/search directory routes</li>
+      <li><code>https://web.hanovermachamber.com/hanover/Hanover-Chamber-Members</code>,  Hanover member listing</li>
+      <li><code>https://web.hanovermachamber.com/atb/search</code>,  alternate directory route</li>
+      <li><code>https://web.hanovermachamber.com/directory/...</code>,  member detail/contact routes</li>
+      <li><code>https://southshoremacoc.mcjobboard.net/jobs</code>,  job board</li>
+      </ul>
+      <p>The Weebly site has a footer “sitemap” link that resolves to <code>/</code>, so the CMS sitemap link is not useful as a complete crawl source. The list above combines navigation, indexed pages, and linked portal routes; it should be validated against the client’s current content inventory before migration.</p>
+      <h2>South Shore Chamber of Commerce,  reference only</h2>
+      <h3>Site overview</h3>
+      <p>Public domain: <a href="https://www.southshorechamber.org/">southshorechamber.org</a></p>
+      <p>Member/data portal: <a href="https://web.southshorechamber.org/">web.southshorechamber.org</a></p>
+      <p>Organization: South Shore Chamber of Commerce, headquartered in Hingham, Massachusetts, serving 25 communities and affiliated local chambers including Hanover.</p>
+      <p>The public site is reviewed only as an example of a recently redesigned, separate affiliate organization. It is not part of the requested redesign or implementation scope. Its value is that it may reveal the backend platform, data model, and integration pattern that Hanover should consider adopting or aligning with.</p>
+      <h3>Technical findings</h3>
+      <ul>
+      <li><strong>WordPress</strong> is confirmed by <code>/wp-content</code>, <code>/wp-includes</code>, the REST API link, Yoast SEO metadata, and WordPress feed endpoints.</li>
+      <li>Uses the <strong>Hello Elementor</strong> parent theme and a custom child theme: <code>hello-elementor-child</code>.</li>
+      <li>Uses <strong>Elementor</strong> and <strong>Elementor Pro</strong> for page building, navigation, forms, carousels, posts, and responsive styling.</li>
+      <li>The page exposes a public WordPress REST API root and page endpoint, for example <code>/wp-json/</code> and <code>/wp-json/wp/v2/pages/14</code>.</li>
+      <li>Separate <code>web.southshorechamber.org/atlas/...</code> routes are used for member login, directory, events, and forms.</li>
+      <li>The member portal responds as an ASP.NET application and loads WebLink control libraries, Kendo UI, and <code>WC_ViewModelBase.js</code>; response headers expose <code>X-AspNet-Version: 4.0.30319</code>.</li>
+      <li>The public site uses Google Site Kit/analytics-related code, New Relic telemetry in the portal, social links, Vimeo/video content, and a separate hosted job board.</li>
+      <li>The homepage includes a newsletter signup and “submit news” path. The actual email/CRM destination is not identifiable from public markup alone.</li>
+      </ul>
+      <h3>Observable features</h3>
+      <ul>
+      <li>Member login.</li>
+      <li>Member directory.</li>
+      <li>Event calendar and member-event submission/registration.</li>
+      <li>Membership overview, levels, and join flow.</li>
+      <li>About, team, board, contact, region, affiliates, and partners.</li>
+      <li>Affiliate chamber pages and South Shore Young Professionals.</li>
+      <li>Foundation / make-an-impact content.</li>
+      <li>Member resource groups: EAT South Shore, HR Group, Leadership South Shore, and nonprofit group.</li>
+      <li>Business resources and sponsorship opportunities.</li>
+      <li>Blog/news and member news.</li>
+      <li>Submit-news form.</li>
+      <li>Networking opportunities and recurring chamber programs.</li>
+      <li>Newest-member content.</li>
+      <li>Newsletter signup.</li>
+      <li>Job board.</li>
+      <li>Privacy policy and contact forms.</li>
+      <li>Responsive desktop/mobile styles through Elementor and dedicated base desktop/mobile CSS.</li>
+      </ul>
+      <h3>South Shore sitemap (current public structure)</h3>
+      <ul>
+      <li><code>/</code>,  homepage</li>
+      <li><code>/about/</code>,  about landing page</li>
+      <li><code>/about/our-team/</code>,  team</li>
+      <li><code>/about/board-of-directors/</code>,  board</li>
+      <li><code>/about/contact-us/</code>,  contact</li>
+      <li><code>/about/our-partners/</code>,  partners</li>
+      <li><code>/our-region-affiliates/</code>,  regional affiliates</li>
+      <li><code>/our-region-affiliates/rockland-chamber-of-commerce/</code></li>
+      <li><code>/our-region-affiliates/south-shore-young-professionals/</code></li>
+      <li><code>/our-region-affiliates/weymouth-chamber-of-commerce/</code></li>
+      <li><code>/become-a-member/</code>,  membership landing page</li>
+      <li><code>/become-a-member/membership-level-overview/</code></li>
+      <li><code>/member-resources/</code>,  resources landing page</li>
+      <li><code>/member-resources/groups/</code></li>
+      <li><code>/member-resources/groups/eat-south-shore/</code></li>
+      <li><code>/member-resources/groups/hr-group/</code></li>
+      <li><code>/member-resources/groups/leadership-south-shore/</code></li>
+      <li><code>/member-resources/groups/nonprofit-npo-group/</code></li>
+      <li><code>/member-resources/sponsorship-opportunities/</code></li>
+      <li><code>/make-an-impact/foundation/</code></li>
+      <li><code>/news-events/</code>,  news/events landing page</li>
+      <li><code>/news-events/blog/</code>,  blog archive</li>
+      <li><code>/news-events/blog/&lt;post-slug&gt;/</code>,  individual blog posts</li>
+      <li><code>/news-events/networking-opportunities/</code></li>
+      <li><code>/news-events/submit-news/</code></li>
+      <li><code>/privacy-policy/</code></li>
+      </ul>
+      <p>Hosted member/data routes:</p>
+      <ul>
+      <li><code>https://web.southshorechamber.org/atlas/portal/profile</code>,  member login/profile portal</li>
+      <li><code>https://web.southshorechamber.org/atlas/directory/all-categories</code>,  directory</li>
+      <li><code>https://web.southshorechamber.org/atlas/calendar?oe=true</code>,  event calendar</li>
+      <li><code>https://web.southshorechamber.org/atlas/forms/8</code>,  hosted form observed in public source</li>
+      <li><code>https://web.southshorechamber.org/events</code>,  events entry point</li>
+      <li><code>https://web.southshorechamber.org/member-events</code>,  member events link</li>
+      <li><code>https://web.southshorechamber.org/news/...</code>,  legacy news article routes</li>
+      <li><code>https://southshoremacoc.mcjobboard.net/jobs</code>,  job board</li>
+      </ul>
+      <h2>Backend and integration assessment for Hanover</h2>
+      <h3>What is most likely happening</h3>
+      <p>The strongest explanation is that MC Trade/WebLink is Hanover’s chamber-management system, or the platform Hanover is already connected to and should evaluate moving fully into. The South Shore reference site strengthens this hypothesis because it shows the same portal family and platform patterns:</p>
       <ol>
-        <li><strong>Your public website runs on Weebly</strong>, a hosted website builder, using a customized chamber template. It holds the pages, the sponsor logo grids, and the contact and news submission forms.</li>
-        <li><strong>The member features are separate.</strong> The member directory, calendar, event registration and member login live at <em>web.hanovermachamber.com</em>, which runs <strong>MC Trade</strong>, the chamber management platform from MemberClicks (now part of Momentive Software), built on the WebLink system. South Shore's member portal runs the same platform.</li>
-        <li><strong>That split works in your favor.</strong> The public site can be rebuilt without moving or touching member records. The member portal keeps running the way it does today.</li>
-        <li><strong>Someone is still updating the site.</strong> The sponsor logos on the home page carry file dates of February 2026, and they are stored in the site's own Weebly media folder. So someone holds site access today. It is not possible to tell who from outside.</li>
-        <li><strong>The two can be connected.</strong> MC Trade publishes an <strong>API</strong>: a documented way for another website to read the directory and events and to hand off registration, without copying your membership database. Access is granted per customer, and MC Trade may charge for it.</li>
+      <li>Hanover links to its own <code>web.hanovermachamber.com</code> portal, while the separate South Shore organization links to <code>web.southshorechamber.org</code>.</li>
+      <li>Both portal hosts use <code>/atlas/</code> routes.</li>
+      <li>Both portal hosts expose the same WebLink control-library naming and ASP.NET/Kendo UI patterns.</li>
+      <li>Hanover’s public source includes <code>wliinc30</code> assets and a Personify MC Trade logo.</li>
+      <li>Vendor documentation describes MC Trade as the successor/branding around the WebLink chamber platform and publishes a REST API.</li>
       </ol>
-
-      <div class="callout"><strong>The short version:</strong> you do not need a new membership system to get a new website. You need a new site that either links to the existing member pages or connects to them through MC Trade's API.</div>
-
-
-      <h2>Feature by feature</h2>
-      <p>Every feature on the current site, where it actually runs, and what the rebuild means for it.</p>
+      <h3>Data location</h3>
+      <p>The membership, directory, profile, event, and registration data appear to be stored in the vendor-hosted MC Trade/WebLink environment, not in Weebly or WordPress. The vendor’s infrastructure documentation references hosted servers and Microsoft SQL Server connectivity, but the customer’s actual database host, tenant, backup policy, and physical/cloud location are not public. Treat the database as vendor-managed SaaS data unless the contract says otherwise.</p>
+      <p>Direct database access should not be assumed. Even where a database connection is technically referenced in vendor documentation, direct SQL access would be a vendor-admin/security matter and is the wrong default for a new website.</p>
+      <h3>API and integration feasibility</h3>
+      <p>The official <a href="https://atlas.memberclicks.com/hc/en-us/articles/14750097934349-MC-Trade-Public-API">MC Trade Public API documentation</a> says that, once access is granted and authenticated, third-party developers can read and write MC Trade data. The documented scope includes:</p>
+      <ul>
+      <li>general profile information;</li>
+      <li>related profiles and relationships;</li>
+      <li>affiliations and committees;</li>
+      <li>listings;</li>
+      <li>event settings and registration data; and</li>
+      <li>users.</li>
+      </ul>
+      <p>The vendor also documents API-based <a href="https://atlas.memberclicks.com/hc/en-us/articles/14750152306701-Planning-for-Single-Sign-On-SSO-with-MC-Trade-and-another-Software">SSO planning</a>, and notes that SSO/API work may incur an additional annual charge. This supports a custom frontend or middleware approach, but the exact endpoints, OAuth/client credentials, rate limits, write permissions, webhook support, and tenant-specific licensing must be confirmed.</p>
+      <h3>Two implementation approaches</h3>
+      <p>#### 1. Use MC Trade portal pages</p>
+      <p>Link visitors to MC Trade’s hosted pages for the member directory, events, registration, and login.</p>
+      <ul>
+      <li>Less custom development.</li>
+      <li>Existing MC Trade workflows remain in place.</li>
+      <li>Less control over design and user experience.</li>
+      <li>Staff continue managing relevant functions in MC Trade.</li>
+      </ul>
+      <p>#### 2. Use the MC Trade API</p>
+      <p>Use MC Trade as the data source while displaying the directory, events, and other public features within the custom Vercel-hosted Hanover website.</p>
+      <ul>
+      <li>Full control over design and user experience.</li>
+      <li>Custom Hanover admin for blog posts, announcements, pages, and sponsor content.</li>
+      <li>More custom development and maintenance.</li>
+      <li>Requires Hanover-specific API access, credentials, permissions, and possibly additional fees.</li>
+      </ul>
+      <h2>Open questions to clarify with the client and vendor</h2>
+      <h3>Account, ownership, and vendor</h3>
+      <ul>
+      <li>Who holds the MC Trade/WebLink contract and billing account: Hanover, South Shore, or another administrator?</li>
+      <li>Is South Shore acting as Hanover's administrator, fiscal sponsor, technical administrator, or simply a coordinating affiliate?</li>
+      <li>Does South Shore have authority to grant access, approve changes, or request exports on Hanover's behalf?</li>
+      <li>Is Hanover a separate MC Trade tenant, an affiliate within the South Shore tenant, or simply a separate portal configured by the same provider?</li>
+      <li>What is the exact current product name and edition: MC Trade, WebLink, Atlas, or another Personify/Momentive product?</li>
+      <li>Is the South Shore Chamber the site administrator only, or also the data owner and system administrator?</li>
+      <li>Who at Hanover is the legal/account owner for the domain, website, member data, and vendor relationships?</li>
+      <li>Can Hanover receive its own administrator accounts and direct vendor support access going forward?</li>
+      <li>Who owns the domains, DNS, current Weebly account, WordPress hosting, portal account, and downloadable media?</li>
+      <li>What are the vendor’s current support and data-export contacts?</li>
+      </ul>
+      <h3>Immediate access recovery</h3>
+      <ul>
+      <li>Obtain a complete handoff from South Shore covering domains, DNS, hosting, CMS logins, MC Trade/WebLink/Atlas access, job-board access, email/newsletter systems, analytics, forms, and billing contacts.</li>
+      <li>Ask South Shore to identify every system for which Hanover is a sub-account, affiliate, or delegated administrator.</li>
+      <li>Establish at least two Hanover-controlled administrator accounts for each critical service; avoid relying on an individual South Shore staff member's account.</li>
+      <li>Request current contracts, invoices, renewal dates, support contacts, and cancellation/export terms.</li>
+      <li>Confirm whether Hanover can export its member, event, financial, and content data independently if the affiliation or administrative arrangement changes.</li>
+      </ul>
+      <h3>API and technical access</h3>
+      <ul>
+      <li>Is the MC Trade Public API enabled for this account?</li>
+      <li>What is the customer/organization identifier and API base URL?</li>
+      <li>Can the client obtain sandbox credentials for development?</li>
+      <li>Which read/write objects are permitted: members, listings, events, registrations, news, coupons, banner ads, forms, and users?</li>
+      <li>Does the API support webhooks, change timestamps, bulk export, pagination, rate-limit headers, and deletion/status events?</li>
+      <li>Is SSO available, and what identity provider/protocol and subscription charge apply?</li>
+      <li>Are there vendor-supported widgets or web components that should be used instead of custom API calls?</li>
+      <li>Are there restrictions on caching directory data or storing copies outside MC Trade?</li>
+      <li>What is the official supported method for member and event synchronization?</li>
+      </ul>
+      <h3>Current functionality and data</h3>
+      <ul>
+      <li>Which current features are mandatory to retain versus obsolete?</li>
+      <li>What are the actual workflows for membership application, approval, renewal, payment, discounts, and cancellation?</li>
+      <li>Are event registration, payments, attendance, waitlists, cancellations, and confirmations handled in MC Trade?</li>
+      <li>Is the job board still active and who administers it?</li>
+      <li>Which content is managed by Hanover versus South Shore?</li>
+      <li>What is the source of homepage announcements and “Latest News” today?</li>
+      <li>Does Hanover need its own blog, or should selected South Shore news be syndicated?</li>
+      <li>What sponsor inventory, pricing, expiration, and reporting rules must the new admin support?</li>
+      <li>Which member profile fields are public, optional, or confidential?</li>
+      <li>Are there existing email/newsletter systems, such as Mailchimp, and should announcements syndicate to email/social channels?</li>
+      <li>Is historical event/news content required for migration?</li>
+      <li>Are there accessibility, SEO, analytics, cookie-consent, or legal requirements beyond the current privacy page?</li>
+      </ul>
+      <h3>Hosting and operations</h3>
+      <ul>
+      <li>Who will own the new hosting account and production credentials?</li>
+      <li>Is the preference a managed WordPress site, a custom application, or a static frontend with a managed backend?</li>
+      <li>Who will maintain security updates, backups, uptime monitoring, and incident response?</li>
+      <li>What environments are needed: development, staging, and production?</li>
+      <li>Who can approve DNS changes and domain cutover?</li>
+      <li>What is the expected editorial role model: one administrator, several staff users, or separate Hanover/South Shore permissions?</li>
+      </ul>
+      <h2>Platform attribution by feature</h2>
+      <p>Which system actually provides each feature today. MC Trade features are integrated through the API; everything marked Weebly is custom work that has to be rebuilt.</p>
       <table class="fm">
         <thead><tr><th>Feature</th><th>Where it runs today</th><th>What that means</th></tr></thead>
         <tbody>
-          <tr><td>Public pages<br><span class="tag w">Weebly</span></td><td>Home, about, board, team, membership, promotional opportunities, Business of the Year, contact.</td><td>Rebuilt from scratch in the new site. Content carried over.</td></tr>
+          <tr><td>Public pages<br><span class="tag w">Weebly</span></td><td>Home, about, board, team, membership, promotional opportunities, Business of the Year, contact.</td><td>Rebuilt from scratch. Content carried over.</td></tr>
           <tr><td>Sponsor logo sections<br><span class="tag w">Weebly</span></td><td>Anchor, Partner and Associate logo grids are images placed in the page.</td><td>Recreated as page content.</td></tr>
-          <tr><td>Sponsor banner ads<br><span class="tag">MC Trade</span></td><td>Leaderboard and rectangle banners are served by MC Trade banner code loaded on every page.</td><td>Stays with MC Trade. Either keep the banner placements or drop them deliberately.</td></tr>
-          <tr><td>Site search<br><span class="tag g">Google</span></td><td>Google Custom Search, configured for this site.</td><td>Not MC Trade. The new site needs its own search, or the Google setup is repointed.</td></tr>
-          <tr><td>Member directory<br><span class="tag">MC Trade</span></td><td>web.hanovermachamber.com/atlas/directory</td><td>Linked from the new site, or connected through the API.</td></tr>
-          <tr><td>Calendar and events<br><span class="tag">MC Trade</span></td><td>Atlas calendar plus the older WebLink events pages.</td><td>Linked or connected through the API.</td></tr>
+          <tr><td>Sponsor banner ads<br><span class="tag">MC Trade</span></td><td>Leaderboard and rectangle banners are served by MC Trade banner code loaded on every page.</td><td>Stays with MC Trade. Keep the placements or drop them deliberately.</td></tr>
+          <tr><td>Site search<br><span class="tag g">Google</span></td><td>Google Custom Search, configured for this site.</td><td>Not MC Trade. New site needs its own search, or the Google setup is repointed.</td></tr>
+          <tr><td>Member directory<br><span class="tag">MC Trade</span></td><td>web.hanovermachamber.com/atlas/directory</td><td>Linked, or connected through the API.</td></tr>
+          <tr><td>Calendar and events<br><span class="tag">MC Trade</span></td><td>Atlas calendar plus older WebLink events pages.</td><td>Linked or connected through the API.</td></tr>
           <tr><td>News<br><span class="tag">MC Trade</span></td><td>web.hanovermachamber.com/news, WebLink pages.</td><td>Linked or connected. Not Weebly content.</td></tr>
           <tr><td>Coupons<br><span class="tag">MC Trade</span></td><td>web.hanovermachamber.com/coupons, WebLink pages.</td><td>Linked or connected.</td></tr>
           <tr><td>Member login and portal<br><span class="tag">MC Trade</span></td><td>web.hanovermachamber.com/portal, Atlas.</td><td>Stays exactly where it is.</td></tr>
-          <tr><td>Forms<br><span class="tag">MC Trade</span></td><td>Numbered Atlas forms, for example /forms/6.</td><td>Stays, or is rebuilt in the new site if the form is simple.</td></tr>
-          <tr><td>News submission and contact<br><span class="tag w">Weebly</span></td><td>Forms built in the Weebly page editor.</td><td>Rebuilt. The submissions need somewhere to go.</td></tr>
+          <tr><td>Forms<br><span class="tag">MC Trade</span></td><td>Numbered Atlas forms, for example /forms/6.</td><td>Stays, or is rebuilt if the form is simple.</td></tr>
+          <tr><td>News submission and contact<br><span class="tag w">Weebly</span></td><td>Forms built in the Weebly page editor.</td><td>Rebuilt. Submissions need somewhere to go.</td></tr>
           <tr><td>Map<br><span class="tag w">Weebly</span></td><td>Weebly map widget on the contact page.</td><td>Rebuilt with a standard map embed.</td></tr>
-          <tr><td>Job board<br><span class="tag g">Third party</span></td><td>southshoremacoc.mcjobboard.net. South Shore's board, not Hanover's.</td><td>Linked as today. Ownership and continuity unknown.</td></tr>
+          <tr><td>Job board<br><span class="tag g">Third party</span></td><td>southshoremacoc.mcjobboard.net, South Shore's board.</td><td>Linked as today. Ownership and continuity unknown.</td></tr>
           <tr><td>Analytics and spam protection<br><span class="tag g">Google</span></td><td>Google Tag Manager and reCAPTCHA.</td><td>Reinstalled on the new site.</td></tr>
         </tbody>
       </table>
-      <p class="fine">"MC Trade" means the MemberClicks platform behind the member portal. "Weebly" means the current website builder. Nothing in this table is provided by South Shore's WordPress site.</p>
-
-      <h2>Two ways to connect</h2>
-      <div class="paths">
-        <div class="path">
-          <h3>Link to the member pages</h3>
-          <p>The new site links to the existing directory, calendar and login. Least work, launches soonest, and the member experience stays exactly as it is today.</p>
-        </div>
-        <div class="path">
-          <h3>Connect through the API</h3>
-          <p>Directory and events appear inside the new design, and registration hands off to MC Trade. More design control, more build work, and it depends on API access from MC Trade.</p>
-        </div>
-      </div>
-      <p>Our recommendation is to confirm API access in the first week. If it is available, we build the integrated version. If it is not, the site launches with links to the member pages, and the schedule does not change.</p>
-
-      <h2>What we could not confirm from outside</h2>
+      <h2>Proposed discovery deliverables before implementation</h2>
+      <ol>
+      <li>Obtain a written MC Trade/WebLink product and tenant confirmation for Hanover. Ask South Shore only for reference/coordination context; do not assume the organizations share a tenant or database.</li>
+      <li>Request API documentation, sandbox credentials, sample responses, and pricing/permission details.</li>
+      <li>Export a representative Hanover directory and event dataset for field mapping, without copying private data unnecessarily.</li>
+      <li>Inventory all current Hanover URLs, PDFs, images, sponsors, forms, and redirects.</li>
+      <li>Define the source of truth for each Hanover content type: MC Trade, new Hanover admin, job board, or external form/email system. Treat South Shore WordPress as a reference, not as Hanover’s content system.</li>
+      <li>Prototype one Hanover directory search and one event detail/registration flow against the supported integration path.</li>
+      <li>Decide whether Hanover should move more fully into the MC Trade/WebLink/Atlas platform, and whether login/payment/registration remain hosted portal flows or are embedded in the new frontend.</li>
+      </ol>
+      <h2>Sources</h2>
       <ul>
-        <li>Who currently has access to the Weebly site, and who holds the domain, the hosting account and the MC Trade contract.</li>
-        <li>Which MC Trade package the chamber is on, and whether the API is enabled for this account or carries an added fee.</li>
-        <li>The complete list of current pages, documents and images that need to move.</li>
+      <li><a href="https://www.hanovermachamber.com/">Hanover Chamber homepage</a></li>
+      <li><a href="https://www.hanovermachamber.com/membership.html">Hanover membership page</a></li>
+      <li><a href="https://www.hanovermachamber.com/about-us.html">Hanover about page</a></li>
+      <li><a href="https://web.hanovermachamber.com/hanover/Hanover-Chamber-Members">Hanover member directory</a></li>
+      <li><a href="https://www.southshorechamber.org/">South Shore Chamber homepage</a></li>
+      <li><a href="https://www.southshorechamber.org/about/">South Shore about page</a></li>
+      <li><a href="https://www.southshorechamber.org/navigating-the-chamber.html">South Shore navigation/member guidance</a></li>
+      <li><a href="https://atlas.memberclicks.com/hc/en-us/articles/14750097934349-MC-Trade-Public-API">MC Trade Public API</a></li>
+      <li><a href="https://atlas.memberclicks.com/hc/en-us/articles/14750152306701-Planning-for-Single-Sign-On-SSO-with-MC-Trade-and-another-Software">MC Trade SSO planning</a></li>
+      <li><a href="https://atlas.memberclicks.com/hc/en-us/articles/14750256546061-Firewall-and-Port-Requirements">MC Trade firewall/hosting documentation</a></li>
+      <li><a href="https://atlas.memberclicks.com/hc/en-us/articles/48619196966157-Release-Note-26-18-09-29-26">MC Trade release notes describing web components/content tools</a></li>
       </ul>
-
-      <div class="note"><b>Provided by the chamber, not verified publicly:</b> the arrangement with South Shore Chamber, which set up the website and its member features. The handoff of those accounts should be confirmed before build.</div>
-
-      <h2>What we need to start</h2>
-      <ul>
-        <li>Access to the current website and hosting, and control of the domain.</li>
-        <li>MC Trade administrator access, plus MC Trade's confirmation about API access.</li>
-        <li>An agreed list of pages and content to carry over.</li>
-      </ul>
-
-      <div class="sources">
-        <h2>Sources</h2>
-        <ol>
-          <li><a href="https://www.hanovermachamber.com/">Hanover Chamber homepage</a></li>
-          <li><a href="https://web.hanovermachamber.com/atlas/directory/all-categories">Hanover member directory</a></li>
-          <li><a href="https://www.southshorechamber.org/">South Shore Chamber homepage</a></li>
-          <li><a href="https://atlas.memberclicks.com/hc/en-us/articles/14750097934349-MC-Trade-Public-API">MC Trade Public API documentation</a></li>
-          <li><a href="https://atlas.memberclicks.com/hc/en-us/articles/14750152306701-Planning-for-Single-Sign-On-SSO-with-MC-Trade-and-another-Software">MC Trade SSO planning</a></li>
-        </ol>
-      </div>
     </article>
   </main>
 
@@ -192,7 +420,6 @@
     <span>FutureInSites &middot; futureinsites.com</span>
     <span>Confidential &middot; prepared for Hanover Chamber of Commerce</span>
   </footer>
-
   <script>
     if (window.CLIENT && window.CLIENT.applyBranding) window.CLIENT.applyBranding();
   </script>
