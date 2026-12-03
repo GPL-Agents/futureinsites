@@ -166,19 +166,19 @@
     .hero {
       position: relative;
       overflow: hidden;
-      padding: 2.4rem 2rem 5rem;
+      padding: 3.4rem 2rem 5.5rem;
       background:
         radial-gradient(760px 430px at 88% 8%, rgba(45,212,255,0.16), transparent 66%),
         radial-gradient(660px 420px at 4% 94%, rgba(37,99,235,0.10), transparent 68%),
         linear-gradient(180deg, #FBFDFF 0%, #F6F8FC 100%);
     }
     .hero-inner {
-      max-width: 1220px;
+      max-width: 1280px;
       margin: 0 auto;
-      display: grid;
-      grid-template-columns: minmax(0, 0.83fr) minmax(520px, 1.17fr);
-      align-items: start;
-      gap: 4rem;
+    }
+    .hero-heading {
+      max-width: 900px;
+      margin-bottom: 2.4rem;
     }
     .eyebrow {
       display: inline-flex;
@@ -193,7 +193,7 @@
     }
     .eyebrow::before { content: ''; width: 26px; height: 2px; background: linear-gradient(90deg, var(--cyan), var(--accent)); }
     h1 {
-      max-width: 560px;
+      max-width: 900px;
       margin-bottom: 1.3rem;
       color: var(--ink);
       font-family: var(--display);
@@ -202,11 +202,18 @@
       line-height: 1.03;
       letter-spacing: -0.05em;
     }
-    .hero-copy { max-width: 545px; color: #526176; font-size: 1.08rem; line-height: 1.75; }
+    .hero-copy { max-width: 700px; color: #526176; font-size: 1.08rem; line-height: 1.75; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(320px, 0.72fr) minmax(0, 1.28fr);
+      align-items: start;
+      gap: 3.5rem;
+    }
 
     .access-card {
       max-width: 520px;
-      margin: 0 0 1.8rem;
+      margin: 0;
       padding: 1.15rem;
       background: rgba(255,255,255,0.9);
       border: 1px solid rgba(203,213,225,0.9);
@@ -256,7 +263,7 @@
       border: 1px solid rgba(148,163,184,0.42);
       border-radius: 18px;
       box-shadow: 0 30px 70px rgba(15,23,42,0.19), 0 4px 16px rgba(15,23,42,0.08);
-      transform: perspective(1200px) rotateY(-2deg) rotateX(1deg);
+      transform: none;
     }
     .portal-topbar {
       height: 47px;
@@ -379,7 +386,7 @@
     .footer-col ul a:hover { color: #1769E0; }
 
     @media (max-width: 1080px) {
-      .hero-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .hero-grid { grid-template-columns: 1fr; gap: 2.25rem; }
       .hero-copy, .access-card { max-width: 620px; }
       .portal-window { max-width: 720px; margin: 0 auto; transform: none; }
       .feature-grid { grid-template-columns: 1fr 1fr; }
@@ -412,7 +419,7 @@
       }
       .nav-links > li > a { display: block; padding: 0.72rem 0; border-bottom: 1px solid #F1F5F9; }
       .nav-more-dropdown { display: none; }
-      .hero { padding-top: 5.5rem; }
+      .hero { padding-top: 3rem; }
       .portal-window { max-width: 650px; }
       .access-note-inner { align-items: flex-start; flex-direction: column; }
     }
@@ -423,8 +430,8 @@
       .nav-wordmark-text { width: 168px; }
       .nav-wordmark-tagline { font-size: 0.6rem; }
       .nav-cta { padding: 0.46rem 0.82rem; font-size: 0.74rem; }
-      .hero { padding: 5.25rem 1rem 4.5rem; }
-      .hero-inner { gap: 2.5rem; }
+      .hero { padding: 2.5rem 1rem 4.5rem; }
+      .hero-heading { margin-bottom: 1.8rem; }
       h1 { font-size: clamp(2.45rem, 13vw, 3.55rem); }
       .access-row { grid-template-columns: 1fr; }
       .access-button { grid-column: auto; }
@@ -503,7 +510,13 @@
   <main>
     <section class="hero">
       <div class="hero-inner">
-        <div class="hero-copy-block">
+        <div class="hero-heading">
+          <div class="eyebrow">Client Portal</div>
+          <h1>Your engagement, all in one place.</h1>
+          <p class="hero-copy">Follow progress, find deliverables, review key documents, and keep the knowledge created during our work together organized and accessible.</p>
+        </div>
+
+        <div class="hero-grid">
           <form class="access-card" id="portal-form" novalidate>
             <div class="access-heading">Sign in to your client portal</div>
             <div class="access-row">
@@ -520,12 +533,7 @@
             <p class="access-help" id="access-help">Use the workspace name and password included in your welcome email.</p>
             <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
           </form>
-          <div class="eyebrow">Client Portal</div>
-          <h1>Your engagement, all in one place.</h1>
-          <p class="hero-copy">Follow progress, find deliverables, review key documents, and keep the knowledge created during our work together organized and accessible.</p>
-        </div>
-
-        <div class="portal-window" aria-label="Example FutureInSites client portal">
+          <div class="portal-window" aria-label="Example FutureInSites client portal">
           <div class="portal-topbar">
             <div class="portal-brand"><span class="portal-mark">F</span>FutureInSites</div>
             <div class="portal-label">Client Portal</div>
@@ -582,6 +590,7 @@
             </section>
           </div>
           <div class="preview-badge">Example portal view</div>
+          </div>
         </div>
       </div>
     </section>
