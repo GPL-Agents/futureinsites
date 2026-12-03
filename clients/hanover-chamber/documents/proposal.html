@@ -87,6 +87,9 @@
   .cols2 h2 { margin-top: 1.2rem; }
   .cols2 h2:first-child { margin-top: 0; }
 
+  .dgroup { margin-bottom: 0.9rem; }
+  .dlabel { margin: 0 0 0.35rem; color: var(--accent); font-size: 0.7rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; }
+  .dgroup ul { margin-bottom: 0; }
   .weeks { display: grid; gap: 0.45rem; margin: 0.6rem 0 0.2rem; }
   .week { display: flex; align-items: baseline; gap: 0.6rem; }
   .week .n { color: var(--accent); font-family: var(--display); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; width: 3.2rem; flex-shrink: 0; }
@@ -138,25 +141,28 @@
       <div class="cols2">
         <div>
           <h2>Scope of work</h2>
-          <ul>
-            <li>Redesign and build the public site for desktop and mobile.</li>
-            <li>Build a secure content admin for Chamber staff.</li>
-            <li>Confirm and implement the MC Trade approach during discovery.</li>
-            <li>Migrate agreed content, set up redirects, and configure on-page SEO.</li>
-          </ul>
-
-          <h2>Deliverables</h2>
-          <ul>
-            <li>A responsive website for desktop and mobile, tested and live at launch.</li>
-            <li>Staff tools to edit pages, posts, and announcements, and to upload images and documents.</li>
-            <li>Continued access to the member directory, calendar, registration, and login.</li>
-            <li>Staff training and launch support.</li>
-          </ul>
+          <div class="dgroup">
+            <div class="dlabel">Custom build</div>
+            <ul>
+              <li>Redesign and build the public site for desktop and mobile.</li>
+              <li>Build a secure admin for staff to edit pages, posts, and announcements, and upload images and documents.</li>
+              <li>Migrate agreed content with redirects, set up site search, and rebuild the contact and news submission forms.</li>
+              <li>Train staff and support launch.</li>
+            </ul>
+          </div>
+          <div class="dgroup">
+            <div class="dlabel">MC Trade integration</div>
+            <ul>
+              <li>Confirm the MC Trade approach during discovery, then implement it.</li>
+              <li>Connect the directory, events, news, and coupons through the MC Trade API, styled to match the new site.</li>
+              <li>Member login and portal stay with MC Trade.</li>
+            </ul>
+          </div>
         </div>
 
         <div>
           <h2>Schedule</h2>
-          <p style="margin-bottom:0.5rem;">Target launch within four weeks of approval and access.</p>
+          <p style="margin-bottom:0.5rem;">Estimated timeline: four weeks from approval and access.</p>
           <div class="weeks">
             <div class="week"><span class="n">Week 1</span><span class="t">Discovery and design direction</span></div>
             <div class="week"><span class="n">Week 2</span><span class="t">Design and development</span></div>
@@ -167,7 +173,6 @@
           <div class="fee-box">
             <div class="label">Project fee</div>
             <div class="amount">$2,500</div>
-            <p class="note">Hosting, domain, and MC Trade or other third-party fees are separate, including any added MC Trade charges.</p>
           </div>
         </div>
       </div>
