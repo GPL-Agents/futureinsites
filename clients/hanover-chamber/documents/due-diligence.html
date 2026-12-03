@@ -77,6 +77,13 @@
     .doc { border: 0; box-shadow: none; padding: 0; }
     main { padding: 0; max-width: none; }
   }
+  .fm { width: 100%; border-collapse: collapse; margin: 0.8rem 0 0.4rem; font-size: 0.88rem; }
+  .fm th { text-align: left; font-family: var(--display); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--border); padding: 0 0.6rem 0.5rem 0; }
+  .fm td { padding: 0.55rem 0.6rem 0.55rem 0; border-bottom: 1px solid var(--border); vertical-align: top; color: #334155; }
+  .fm td:first-child { font-weight: 600; color: var(--dark); width: 34%; }
+  .fm .tag { display: inline-block; margin-top: 2px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent); }
+  .fm .tag.w { color: #B45309; }
+  .fm .tag.g { color: #15803D; }
 </style>
 </head>
 <body>
@@ -106,7 +113,7 @@
 
       <h2>What we found</h2>
       <ol>
-        <li><strong>Your public website runs on Weebly</strong>, a hosted website builder, using a customized chamber template. It handles pages, news, sponsor blocks and event listings.</li>
+        <li><strong>Your public website runs on Weebly</strong>, a hosted website builder, using a customized chamber template. It holds the pages, the sponsor logo grids, and the contact and news submission forms.</li>
         <li><strong>The member features are separate.</strong> The member directory, calendar, event registration and member login live at <em>web.hanovermachamber.com</em>, which runs <strong>MC Trade</strong>, the chamber management platform from MemberClicks (now part of Momentive Software), built on the WebLink system. South Shore's member portal runs the same platform.</li>
         <li><strong>That split works in your favor.</strong> The public site can be rebuilt without moving or touching member records. The member portal keeps running the way it does today.</li>
         <li><strong>Someone is still updating the site.</strong> The sponsor logos on the home page carry file dates of February 2026, and they are stored in the site's own Weebly media folder. So someone holds site access today. It is not possible to tell who from outside.</li>
@@ -114,6 +121,30 @@
       </ol>
 
       <div class="callout"><strong>The short version:</strong> you do not need a new membership system to get a new website. You need a new site that either links to the existing member pages or connects to them through MC Trade's API.</div>
+
+
+      <h2>Feature by feature</h2>
+      <p>Every feature on the current site, where it actually runs, and what the rebuild means for it.</p>
+      <table class="fm">
+        <thead><tr><th>Feature</th><th>Where it runs today</th><th>What that means</th></tr></thead>
+        <tbody>
+          <tr><td>Public pages<br><span class="tag w">Weebly</span></td><td>Home, about, board, team, membership, promotional opportunities, Business of the Year, contact.</td><td>Rebuilt from scratch in the new site. Content carried over.</td></tr>
+          <tr><td>Sponsor logo sections<br><span class="tag w">Weebly</span></td><td>Anchor, Partner and Associate logo grids are images placed in the page.</td><td>Recreated as page content.</td></tr>
+          <tr><td>Sponsor banner ads<br><span class="tag">MC Trade</span></td><td>Leaderboard and rectangle banners are served by MC Trade banner code loaded on every page.</td><td>Stays with MC Trade. Either keep the banner placements or drop them deliberately.</td></tr>
+          <tr><td>Site search<br><span class="tag g">Google</span></td><td>Google Custom Search, configured for this site.</td><td>Not MC Trade. The new site needs its own search, or the Google setup is repointed.</td></tr>
+          <tr><td>Member directory<br><span class="tag">MC Trade</span></td><td>web.hanovermachamber.com/atlas/directory</td><td>Linked from the new site, or connected through the API.</td></tr>
+          <tr><td>Calendar and events<br><span class="tag">MC Trade</span></td><td>Atlas calendar plus the older WebLink events pages.</td><td>Linked or connected through the API.</td></tr>
+          <tr><td>News<br><span class="tag">MC Trade</span></td><td>web.hanovermachamber.com/news, WebLink pages.</td><td>Linked or connected. Not Weebly content.</td></tr>
+          <tr><td>Coupons<br><span class="tag">MC Trade</span></td><td>web.hanovermachamber.com/coupons, WebLink pages.</td><td>Linked or connected.</td></tr>
+          <tr><td>Member login and portal<br><span class="tag">MC Trade</span></td><td>web.hanovermachamber.com/portal, Atlas.</td><td>Stays exactly where it is.</td></tr>
+          <tr><td>Forms<br><span class="tag">MC Trade</span></td><td>Numbered Atlas forms, for example /forms/6.</td><td>Stays, or is rebuilt in the new site if the form is simple.</td></tr>
+          <tr><td>News submission and contact<br><span class="tag w">Weebly</span></td><td>Forms built in the Weebly page editor.</td><td>Rebuilt. The submissions need somewhere to go.</td></tr>
+          <tr><td>Map<br><span class="tag w">Weebly</span></td><td>Weebly map widget on the contact page.</td><td>Rebuilt with a standard map embed.</td></tr>
+          <tr><td>Job board<br><span class="tag g">Third party</span></td><td>southshoremacoc.mcjobboard.net. South Shore's board, not Hanover's.</td><td>Linked as today. Ownership and continuity unknown.</td></tr>
+          <tr><td>Analytics and spam protection<br><span class="tag g">Google</span></td><td>Google Tag Manager and reCAPTCHA.</td><td>Reinstalled on the new site.</td></tr>
+        </tbody>
+      </table>
+      <p class="fine">"MC Trade" means the MemberClicks platform behind the member portal. "Weebly" means the current website builder. Nothing in this table is provided by South Shore's WordPress site.</p>
 
       <h2>Two ways to connect</h2>
       <div class="paths">
