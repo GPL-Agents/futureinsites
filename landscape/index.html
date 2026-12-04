@@ -1924,29 +1924,27 @@
     <!-- SECTION BREAK -->
     <hr style="border:none; border-top:1px solid var(--border); margin:0 0 2.2rem 0;">
 
-    <!-- CATEGORY FILTER (sits just above the search box) -->
-    <div class="cat-nav" style="position:static; padding:0.6rem 0; margin-bottom:0.6rem; background:transparent; backdrop-filter:none; border-bottom:none;">
-      <div class="cat-nav-inner">
-        <a href="#frontier">Frontier Models</a>
-        <a href="#open-source">Open-Source &amp; Specialists</a>
-        <a href="#cloud">Cloud AI Platforms</a>
-        <a href="#compute">Compute &amp; Infrastructure</a>
-        <a href="#data">Data, Vector &amp; ML Ops</a>
-        <a href="#enterprise">Enterprise Platforms</a>
-        <a href="#dev">Developer &amp; Coding</a>
-        <a href="#agents">Agents &amp; Automation</a>
-        <a href="#search">Search &amp; Knowledge</a>
-        <a href="#media">Image, Video &amp; Audio</a>
-        <a href="#productivity">Productivity</a>
-        <a href="#cx">Sales, Marketing &amp; CX</a>
-        <a href="#vertical">Vertical AI</a>
-        <a href="#robotics">Robotics &amp; Embodied AI</a>
-      </div>
-    </div>
-
     <!-- VENDOR SEARCH -->
-    <div class="vendor-search" style="margin-bottom:2.2rem;">
-      <input type="search" id="vendor-search-input" placeholder="Search vendors by name, domain, or capability..." aria-label="Search AI vendors">
+    <div class="vendor-search" style="margin-bottom:2.2rem; max-width:920px; display:flex; gap:0.7rem; align-items:center;">
+        <select id="category-filter" aria-label="Filter by category" style="flex:0 0 auto; min-width:190px; padding:0.78rem 1rem; font-size:0.95rem; border:2px solid var(--cyan); border-radius:100px; background:var(--bg); color:var(--dark); font-family:inherit;">
+        <option value="">All categories</option>
+        <option value="#frontier">Frontier Models</option>
+        <option value="#open-source">Open-Source &amp; Specialists</option>
+        <option value="#cloud">Cloud AI Platforms</option>
+        <option value="#compute">Compute &amp; Infrastructure</option>
+        <option value="#data">Data, Vector &amp; ML Ops</option>
+        <option value="#enterprise">Enterprise Platforms</option>
+        <option value="#dev">Developer &amp; Coding</option>
+        <option value="#agents">Agents &amp; Automation</option>
+        <option value="#search">Search &amp; Knowledge</option>
+        <option value="#media">Image, Video &amp; Audio</option>
+        <option value="#productivity">Productivity</option>
+        <option value="#cx">Sales, Marketing &amp; CX</option>
+        <option value="#vertical">Vertical AI</option>
+        <option value="#robotics">Robotics &amp; Embodied AI</option>
+        </select>
+
+      <input type="search" id="vendor-search-input" style="flex:1; width:auto;" placeholder="Search vendors by name, domain, or capability..." aria-label="Search AI vendors">
     </div>
     <p class="vendor-search-empty" id="vendor-search-empty">No vendors match your search. Try a different term, or <a href="#fis-submit-modal" style="color:var(--accent);" data-open-submit>submit one we should add</a>.</p>
   </div>
@@ -4657,5 +4655,20 @@
       if (!inside) groups.forEach(function (group) { group.classList.remove('open'); });
     });
   })();
-  </script></body>
+  </script>
+<script>
+(function () {
+  var sel = document.getElementById('category-filter');
+  if (!sel) return;
+  sel.addEventListener('change', function () {
+    if (!this.value) return;
+    var t = document.querySelector(this.value);
+    if (t) { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); history.replaceState(null, '', this.value); }
+  });
+  var input = document.getElementById('vendor-search-input');
+  if (input) input.addEventListener('input', function () { if (this.value) sel.value = ''; });
+})();
+</script>
+
+</body>
 </html>
