@@ -963,6 +963,12 @@
 
   
 
+
+  
+
+
+  
+
     /* ─── ARCHIVE STRIP ─── */
     .arch-strip {
       background: var(--dark2);
@@ -1817,7 +1823,7 @@
   <div class="intro-strip">
     <div class="intro-strip-inner">
       <div class="intro-stat">
-        <span class="num">305+</span>
+        <span class="num">316+</span>
         <span class="lbl">Vendors Indexed</span>
       </div>
       <div class="intro-stat">
@@ -1836,11 +1842,12 @@
       <div class="arch-current">
         <span class="arch-dot"></span>
         <span class="arch-label">Current Edition</span>
-        <span class="arch-version"><a href="../archive/landscape/2026-11/ai-vendor-landscape.html" class="arch-version-link">November 2026</a></span>
+        <span class="arch-version"><a href="../archive/landscape/2026-12/ai-vendor-landscape.html" class="arch-version-link">December 2026</a></span>
       </div>
       <details class="arch-past-dd">
-        <summary class="arch-past-summary">Past editions (4)</summary>
-        <div class="arch-dd-menu"><a href="../archive/landscape/2026-10/ai-vendor-landscape.html">October 2026</a>
+        <summary class="arch-past-summary">Past editions (5)</summary>
+        <div class="arch-dd-menu"><a href="../archive/landscape/2026-11/ai-vendor-landscape.html">November 2026</a>
+              <a href="../archive/landscape/2026-10/ai-vendor-landscape.html">October 2026</a>
               <a href="../archive/landscape/2026-09/ai-vendor-landscape.html">September 2026</a>
               <a href="../archive/landscape/2026-08/ai-vendor-landscape.html">August 2026</a>
               <a href="../archive/landscape/2026-07/ai-vendor-landscape.html">July 2026</a></div>
@@ -1888,10 +1895,16 @@
   
 
 
+  
+
+
+  
+
+
   <!-- LANDSCAPE THUMBNAIL + CTAs + METHODOLOGY -->
   <div style="max-width:1200px; margin:0 auto; padding:1rem 2rem 0;">
     <a href="ai-vendor-landscape-full.html" style="display:block; border-radius:8px; overflow:hidden; border:1px solid var(--border); text-decoration:none;">
-      <img src="../images/landscape-ai-thumb.png?v=20261101" alt="AI Tech Landscape November 2026: treemap of 305 vendors across 14 categories, sized by company-wide valuation" style="display:block; width:100%; height:auto;">
+      <img src="../images/landscape-ai-thumb.png?v=20261201" alt="AI Tech Landscape December 2026: treemap of 316 vendors across 14 categories, sized by company-wide valuation" style="display:block; width:100%; height:auto;">
     </a>
     <div class="landscape-cta-row" style="display:flex; gap:1.25rem; align-items:stretch; margin-top:1.1rem; flex-wrap:wrap;">
       <div style="display:flex; flex-direction:column; gap:0.6rem; flex:0 0 auto; min-width:220px;">
@@ -1911,29 +1924,27 @@
     <!-- SECTION BREAK -->
     <hr style="border:none; border-top:1px solid var(--border); margin:0 0 2.2rem 0;">
 
-    <!-- CATEGORY FILTER (sits just above the search box) -->
-    <div class="cat-nav" style="position:static; padding:0.6rem 0; margin-bottom:0.6rem; background:transparent; backdrop-filter:none; border-bottom:none;">
-      <div class="cat-nav-inner">
-        <a href="#frontier">Frontier Models</a>
-        <a href="#open-source">Open-Source &amp; Specialists</a>
-        <a href="#cloud">Cloud AI Platforms</a>
-        <a href="#compute">Compute &amp; Infrastructure</a>
-        <a href="#data">Data, Vector &amp; ML Ops</a>
-        <a href="#enterprise">Enterprise Platforms</a>
-        <a href="#dev">Developer &amp; Coding</a>
-        <a href="#agents">Agents &amp; Automation</a>
-        <a href="#search">Search &amp; Knowledge</a>
-        <a href="#media">Image, Video &amp; Audio</a>
-        <a href="#productivity">Productivity</a>
-        <a href="#cx">Sales, Marketing &amp; CX</a>
-        <a href="#vertical">Vertical AI</a>
-        <a href="#robotics">Robotics &amp; Embodied AI</a>
-      </div>
-    </div>
-
     <!-- VENDOR SEARCH -->
-    <div class="vendor-search" style="margin-bottom:2.2rem;">
-      <input type="search" id="vendor-search-input" placeholder="Search vendors by name, domain, or capability..." aria-label="Search AI vendors">
+    <div class="vendor-search" style="margin-bottom:2.2rem; max-width:920px; display:flex; gap:0.7rem; align-items:center;">
+        <select id="category-filter" aria-label="Filter by category" style="flex:0 0 auto; min-width:190px; padding:0.78rem 1rem; font-size:0.95rem; border:2px solid var(--cyan); border-radius:100px; background:var(--bg); color:var(--dark); font-family:inherit;">
+        <option value="">All categories</option>
+        <option value="#frontier">Frontier Models</option>
+        <option value="#open-source">Open-Source &amp; Specialists</option>
+        <option value="#cloud">Cloud AI Platforms</option>
+        <option value="#compute">Compute &amp; Infrastructure</option>
+        <option value="#data">Data, Vector &amp; ML Ops</option>
+        <option value="#enterprise">Enterprise Platforms</option>
+        <option value="#dev">Developer &amp; Coding</option>
+        <option value="#agents">Agents &amp; Automation</option>
+        <option value="#search">Search &amp; Knowledge</option>
+        <option value="#media">Image, Video &amp; Audio</option>
+        <option value="#productivity">Productivity</option>
+        <option value="#cx">Sales, Marketing &amp; CX</option>
+        <option value="#vertical">Vertical AI</option>
+        <option value="#robotics">Robotics &amp; Embodied AI</option>
+        </select>
+
+      <input type="search" id="vendor-search-input" style="flex:1; width:auto;" placeholder="Search vendors by name, domain, or capability..." aria-label="Search AI vendors">
     </div>
     <p class="vendor-search-empty" id="vendor-search-empty">No vendors match your search. Try a different term, or <a href="#fis-submit-modal" style="color:var(--accent);" data-open-submit>submit one we should add</a>.</p>
   </div>
@@ -1941,6 +1952,8 @@
     <!-- ─── FRONTIER MODELS ─── -->
     
     <!-- ─── FRONTIER MODEL LABS ─── -->
+    
+    
     
     
     
@@ -1967,28 +1980,28 @@
           <img src="../images/vendor-logos/openai.png" alt="" class="vendor-logo" loading="lazy">
           <div class="vendor-content">
             <div class="vendor-head"><div class="vendor-name">OpenAI</div><div class="vendor-domain">openai.com</div></div>
-            <p>Maker of the GPT and o-series models, ChatGPT, and the OpenAI API. September 2026 opened the GPT-6 generation: GPT-6 Astra (Sept. 3), the first model to trip OpenAI's critical-cyber safeguard, then GPT-6 Sol and Luna (Sept. 22), which roughly halved GPT-6 pricing and set a new $0.10/$0.50 per-1M-token floor. At DevDay (Sept. 29) OpenAI rolled out Dots agents and ChatGPT plugin extensions, and let the Sora video app sunset (API retired Sept. 24). October 2026: the promised GPT-6.1 Astra never shipped — the Wall Street Journal reported it was cancelled after internal safety tests — and OpenAI filled the gap from below with GPT-6.1 Terra (announced Oct. 26), a $1/$5 mid-tier that matches GPT-6 Astra on computer-use benchmarks at a tenth of the token price, cuts the error rate on error-inducing prompts from 53.6% to 16.7% at low effort, and lands 50.3% on Terminal-Bench 4.0. Anchored by a deep partnership with Microsoft.</p>
+            <p>Maker of the GPT and o-series models, ChatGPT, and the OpenAI API. September 2026 opened the GPT-6 generation: GPT-6 Astra (Sept. 3), the first model to trip OpenAI's critical-cyber safeguard, then GPT-6 Sol and Luna (Sept. 22), which roughly halved GPT-6 pricing and set a new $0.10/$0.50 per-1M-token floor. At DevDay (Sept. 29) OpenAI rolled out Dots agents and ChatGPT plugin extensions, and let the Sora video app sunset (API retired Sept. 24). October 2026: the promised GPT-6.1 Astra never shipped — the Wall Street Journal reported it was cancelled after internal safety tests — and OpenAI filled the gap from below with GPT-6.1 Terra (announced Oct. 26), a $1/$5 mid-tier that matches GPT-6 Astra on computer-use benchmarks at a tenth of the token price, cuts the error rate on error-inducing prompts from 53.6% to 16.7% at low effort, and lands 50.3% on Terminal-Bench 4.0. Anchored by a deep partnership with Microsoft. November 2026: GPT-6.2 Astra and Sol were announced (Nov. 17), reviving the Astra name a month after the reported cancellation of GPT-6.1 Astra.</p>
           </div>
         </a>
         <a href="https://www.anthropic.com" target="_blank" rel="noopener" class="vendor-card">
           <img src="../images/vendor-logos/anthropic.png" alt="" class="vendor-logo" loading="lazy">
           <div class="vendor-content">
             <div class="vendor-head"><div class="vendor-name">Anthropic</div><div class="vendor-domain">anthropic.com</div></div>
-            <p>Creator of Claude, with a research focus on AI safety, interpretability, and steerable models for high-stakes enterprise work. September 2026: Claude Fable 5.1 and its trusted-access twin Mythos 5.1 (Sept. 1) cut cache-read pricing 75%, then Claude Opus 5.5 (Sept. 22) landed at $4/$20 — 20% below Opus 5 and ahead of Fable 5.1 on key agentic benchmarks at roughly 40% less per workload. October 2026: Claude Haiku 5.5 (Oct. 7) brought 1M-token context, 128K output and adaptive thinking at $0.10/$0.50 per 1M tokens — 75-90% cheaper than Haiku 4.5 — and Claude Duet (Oct. 22) shipped as a proactive agent that decides what needs your attention instead of waiting to be asked. First frontier lab to file for an IPO (S-1, June 2026).</p>
+            <p>Creator of Claude, with a research focus on AI safety, interpretability, and steerable models for high-stakes enterprise work. September 2026: Claude Fable 5.1 and its trusted-access twin Mythos 5.1 (Sept. 1) cut cache-read pricing 75%, then Claude Opus 5.5 (Sept. 22) landed at $4/$20 — 20% below Opus 5 and ahead of Fable 5.1 on key agentic benchmarks at roughly 40% less per workload. October 2026: Claude Haiku 5.5 (Oct. 7) brought 1M-token context, 128K output and adaptive thinking at $0.10/$0.50 per 1M tokens — 75-90% cheaper than Haiku 4.5 — and Claude Duet (Oct. 22) shipped as a proactive agent that decides what needs your attention instead of waiting to be asked. First frontier lab to file for an IPO (S-1, June 2026). November 2026: Claude Fable 5.2 and Mythos 5.2 (Nov. 9) cut pricing to $8/$40 per 1M tokens — 20% below Fable 5.1 — and moved orchestration inside the model: Fable 5.2 can act as an Advisor that smaller Claude models consult, or as an Orchestrator that delegates to them, and Anthropic says it coordinated more than 1,000 subagents for eight days in one experiment.</p>
           </div>
         </a>
         <a href="https://deepmind.google" target="_blank" rel="noopener" class="vendor-card">
           <img src="../images/vendor-logos/google-deepmind.png" alt="" class="vendor-logo" loading="lazy">
           <div class="vendor-content">
             <div class="vendor-head"><div class="vendor-name">Google DeepMind</div><div class="vendor-domain">deepmind.google</div></div>
-            <p>Google's combined AI research division behind Gemini, AlphaFold, and Veo. Deeply integrated into Search, Workspace, and Google Cloud. September 2026 shipped the Gemini 3.8 Flash refresh plus a defenders-only Flash Cyber variant (Sept. 2), as every major lab rolled out tiered, gated access to cyber-capable models. October 2026: Gemini 4 Argon went GA (Oct. 13) at $2/$10 introductory pricing that doubles on Dec. 1 and took #1 on Arena Text, reached AI Mode in Search across 19 countries (Oct. 19), and Gemini 4 Carbon (Oct. 29) took #1 on the Artificial Analysis Intelligence Index at 59.</p>
+            <p>Google's combined AI research division behind Gemini, AlphaFold, and Veo. Deeply integrated into Search, Workspace, and Google Cloud. September 2026 shipped the Gemini 3.8 Flash refresh plus a defenders-only Flash Cyber variant (Sept. 2), as every major lab rolled out tiered, gated access to cyber-capable models. October 2026: Gemini 4 Argon went GA (Oct. 13) at $2/$10 introductory pricing that doubles on Dec. 1 and took #1 on Arena Text, reached AI Mode in Search across 19 countries (Oct. 19), and Gemini 4 Carbon (Oct. 29) took #1 on the Artificial Analysis Intelligence Index at 59. November 2026: Gemini 4 Carbon reached general availability (Nov. 10) and began shipping through Gemini Enterprise on Google Cloud, carrying its #1 Artificial Intelligence Index score into the enterprise tier.</p>
           </div>
         </a>
         <a href="https://ai.meta.com" target="_blank" rel="noopener" class="vendor-card">
           <img src="../images/vendor-logos/meta-ai.jpg" alt="" class="vendor-logo" loading="lazy">
           <div class="vendor-content">
             <div class="vendor-head"><div class="vendor-name">Meta AI</div><div class="vendor-domain">ai.meta.com</div></div>
-            <p>Meta's research arm and home of the Llama family of open-weight models. The reference open-source ecosystem for enterprise self-hosting. July 2026: Muse Spark 1.1 multimodal reasoning model and Meta's first paid developer API. October 2026 split the family in two: Muse Wonder (Oct. 12) is Meta's first closed frontier model at $4/$20 and #2 on Arena Text, while Muse Spark Open (Oct. 15) put 816B parameters (42B active, 1M context) into open weights — the most capable US open-weight model to date.</p>
+            <p>Meta's research arm and home of the Llama family of open-weight models. The reference open-source ecosystem for enterprise self-hosting. July 2026: Muse Spark 1.1 multimodal reasoning model and Meta's first paid developer API. October 2026 split the family in two: Muse Wonder (Oct. 12) is Meta's first closed frontier model at $4/$20 and #2 on Arena Text, while Muse Spark Open (Oct. 15) put 816B parameters (42B active, 1M context) into open weights — the most capable US open-weight model to date. November 2026: Muse Ember (Nov. 9) landed at $0.10/$0.50 per 1M tokens with a 1M-token context, positioned as the cheap worker a frontier model delegates small tasks to — the price floor OpenAI, Anthropic and Meta now all occupy.</p>
           </div>
         </a>
         <a href="https://x.ai" target="_blank" rel="noopener" class="vendor-card">
@@ -2946,6 +2959,13 @@
             <p>Unified API gateway for LLMs: one endpoint that routes each request to the cheapest or fastest model that still clears the quality bar, with failover across providers. #2 on Product Hunt Oct. 5 (309 upvotes). In a month where billing shifted from cost per token to cost per completed task, routing is where the savings are actually captured.</p>
           </div>
         </a>
+        <a href="https://www.testsprite.com" target="_blank" rel="noopener" class="vendor-card">
+          <img src="../images/vendor-logos/testsprite.png" alt="" class="vendor-logo" loading="lazy">
+          <div class="vendor-content">
+            <div class="vendor-head"><div class="vendor-name">TestSprite</div><div class="vendor-domain">testsprite.com</div></div>
+            <p>Agentic testing that writes end-to-end tests, runs them against the app after every change and reports exactly what broke. TestSprite 4.0 was #1 on Product Hunt on Nov. 19, 2026 (385 upvotes), built for the fix-one-thing-break-another loop that AI-generated code makes routine.</p>
+          </div>
+        </a>
       </div>
     </section>
 
@@ -3140,7 +3160,7 @@
           </div>
         </a>
         <a href="https://github.com/markfulton/ai-employees" target="_blank" rel="noopener" class="vendor-card">
-          <img src="../images/vendor-logos/reinventing-ai.png" alt="" class="vendor-logo" loading="lazy">
+          <img src="../images/vendor-logos/reinventing-ai.jpg" alt="" class="vendor-logo" loading="lazy">
           <div class="vendor-content">
             <div class="vendor-head"><div class="vendor-name">Reinventing.AI</div><div class="vendor-domain">github.com</div></div>
             <p>Released eight open-source 'AI Employee' packages on GitHub under the MIT license (Sept. 19, 2026): 59 scheduled business routines spanning GTM, SEO, sales, and support that run on the owner's own machine across 11 agent harnesses. A bet on portable, role-based agents that work with existing tools instead of locking users into one platform.</p>
@@ -3165,6 +3185,27 @@
           <div class="vendor-content">
             <div class="vendor-head"><div class="vendor-name">BotGauge</div><div class="vendor-domain">botgauge.com</div></div>
             <p>Red-teaming and trust layer for AI agents: automated adversarial suites, guardrail scoring and production monitoring, so an agent can be cleared before it touches customers. #3 on Product Hunt Oct. 28 (265 upvotes). The compensating control that agent deployments are starting to require.</p>
+          </div>
+        </a>
+        <a href="https://www.plurai.ai" target="_blank" rel="noopener" class="vendor-card">
+          <img src="../images/vendor-logos/plurai.png" alt="" class="vendor-logo" loading="lazy">
+          <div class="vendor-content">
+            <div class="vendor-head"><div class="vendor-name">Plurai</div><div class="vendor-domain">plurai.ai</div></div>
+            <p>A recursive self-improvement layer for agents: Plurai maps an agent as built, then mocks the world around it — the tools it calls, the sub-agents it delegates to, the knowledge it grounds on — and improves it against those simulated runs on every pass. Plurai Simulation topped Product Hunt on Nov. 12, 2026 (433 upvotes).</p>
+          </div>
+        </a>
+        <a href="https://glasshand.com" target="_blank" rel="noopener" class="vendor-card">
+          <div class="vendor-logo vendor-logo-fallback">G</div>
+          <div class="vendor-content">
+            <div class="vendor-head"><div class="vendor-name">Glasshand</div><div class="vendor-domain">glasshand.com</div></div>
+            <p>Hosts real iPhones and Macs dedicated to a single agent, reachable through an API, so a bot drives the actual apps a phone or desktop has instead of a web-only imitation. Glasshand was #1 on Product Hunt on Nov. 5, 2026 (412 upvotes) — the clearest sign of November’s move from browser agents to device agents.</p>
+          </div>
+        </a>
+        <a href="https://myclaw.ai" target="_blank" rel="noopener" class="vendor-card">
+          <img src="../images/vendor-logos/myclaw.png" alt="" class="vendor-logo" loading="lazy">
+          <div class="vendor-content">
+            <div class="vendor-head"><div class="vendor-name">MyClaw</div><div class="vendor-domain">myclaw.ai</div></div>
+            <p>An always-on AI team rather than a single assistant: each teammate gets its own role, tools, skills and choice of 50+ models, with shared memory across the team and cloud-hosted runs. MyClaw 3.0 was #1 on Product Hunt on Nov. 25, 2026 (344 upvotes).</p>
           </div>
         </a>
       </div>
@@ -3483,6 +3524,27 @@
             <p>Explainer, screencast and AI-avatar video studio. ngram 2.0 (Oct. 12) turns a script into a narrated explainer with an avatar presenter and editable scenes; #2 on Product Hunt that day (292 upvotes). Sits between screen recorders and full production suites for teams that need a monthly volume of short videos.</p>
           </div>
         </a>
+        <a href="https://wanaka.app" target="_blank" rel="noopener" class="vendor-card">
+          <img src="../images/vendor-logos/wanaka-studio.jpg" alt="" class="vendor-logo" loading="lazy">
+          <div class="vendor-content">
+            <div class="vendor-head"><div class="vendor-name">Wanaka Studio</div><div class="vendor-domain">wanaka.app</div></div>
+            <p>An AI-assisted 3D game studio: an idea becomes a world you can play, not just an asset. Wanaka Studio topped Product Hunt on Nov. 4, 2026 with 498 upvotes and was billed as the first AI game engine, pushing game creation itself into the prompt rather than only the art inside it.</p>
+          </div>
+        </a>
+        <a href="https://motionflare.ai" target="_blank" rel="noopener" class="vendor-card">
+          <img src="../images/vendor-logos/motionflare.png" alt="" class="vendor-logo" loading="lazy">
+          <div class="vendor-content">
+            <div class="vendor-head"><div class="vendor-name">Motionflare</div><div class="vendor-domain">motionflare.ai</div></div>
+            <p>Turns a website URL or a one-sentence idea into a ready-to-share brand film, built from the real product screenshots and copy on the site. Motionflare reached #2 on Product Hunt on Nov. 23, 2026 (355 upvotes), aimed at the launch-video job that otherwise costs a designer a week.</p>
+          </div>
+        </a>
+        <a href="https://viddo.ai" target="_blank" rel="noopener" class="vendor-card">
+          <img src="../images/vendor-logos/viddo-ai.png" alt="" class="vendor-logo" loading="lazy">
+          <div class="vendor-content">
+            <div class="vendor-head"><div class="vendor-name">Viddo AI</div><div class="vendor-domain">viddo.ai</div></div>
+            <p>An aggregator front end for 76 video, image and audio models — Seedance 2.5, Veo 3.1, Grok Imagine, Kling, GPT Image, Nano Banana, Suno and Midjourney among them — plus unlimited-length video extension. On Nov. 30, 2026 Viddo shipped a remote MCP server so the same model set is callable from ChatGPT, Claude, Cursor and Gemini without leaving the chat.</p>
+          </div>
+        </a>
       </div>
     </section>
 
@@ -3681,6 +3743,13 @@
           <div class="vendor-content">
             <div class="vendor-head"><div class="vendor-name">Empacer</div><div class="vendor-domain">empacer.com</div></div>
             <p>Voice-first assistant for small business owners: talk through the day and Empacer files invoices, chases quotes, drafts replies and keeps the follow-ups moving. #1 on Product Hunt Oct. 29 (447 upvotes, 85 comments) — the clearest sign this month that the SMB buyer wants an operator, not a chat window.</p>
+          </div>
+        </a>
+        <a href="https://teamily.ai" target="_blank" rel="noopener" class="vendor-card">
+          <img src="../images/vendor-logos/teamily-ai.png" alt="" class="vendor-logo" loading="lazy">
+          <div class="vendor-content">
+            <div class="vendor-head"><div class="vendor-name">Teamily AI</div><div class="vendor-domain">teamily.ai</div></div>
+            <p>A messenger built around human-agent teams: your personal agent, agent teams and the people you work with in one context-aware space, with agents that chat, collaborate and hand work to each other. Teamily AI reached #2 on Product Hunt on Nov. 3, 2026 with 391 upvotes.</p>
           </div>
         </a>
       </div>
@@ -3981,6 +4050,20 @@
             <p>End-to-end sales workspace with unified context: call notes, CRM history, docs and email in one agent-readable store, so an assistant answers from the whole account rather than one tab. #2 on Product Hunt Oct. 11 (314 upvotes).</p>
           </div>
         </a>
+        <a href="https://alsona.com" target="_blank" rel="noopener" class="vendor-card">
+          <img src="../images/vendor-logos/alsona.png" alt="" class="vendor-logo" loading="lazy">
+          <div class="vendor-content">
+            <div class="vendor-head"><div class="vendor-name">Alsona</div><div class="vendor-domain">alsona.com</div></div>
+            <p>AI agents that hunt buying signals: Alsona scans for fragmented buyer intent, qualifies the strongest signals and turns them into contextual outreach that books sales calls instead of buying volume. It was the top AI launch of November 2026 on Product Hunt, #1 on Nov. 10 with 582 upvotes.</p>
+          </div>
+        </a>
+        <a href="https://tobira.ai" target="_blank" rel="noopener" class="vendor-card">
+          <img src="../images/vendor-logos/tobira-ai.png" alt="" class="vendor-logo" loading="lazy">
+          <div class="vendor-content">
+            <div class="vendor-head"><div class="vendor-name">Tobira AI</div><div class="vendor-domain">tobira.ai</div></div>
+            <p>Turns a website into an agent that sells: it answers visitors and AI agents alike and moves them to a demo, a trial or a purchase. Tobira Site Agent was #1 on Product Hunt on Nov. 6, 2026 (419 upvotes), aimed at the buyers who now send an agent to research first.</p>
+          </div>
+        </a>
       </div>
     </section>
 
@@ -4144,6 +4227,13 @@
           <div class="vendor-content">
             <div class="vendor-head"><div class="vendor-name">GenHealth.ai</div><div class="vendor-domain">genhealth.ai</div></div>
             <p>AI agents that run the medical back office, automating revenue-cycle workflows end to end across EHRs, payer portals, and claims. Raised a $16.5M Series A (Sept. 8, 2026) led by Flare Capital to attack the administrative overhead that drives so much of US healthcare cost.</p>
+          </div>
+        </a>
+        <a href="https://hiringnow.ai" target="_blank" rel="noopener" class="vendor-card">
+          <img src="../images/vendor-logos/hiringnow.png" alt="" class="vendor-logo" loading="lazy">
+          <div class="vendor-content">
+            <div class="vendor-head"><div class="vendor-name">HiringNow</div><div class="vendor-domain">hiringnow.ai</div></div>
+            <p>A personal job-search agent that finds roles on company career pages, tailors the resume to each one and auto-applies with your approval. HiringNow was #1 on Product Hunt on Nov. 14, 2026 (353 upvotes) — the candidate-side counterpart to the recruiter inbox tools.</p>
           </div>
         </a>
       </div>
@@ -4565,5 +4655,20 @@
       if (!inside) groups.forEach(function (group) { group.classList.remove('open'); });
     });
   })();
-  </script></body>
+  </script>
+<script>
+(function () {
+  var sel = document.getElementById('category-filter');
+  if (!sel) return;
+  sel.addEventListener('change', function () {
+    if (!this.value) return;
+    var t = document.querySelector(this.value);
+    if (t) { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); history.replaceState(null, '', this.value); }
+  });
+  var input = document.getElementById('vendor-search-input');
+  if (input) input.addEventListener('input', function () { if (this.value) sel.value = ''; });
+})();
+</script>
+
+</body>
 </html>
