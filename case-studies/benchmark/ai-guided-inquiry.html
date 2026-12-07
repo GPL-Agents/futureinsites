@@ -122,6 +122,8 @@
     .stagetag { display:block; margin-bottom:.4rem; color:#a85c31; font-size:.72rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
     .stagecard h3 { margin-bottom:.4rem; font-size:1.05rem; }
     .stagecard p { margin:0; color:#5d6d68; font-size:.88rem; }
+    .stagecard .stageeg { margin-top:.55rem; padding-top:.55rem; border-top:1px solid #e5e0d6; }
+    .stagecard .stageeg strong { color:#15342f; }
     .stepmeta > span { display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; }
     .pathtag { padding:.15rem .6rem; border-radius:99px; background:#edf6f3; color:#15342f; font-weight:600; }
     .option.selected { border-color:#007672; background:#edf6f3; box-shadow:inset 4px 0 0 #007672; }
@@ -158,8 +160,8 @@
     <div class="heroinner">
       <div>
         <p class="eyebrow">Benchmark Senior Living, AI marketing recommendation</p>
-        <h1>One inquiry. Two very different decisions.</h1>
-        <p class="lede">A progressive inquiry path that begins with who is searching, adapts the conversation to the resident or adult child, and steadily improves lead scoring without turning the first visit into an intake interview.</p>
+        <h1>One inquiry. Two very different personas.</h1>
+        <p class="lede">A progressive inquiry path that begins with who is searching, adapts the conversation to the resident or the adult child, and steadily improves lead scoring without turning the first visit into an intake interview.</p>
       </div>
       <div class="heromedia"><figure class="heroimage"><img src="assets/senior-using-mobile.jpg" alt="An older woman using a mobile phone at home"></figure></div>
     </div>
@@ -169,13 +171,13 @@
     <section class="designintro" aria-labelledby="inquiry-title">
       <p class="eyebrow" style="color:#a85c31">Inquiry design</p>
       <h2 id="inquiry-title">The inquiry, as the buyer experiences it</h2>
-      <p>An inquiry moves through three stages. The demo below is the first one. Try it as a resident, an adult child, or a professional; your answers carry over to the <a href="lead-scorer.html">Lead Scorer</a>, which shows the same inquiry from Benchmark's sales and CRM side.</p>
+      <p>An inquiry moves through three stages, and the persona answering changes each one. The demo below is the first stage. Run it once as a resident and once as an adult child (use Start over) and compare; your answers carry over to the <a href="lead-scorer.html">Lead Scorer</a>, which shows the same inquiry from Benchmark's sales and CRM side.</p>
     </section>
 
     <div class="stagerow">
-      <article class="stagecard current"><span class="stagetag">Online inquiry · the demo below</span><h3>Earn the next interaction</h3><p>Collect four strong signals before contact details, then ask for email so the conversation can be saved: relationship to resident, what help is wanted, primary trigger, move timeline.</p></article>
-      <article class="stagecard"><span class="stagetag">Advisor follow-up</span><h3>Resolve sensitive ambiguity</h3><p>A counselor confirms needs instead of asking the visitor to diagnose a care level: decision participants and approval, family agreement, budget and location fit, daily living and memory needs.</p></article>
-      <article class="stagecard"><span class="stagetag">Behavior</span><h3>Let actions update readiness</h3><p>Observed engagement is often more reliable than another form field: guide downloads, completed calls, tour requests or visits, email responses.</p></article>
+      <article class="stagecard current"><span class="stagetag">Stage 1 · Online inquiry · the demo below</span><h3>What the form asks</h3><p>Seven questions, with four scored signals before any contact details: who is searching, what help is wanted, what prompted the search, and the move timeline. The first answer sets the path and changes how the trigger question is worded.</p><p class="stageeg"><strong>Resident</strong> sees "Home upkeep is becoming a burden" or "More connection, activities, or purpose."</p><p class="stageeg"><strong>Adult child</strong> sees "A safety or caregiving concern" or "Memory or cognitive changes."</p></article>
+      <article class="stagecard"><span class="stagetag">Stage 2 · Advisor follow-up</span><h3>What an advisor adds</h3><p>The form can't ask everything. After first contact an advisor fills in the CRM fields a visitor should not be asked to answer: who pays, who has final approval, family agreement, budget, distance, daily help, memory and medical needs.</p><p class="stageeg"><strong>Resident:</strong> the decision maker is already clear, so the call goes to budget, distance and daily help.</p><p class="stageeg"><strong>Adult child:</strong> the open questions are who pays, who has final approval, and whether siblings agree, so the call starts there.</p></article>
+      <article class="stagecard"><span class="stagetag">Stage 3 · Behavior</span><h3>What the visitor does next</h3><p>Actions are recorded automatically, with no questions asked. In the model, a tour request is a much stronger sign of likelihood to convert than a guide download.</p><p class="stageeg"><strong>Resident:</strong> entering on the independent living or events page points to a resident-led search.</p><p class="stageeg"><strong>Adult child:</strong> entering on the memory care or respite page points to a family-led search.</p></article>
     </div>
 
     <div class="simulator">
