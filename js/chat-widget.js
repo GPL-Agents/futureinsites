@@ -10,6 +10,8 @@
  *   data-api-url="/api/chat" (default)
  *   data-position="bottom-right" (default)
  *   data-greeting="Hi! Ask me anything about FutureInSites..."
+ *   data-mode="greg" (optional profile mode)
+ *   data-auto-open="true" (optional, opens once per browser session)
  */
 
 (function () {
@@ -18,6 +20,8 @@
   // ─── Config ───
   const script = document.currentScript;
   const API_URL = script?.getAttribute('data-api-url') || '/api/chat';
+  const MODE = script?.getAttribute('data-mode') || '';
+  const AUTO_OPEN = script?.getAttribute('data-auto-open') === 'true';
   const GREETING = script?.getAttribute('data-greeting') || "Hi! I'm the FutureInSites assistant. Ask me about our services, team, approach, or anything on the site.";
 
   // ─── Inject CSS ───
@@ -330,7 +334,7 @@
       <div id="fis-chat-header">
         <div id="fis-chat-header-avatar">F</div>
         <div id="fis-chat-header-info">
-          <div id="fis-chat-header-name">FutureInSites AI</div>
+          <div id="fis-chat-header-name">${MODE === 'greg' ? 'Ask about Greg' : 'FutureInSites AI'}</div>
           <div id="fis-chat-header-status">Online</div>
         </div>
         <button id="fis-chat-close-btn" aria-label="Close chat">✕</button>
@@ -341,7 +345,7 @@
       <div id="fis-chat-suggestions"></div>
 
       <div id="fis-chat-input-row">
-        <textarea id="fis-chat-input" rows="1" placeholder="Ask about FutureInSites..."></textarea>
+        <textarea id="fis-chat-input" rows="1" placeholder="${MODE === 'greg' ? 'Ask about Greg\'s experience...' : 'Ask about FutureInSites...'}"></textarea>
         <button id="fis-chat-send" disabled aria-label="Send message">
           <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9"/></svg>
         </button>
@@ -364,7 +368,12 @@
   let hasGreeted = false;
 
   // ─── Suggested starter questions ───
-  const STARTERS = [
+  const STARTERS = MODE === 'greg' ? [
+    'What has Greg built with AI?',
+    'What was Greg responsible for at MotiveMetrics?',
+    'Tell me about Greg\'s leadership experience',
+    'What roles is Greg open to?',
+  ] : [
     'What does FutureInSites do?',
     'What services do you offer?',
     'Who is Greg Loeffelholz?',
@@ -444,6 +453,7 @@
         body: JSON.stringify({
           message: text.trim(),
           history: conversationHistory.slice(-10), // last 10 messages
+          mode: MODE,
         }),
       });
 
@@ -512,6 +522,20 @@
       hasGreeted = true;
       addMessage('bot', GREETING);
       showSuggestions();
+    }
+  }
+
+  if (AUTO_OPEN) {
+    const storageKey = `fis-chat-auto-opened-${MODE || 'default'}`;
+    try {
+      if (!sessionStorage.getItem(storageKey)) {
+        window.setTimeout(() => {
+          open();
+          sessionStorage.setItem(storageKey, '1');
+        }, 1400);
+      }
+    } catch {
+      window.setTimeout(open, 1400);
     }
   }
 

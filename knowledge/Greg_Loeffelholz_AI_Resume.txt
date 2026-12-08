@@ -1,130 +1,109 @@
 Greg Loeffelholz
 
-AI Product, Platform & Strategy Leader
+AI Product & Platform Leader | Applied AI & Agentic Systems
 
-Greater Boston, MA  |  gloeff@gmail.com  |  917-407-3833  |  linkedin.com/in/gregloeffelholz  |  futureinsites.com
+Boston, MA | gloeff@gmail.com | 917-407-3833 | futureinsites.com/greg
 
+SUMMARY
 
+AI product and platform leader with 13 years of experience building and leading ML-driven decisioning, identity, automation, and enterprise data platforms, plus recent hands-on leadership of LLM, RAG, agentic, and conversational AI systems. At MotiveMetrics, led product, engineering, and data science teams operating a production agentic platform supporting more than $100MM in monthly client advertising spend, while owning ML lifecycle governance and company-wide SOC 2 certification. Previously led real-time ML decisioning and a 200MM+ consumer identity graph at Inmar Intelligence and ownerIQ, and managed cross-functional orgs of more than 50 people. Now builds governed RAG assistants and agentic workflows for enterprise clients.
 
-Executive Summary
+AI AND PRODUCT CAPABILITIES
 
-AI product and strategy executive with 20+ years scaling data and AI/ML decisioning platforms, four years operating production GenAI systems at scale with full P&L ownership, and active advisory work across AI strategy, governance, and AI investment analysis. Hands-on GM and operator track record translating AI capabilities into measurable margin and revenue. Currently founding partner at FutureInSites advising enterprise brands on AI strategy, while completing MBA AI specialization with applied case work in AI roadmap design, AI infrastructure investment analysis, and AI economics modeling.
+AI Product Strategy | Enterprise Platforms | Agentic and Conversational AI | LLM, RAG, and Model Evaluation | Platform Architecture | AI Governance | Technology Evaluation and Adoption | Product and Team Leadership
 
+EXPERIENCE
 
+Spirantix AI (501c3 Non-profit) | Boston, MA
 
-Areas of Expertise
+Founder (Part-Time) | Jul 2026 to Present
 
-AI Strategy, Roadmaps & Transformation
+Launched Spirantix Concierge, an AI application and LLM Plugin for older adults supporting memory, planning, family stories, and legacy preservation, with member-controlled family and caregiver access.
 
-GenAI, LLMs, RAG & Agentic Workflows
+Hands-on development of an agentic AI platform using MCP, RAG, OAuth, LLM orchestration, and API integrations for persistent data, calendar, email, voice, and messaging, with GitHub-based development and cloud deployment.
 
-Use Case Prioritization & ROI Modeling
+Lead classes and online learning on everyday AI, privacy, scams, and misinformation, plus staff training to help communities deliver their own instruction.
 
-ML Lifecycle, Model Oversight & Evaluation
+FutureInSites | New York, NY
 
-AI Governance, Responsible AI & Risk
+Principal | Feb 2026 to Present
 
-Data Platforms & Identity Resolution at Scale
+Delivered enterprise AI strategy for a $10B+ consumer brand, prioritizing 12 initiatives and designing governance, operating model, and investment roadmap with $400MM to $600MM projected revenue impact.
 
-AI Investment Diligence & Financial Analysis
+Built a governed RAG and Microsoft Copilot knowledge assistant for a $100MM construction firm, with source citations, abstention, unanswered-question logging, team training, and scoped Procore, Buildr, and Sage 300 integrations.
 
-GM / P&L Ownership & Cross-Functional Leadership
+Created AI prioritization frameworks, architecture recommendations, governance standards, investment roadmaps, and prototype workflows for enterprise clients.
 
+MotiveMetrics | Boston, MA
 
+VP of Product and Marketing | Jan 2022 to Jan 2026
 
-Professional Experience
+Led a 3-agent ad optimization engine (asset selection, Claude RAG generation, brand review with human approval) on AWS; raised conversion rates 63%, cut cost per conversion 14%, and grew impressions 60%.
 
-FutureInSites  New York, NY
+Diagnosed and corrected three post-launch failures in a BERT and K-means segmentation product, reducing embeddings from 768 to 28 dimensions for production scale, saving $50K per month in AWS costs, and implementing an automated quality gate.
 
-Founder & Principal	Feb 2026 to Present
+Built and managed product, engineering, and data science teams shipping production ML and LLM systems across MotiveMap.ai (SaaS) and AppX (managed services).
 
-Founded AI strategy practice delivering AI readiness assessments, use case prioritization, governance frameworks, vendor architecture, and phased implementation roadmaps for enterprise brands across retail, fintech, automotive, and consumer.
+Shifted the roadmap to negative-keyword automation based on customer demand, cutting the time to research and deploy negatives by 80%, from days to hours.
 
-Delivered comprehensive AI strategy engagement for a $10B+ premium athleisure brand (Lululemon analysis): three-pillar AI framework, 12 use case prioritization matrix, AI governance structure, and $85M to $110M phased investment roadmap projecting $400M to $600M revenue impact.
+Led company-wide SOC 2 certification and owned ML lifecycle governance.
 
-Authored Oracle Investment Committee memo analyzing AI infrastructure economics: dual-scenario DCF modeling GPU economic obsolescence against extended GAAP useful lives, customer concentration analysis across NVIDIA, AMD, and OpenAI cross-exposure, and derivative implementation overlay; recommendation supported by traceable workbook (Fact Bank, DCF, Scenario Compare).
+As Acting GM of Managed Services (Apr 2023 to Feb 2025), achieved the first sustained profitability in company history, with 13 consecutive months of positive margin.
 
-Delivered Alphabet AI economics case modeling AI's impact on Search and Cloud economics: two-engine business architecture, AI Overviews monetization, Gemini-enabled long-query monetization, and capex/D&A trough modeling through 2028.
+Inmar Intelligence | Boston, MA
 
-MotiveMetrics  Boston, MA
+Sr. Director of Audience and Media Platforms | Oct 2019 to Dec 2021
 
-VP, Product & Marketing	Jan 2022 to Jan 2026
+Led product strategy for ShopperSync, a customer data platform unifying identity, transaction, promotions, and activation data for enterprise retailers and brands.
 
-AI-driven enterprise marketing platform across ML, LLM workflows, and high-stakes paid search.
+Led post-acquisition integration of ownerIQ's platform with Inmar's couponing, promotions, and customer data systems, bringing media, identity, and transaction data into one platform.
 
-Owned product and platform direction for an AI-driven enterprise platform managing $100MM+ in monthly paid search spend, where model effectiveness directly drove customer ROAS and company margin.
+Automated audience generation through product feed and retail data integrations, improving scale, speed, and consistency for enterprise retailers and brands.
 
-Led development across LLM-based systems leveraging RAG architectures, vector embeddings, agentic workflows, and NLP intent modeling to drive commercial outcomes through MotiveMap.ai (SaaS) and the AppX automation platform.
+VP of Platform Management (ownerIQ, acquired by Inmar) | Jul 2013 to Oct 2019
 
-Drove the Managed Services business to sustained profitability for the first time in company history as Acting GM (Apr 2023 to Feb 2025), maintaining positive margins for 13+ consecutive months while operating production AI with full P&L ownership.
+Led product for an ML-driven decisioning platform spanning identity resolution, real-time bidding, audience modeling, and attribution; managed data science staff with dotted-line leadership of engineering.
 
-Set product direction for LLM-driven optimization workflows by evaluating tradeoffs between automation and user interaction, implementing human-in-the-loop solutions matched to complexity, reliability, and performance impact.
+Directed architecture for real-time identity resolution and decisioning, balancing large-scale data processing with sub-60 millisecond execution across 20+ ad exchange integrations.
 
-Owned ML model lifecycle governance, platform reliability, and enterprise SOC 2 compliance, meeting customer security and responsible-AI standards.
+Launched and scaled a 200MM+ US consumer identity graph, adding CRM data and mobile identifiers to enable cross-device resolution and offline purchase attribution.
 
+Reduced fraud rates over 70% while raising viewability and compliance, and redesigned pacing algorithms to stabilize delivery under channel, media type, and KPI constraints.
 
+Built a self-service marketplace where clients could explore, compare, and request data segments, increasing adoption of retail data.
 
-Inmar Intelligence  Boston, MA
+Nelnet | Paramus, NJ
 
-Sr. Director, Audience & Media Platforms	Oct 2019 to Dec 2021
+Managing Director, Marketing Services & Inquiry Generation | Dec 2009 to Jun 2013
 
-Retail media and commerce data platform integrating identity, promotions, and activation.
+Led a $35MM performance marketing business and 50+ person organization with full P&L responsibility, connecting marketing services, client services, affiliate management, and contact center operations.
 
-Defined product strategy and platform direction for ShopperSync, unifying retail media, programmatic activation, incentives, promotions, and transaction data into a single platform.
+Applied multivariate testing to web and mobile landing page optimization and developed ROI models for SEO and content investment, bringing experimentation and measurement into marketing decisions.
 
-Expanded audience creation and attribution by integrating digital couponing, promotions, and product feed data, enabling automated, commerce-driven audience generation.
+Created EnrollCall, a performance-based product integrating trackable phone numbers into digital campaigns that increased client conversion rates by as much as 40%.
 
-Scaled enterprise adoption by extending identity and measurement workflows across retailer and brand use cases, improving usability and platform coverage.
+Innovation Ads | New York, NY
 
-VP, Platform Management & Data Products (ownerIQ, acquired by Inmar)	Jul 2014 to Oct 2019
+VP of Strategy and Business Development | Dec 2005 to Dec 2009
 
-Programmatic data platform spanning identity, RTB infrastructure, ML-driven decisioning, and cross-channel attribution.
-
-Owned data products and ML-driven systems powering real-time bidding, audience modeling, and cross-channel attribution at scale across 20+ ad exchanges, 10+ DMPs, and multiple DSPs.
-
-Directed architecture for real-time identity resolution and bid decisioning, balancing large-scale data processing with sub-60 millisecond RTB execution time.
-
-Launched and scaled identity graph of 200MM+ US consumers and cross-device initiatives supporting path-to-purchase reporting, offline-online attribution, and targeting at scale.
-
-Built and scaled systems reducing fraud rates over 70% while raising platform viewability and compliance, and led development of advanced pacing algorithms incorporating channel, media type, and KPI constraints into real-time bidding automation.
-
-Transcend Media  Boston, MA
-
-VP, Marketing & Business Development	Jul 2012 to Jun 2014
-
-Helped launch Boston performance marketing agency with executive leadership across operations, marketing, and business development; contributed to Inc. 5000 recognition (#255, 2013).
-
-Nelnet  Paramus, NJ
-
-Managing Director, Marketing Services & Inquiry Generation	Dec 2009 to Jun 2012
-
-GM with full P&L responsibility for a $35MM annual revenue business and leadership of a 50+ person organization delivering omni-channel performance marketing solutions to higher education clients.
-
-Built and developed product and analytics teams from the ground up, mentoring team members who advanced into senior roles across product, marketing, and leadership positions.
-
-Innovation Ads  New York, NY
-
-VP, Strategy & Business Development	Dec 2005 to Dec 2009
-
-Led platform growth and monetization strategy across performance marketing channels, contributing to the company's sale to Seaport Capital for $36.5MM.
+Managed platform growth and monetization strategy across performance marketing channels, contributing to the company's sale to Seaport Capital for $36.5MM.
 
 Drove expansion of proprietary ad serving and media execution capabilities, improving yield, partner integrations, and campaign performance at scale.
 
-Founder & CEO, Free Scholarship Guide (acquired by Innovation Ads)	Jul 2004 to Dec 2005
+Founder and CEO, Free Scholarship Guide (acquired by Innovation Ads) | Jul 2004 to Dec 2005
 
 Founded and scaled a profitable online business to $4MM in annual revenue at 10% EBITDA, built on proprietary ad serving and lead generation systems.
 
-Designed and optimized monetization platform across media buying, lead generation, and ad serving, improving revenue per user and campaign efficiency.
+Designed and optimized a monetization platform across media buying, lead generation, and ad serving, improving revenue per user and campaign efficiency.
 
-Keypath Education, New York, NY  |  Director, Online Operations  |  Jun 2003 to Jul 2004. Technology operations, partner integrations, and media buying for early digital direct response campaigns; supported transition from offline acquisition to digital channels.
+SELECTED RESEARCH & CONTRACT WORK
 
-Virtumundo, Kansas City, MO  |  Manager, Media Buying  |  May 2001 to Jun 2003. Promoted from Media Buyer to lead a 6 to 8 person team running large-scale performance marketing campaigns nationally recognized for innovations in rich media.
+micro1 | Senior AI Trainer (contract) | Aug 2026 to Present
 
+Evaluate frontier model outputs, conduct source-grounded research, and produce quality-controlled feedback for RLHF training pipelines.
 
+EDUCATION
 
-Education & Certifications
+Boston College, Carroll School of Management | MBA, AI & Machine Learning (Dec 2026)
 
-MBA, Master of Business Administration, Boston College, Carroll School of Management (Expected 2026)
-
-Marketing & Technology with AI, Machine Learning, and Advanced Analytics specialization. B.A., International Studies, Vanderbilt University 2000  |   Pragmatic Marketing Certification - Pragmatic Institute
-
+Vanderbilt University | B.A., International Studies (May 2000)
