@@ -1737,6 +1737,7 @@
   var ctx = c.getContext("2d"), hero = c.parentElement;
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var w = 0, h = 0, last = 0, raf = 0, visible = true, inside = false, lastMove = 0, opacity = 0;
+  var wasIdle = false, assemblyStart = 0;
   var focusX = 0, focusY = 0;
   var points = [], particles = [];
   var N = window.innerWidth < 700 ? 150 : 260;
@@ -1774,13 +1775,24 @@
     buildPoints();
     if (!particles.length) {
       for (var i = 0; i < N; i++) {
-        particles.push({ x: Math.random() * w, y: Math.random() * h, target: i });
+        particles.push({ x: Math.random() * w, y: Math.random() * h, target: i, delay: 0 });
       }
     }
   }
 
   function draw(t, dt) {
     var idle = inside && (t - lastMove > 260);
+    if (idle && !wasIdle) {
+      assemblyStart = t;
+      for (var j = 0; j < particles.length; j++) {
+        var p0 = particles[j];
+        var fromSide = Math.random() < 0.72;
+        p0.x = fromSide ? (Math.random() < 0.5 ? -30 - Math.random() * 100 : w + 30 + Math.random() * 100) : Math.random() * w;
+        p0.y = Math.random() * h;
+        p0.delay = Math.random() * 1250;
+      }
+    }
+    wasIdle = idle;
     var targetOpacity = idle ? 0.95 : 0;
     var fadeRate = dt ? 1 - Math.pow(1 - 0.1, dt / 16) : 0;
     opacity += (targetOpacity - opacity) * fadeRate;
@@ -1796,11 +1808,13 @@
       var point = points[p.target % Math.max(points.length, 1)] || { x: 0, y: 0 };
       var tx = centerX + point.x * scaleX;
       var ty = centerY + point.y * scaleY;
-      var moveRate = dt ? 1 - Math.pow(1 - 0.075, dt / 16) : 0;
+      var stage = idle ? Math.max(0, Math.min(1, (t - assemblyStart - p.delay) / 1900)) : 0;
+      var moveRate = dt ? 1 - Math.pow(1 - (0.025 + stage * 0.09), dt / 16) : 0;
       p.x += (tx - p.x) * moveRate;
       p.y += (ty - p.y) * moveRate;
       var pulse = 0.8 + 0.2 * Math.sin(t * 0.002 + i);
-      var alpha = opacity * pulse;
+      var alpha = opacity * Math.min(1, stage * 1.5) * pulse;
+      if (alpha < 0.01) continue;
       ctx.fillStyle = "rgba(45,212,255," + alpha.toFixed(3) + ")";
       ctx.beginPath(); ctx.arc(p.x, p.y, 1.1 + pulse * 0.8, 0, 6.283); ctx.fill();
     }
