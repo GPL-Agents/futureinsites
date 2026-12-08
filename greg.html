@@ -1633,26 +1633,25 @@
 </script>
 
 <script>
-/* Hero starfield: follows the cursor when active, forms AI when idle */
+/* Hero starfield: the same dots gather into an AI shape at the cursor */
 (function () {
   var c = document.querySelector(".hero-stars");
   if (!c || !c.getContext) return;
   var ctx = c.getContext("2d"), hero = c.parentElement;
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var N = window.innerWidth < 700 ? 140 : 260, stars = [];
+  var N = window.innerWidth < 700 ? 140 : 260, stars = [], points = [];
   var w = 0, h = 0, ay = 0, last = 0, raf = 0, visible = true;
   var pointer = { x: 0, y: 0, targetX: 0, targetY: 0, strength: 0, active: false };
-  var points = [], lastMove = 0, idleAmt = 0, idleDelay = 2600;
+  var entryInit = false;
   function rnd(a) { return (Math.random() * 2 - 1) * a; }
   for (var i = 0; i < N; i++) {
     stars.push({
       x: rnd(1), y: rnd(1), z: rnd(1),
       vx: rnd(0.00004), vy: rnd(0.00004), vz: rnd(0.00004),
       ox: 0, oy: 0,
-      follow: 0.006 + Math.pow(Math.random(), 1.7) * 0.055,
+      follow: 0.025 + Math.pow(Math.random(), 1.5) * 0.06,
       tw: Math.random() * 6.283,
-      k: 0,
-      assemble: 0.035 + Math.random() * 0.05
+      nextEntry: 0
     });
   }
   function buildPoints() {
@@ -1660,7 +1659,7 @@
     var mw = 600, mh = 330, step = window.innerWidth < 700 ? 6 : 5;
     map.width = mw; map.height = mh;
     mapCtx.fillStyle = "#fff";
-    mapCtx.font = "900 252px Arial Black, Manrope, sans-serif";
+    mapCtx.font = "900 252px sans-serif";
     mapCtx.textAlign = "center";
     mapCtx.textBaseline = "middle";
     mapCtx.fillText("AI", mw / 2, mh / 2 + 8);
@@ -1673,9 +1672,14 @@
     }
     for (var i = raw.length - 1; i > 0; i--) {
       var j = Math.floor(Math.random() * (i + 1));
-      var swap = raw[i]; raw[i] = raw[j]; raw[j] = swap;
+      var t = raw[i]; raw[i] = raw[j]; raw[j] = t;
     }
     points = raw.slice(0, N);
+  }
+  function ensurePoints() {
+    if (points.length) return;
+    buildPoints();
+    if (!points.length) setTimeout(ensurePoints, 250);
   }
   function resize() {
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1690,53 +1694,44 @@
     pointer.x += (pointer.targetX - pointer.x) * 0.14;
     pointer.y += (pointer.targetY - pointer.y) * 0.14;
     pointer.strength += ((pointer.active ? 1 : 0) - pointer.strength) * 0.08;
-    var idle = !reduce && t - lastMove > idleDelay;
-    var idleRate = dt ? 1 - Math.pow(1 - 0.045, dt / 16) : 0;
-    idleAmt += ((idle ? 1 : 0) - idleAmt) * idleRate;
     var ax = Math.sin(t * 0.00005) * 0.3;
     var cy = Math.cos(ay), sy = Math.sin(ay), cx = Math.cos(ax), sx = Math.sin(ax);
     var scale = Math.max(w, h) * 0.75, fov = 2.6;
-    var mx = w * 0.5, my = h * 0.5;
-    var kx = Math.min(0.92, w / 620), ky = Math.min(0.92, h / 420);
+    var kx = Math.min(0.95, w / 620), ky = Math.min(0.95, h / 420);
     for (var i = 0; i < N; i++) {
       var s = stars[i];
       if (dt) { s.x = wrap(s.x + s.vx * dt); s.y = wrap(s.y + s.vy * dt); s.z = wrap(s.z + s.vz * dt); }
       var x1 = s.x * cy - s.z * sy, z1 = s.x * sy + s.z * cy;
       var y2 = s.y * cx - z1 * sx, z2 = s.y * sx + z1 * cx + fov;
-      var px, py, d = 0, culled = z2 < 0.3;
-      if (culled) { px = mx; py = my; }
-      else {
-        px = w / 2 + (x1 / z2) * scale;
-        py = h / 2 + (y2 / z2) * scale;
-        d = Math.max(0, Math.min(1, 1 - (z2 - 1.2) / 2.8));
+      if (z2 < 0.45) continue;
+      var px = w / 2 + (x1 / z2) * scale, py = h / 2 + (y2 / z2) * scale;
+      var pt = points[i % points.length] || { x: 0, y: 0 };
+      var tx = pointer.x + pt.x * kx + Math.cos(t * 0.0011 + s.tw) * 2.2;
+      var ty = pointer.y + pt.y * ky + Math.sin(t * 0.0013 + s.tw * 1.7) * 2.2;
+      if (!entryInit && pointer.strength > 0.4) {
+        entryInit = true;
+        for (var j = 0; j < N; j++) stars[j].nextEntry = t + 3000 + Math.random() * 9000;
       }
       var followRate = dt ? 1 - Math.pow(1 - s.follow, dt / 16) : 0;
-      var targetOx = pointer.strength * (1 - idleAmt) * (pointer.x - px);
-      var targetOy = pointer.strength * (1 - idleAmt) * (pointer.y - py);
+      if (pointer.strength > 0.5 && s.nextEntry && t > s.nextEntry) {
+        var fromLeft = Math.random() < 0.5;
+        var ex = fromLeft ? -30 - Math.random() * 140 : w + 30 + Math.random() * 140;
+        s.ox = ex - px;
+        s.oy = Math.random() * h - py;
+        s.nextEntry = t + 10000 + Math.random() * 18000;
+      }
+      var targetOx = pointer.strength * (tx - px);
+      var targetOy = pointer.strength * (ty - py);
       s.ox += (targetOx - s.ox) * followRate;
       s.oy += (targetOy - s.oy) * followRate;
       px += s.ox;
       py += s.oy;
-      var kRate = dt ? 1 - Math.pow(1 - s.assemble, dt / 16) : 0;
-      s.k += (idleAmt - s.k) * kRate;
-      if (s.k > 0.002) {
-        var pt = points[i % points.length];
-        if (pt) {
-          px += (mx + pt.x * kx - px) * s.k;
-          py += (my + pt.y * ky - py) * s.k;
-        }
-      }
-      if (s.k < 0.05) {
-        if (culled) continue;
-        if (px < -10 || px > w + 10 || py < -10 || py > h + 10) continue;
-      }
+      if (px < -10 || px > w + 10 || py < -10 || py > h + 10) continue;
+      var d = Math.max(0, Math.min(1, 1 - (z2 - 1.2) / 2.8));
       var tw = reduce ? 1 : 0.7 + 0.3 * Math.sin(t * 0.0015 + s.tw);
-      var pulse = 0.75 + 0.25 * Math.sin(t * 0.002 + i * 1.7);
-      var r = (0.4 + d * 1.8) * (1 - s.k) + (0.95 + 0.65 * pulse) * s.k;
-      var a = (0.12 + d * 0.7) * tw * (1 - s.k) + (0.45 + 0.3 * pulse) * s.k;
-      if (d > 0.6 && s.k < 0.9) {
-        var glow = Math.max(0, 1 - s.k / 0.9);
-        ctx.fillStyle = "rgba(45,212,255," + (a * 0.18 * glow).toFixed(3) + ")";
+      var r = 0.4 + d * 1.8, a = (0.12 + d * 0.7) * tw;
+      if (d > 0.6) {
+        ctx.fillStyle = "rgba(45,212,255," + (a * 0.18).toFixed(3) + ")";
         ctx.beginPath(); ctx.arc(px, py, r * 3.2, 0, 6.283); ctx.fill();
       }
       ctx.fillStyle = "rgba(45,212,255," + a.toFixed(3) + ")";
@@ -1751,7 +1746,7 @@
   }
   function start() { if (!raf && !reduce) { last = 0; raf = requestAnimationFrame(frame); } }
   resize();
-  lastMove = performance.now();
+  ensurePoints();
   if (reduce) { draw(0, 0); } else { start(); }
   if (!reduce) {
     hero.addEventListener("pointermove", function (e) {
@@ -1760,10 +1755,8 @@
       pointer.targetY = e.clientY - rect.top;
       if (!pointer.active) { pointer.x = pointer.targetX; pointer.y = pointer.targetY; }
       pointer.active = true;
-      lastMove = performance.now();
-      idleDelay = 1300;
     }, { passive: true });
-    hero.addEventListener("pointerdown", function () { lastMove = performance.now(); }, { passive: true });
+    hero.addEventListener("pointerdown", function () { pointer.active = true; }, { passive: true });
     hero.addEventListener("pointerleave", function () { pointer.active = false; });
     hero.addEventListener("pointercancel", function () { pointer.active = false; });
   }
