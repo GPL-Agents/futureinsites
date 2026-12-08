@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>AI agents, automation, and custom apps | FutureInSites</title>
-  <meta name="description" content="FutureInSites builds AI agents, agentic workflows, automation, and custom apps for small and mid-size businesses. Practical AI, measured by the results.">
+  <title>AI solutions, websites, and apps | FutureInSites</title>
+  <meta name="description" content="FutureInSites delivers AI solutions, websites, and custom apps for small and mid-size businesses. Practical work, measured by the results.">
   <link rel="icon" href="favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,8 +12,8 @@
   <link rel="stylesheet" href="css/homepage.css">
   <script src="js/homepage.js" defer></script>
   <link rel="canonical" href="https://www.futureinsites.com/">
-  <meta property="og:title" content="AI agents, automation, and custom apps | FutureInSites">
-  <meta property="og:description" content="AI agents, agentic workflows, automation, and custom apps for small and mid-size businesses. Start with a free assessment.">
+  <meta property="og:title" content="AI solutions, websites, and apps | FutureInSites">
+  <meta property="og:description" content="AI agents, automation, websites, and custom apps for small and mid-size businesses. Start with a free assessment.">
   <meta property="og:image" content="https://www.futureinsites.com/images/homepage-office.webp">
   <link rel="stylesheet" href="css/homepage-assessment.css">
 <script src="cookie-banner.js"></script>
@@ -68,17 +68,20 @@
   </nav>
   <main id="main">
     <section class="home-hero" aria-labelledby="hero-title">
-      <div class="hero-shell page-width"><div class="hero-photo"><img src="images/homepage-office.webp" alt="Two professionals discussing a project in a bright brick office" width="1536" height="1024" fetchpriority="high"></div>
+      <div class="hero-shell page-width"><div class="hero-photo"><img class="hero-slide is-active" src="images/homepage-office.webp" alt="Two professionals discussing a project in a bright brick office" width="1536" height="1024" fetchpriority="high"><img class="hero-slide" src="images/homepage-websites.webp" alt="Website designs for NYC Wine, Lakeville Pilates, and Derek the Dog Guy" width="1440" height="900" loading="lazy"></div>
       <div class="hero-content">
-        <p class="eyebrow">Applied AI for small business</p>
-        <h1 id="hero-title">AI agents that<br><em>get work done.</em></h1>
-        <p class="hero-intro" id="hero-intro">We design agentic workflows that handle intake, follow-ups, documents, and the handoffs between your tools, with your team approving what matters.</p>
+        <p class="eyebrow">AI Solutions + Websites &amp; Apps</p>
+        <h1 id="hero-title">AI solutions that<br><em>do the work.</em></h1>
+        <p class="hero-intro" id="hero-intro">Agents, automation, and connected workflows for intake, follow-ups, documents, and the handoffs between your tools. Your team approves what matters.</p>
         <a class="button" href="#assessment">Start with a free assessment <span aria-hidden="true">↗</span></a>
         <p class="hero-offer">A 30-minute assessment at no cost.<br><span>We'll map the work, the tools, and where AI actually pays.</span></p>
+        <div class="hero-cats">
+          <a href="solutions.html">AI Solutions <span aria-hidden="true">→</span></a>
+          <a href="websites.html">Websites &amp; Apps <span aria-hidden="true">→</span></a>
+        </div>
         <div class="hero-rotator" role="group" aria-label="What we do">
-          <button type="button" class="rotator-dot is-active" data-slide="0" aria-label="AI agents and agentic workflows" aria-pressed="true"></button>
-          <button type="button" class="rotator-dot" data-slide="1" aria-label="Automation and time savings" aria-pressed="false"></button>
-          <button type="button" class="rotator-dot" data-slide="2" aria-label="Custom apps you own" aria-pressed="false"></button>
+          <button type="button" class="rotator-dot is-active" data-slide="0" aria-label="AI solutions" aria-pressed="true"></button>
+          <button type="button" class="rotator-dot" data-slide="1" aria-label="Websites and apps" aria-pressed="false"></button>
           <button type="button" class="rotator-pause" id="rotator-pause" aria-pressed="false">Pause</button>
         </div>
       </div></div>
@@ -87,14 +90,14 @@
 <script>
 (function(){
   var slides = [
-    { h: 'AI agents that<br><em>get work done.</em>', p: 'We design agentic workflows that handle intake, follow-ups, documents, and the handoffs between your tools, with your team approving what matters.' },
-    { h: 'Less busywork.<br><em>More done.</em>', p: 'Automation and connected workflows that reduce manual work, measured against a clear starting point.' },
-    { h: 'Own your app.<br><em>Not the fees.</em>', p: 'Custom apps that replace the subscriptions you pay for: exactly what you need, built to change as you do, and yours to keep.' }
+    { h: 'AI solutions that<br><em>do the work.</em>', p: 'Agents, automation, and connected workflows for intake, follow-ups, documents, and the handoffs between your tools. Your team approves what matters.', img: 0 },
+    { h: 'Sites and apps.<br><em>Built to fit.</em>', p: 'Fast, mobile-first websites with booking and client portals, plus custom apps that replace the subscriptions you pay for.', img: 1 }
   ];
   var h = document.getElementById('hero-title');
   var intro = document.getElementById('hero-intro');
   var wrap = document.querySelector('.hero-content');
   var dots = Array.prototype.slice.call(document.querySelectorAll('.rotator-dot'));
+  var images = Array.prototype.slice.call(document.querySelectorAll('.hero-slide'));
   var pauseBtn = document.getElementById('rotator-pause');
   var current = 0, timer = null, paused = false, seq = 0;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -106,6 +109,9 @@
     dots.forEach(function (d, k) {
       d.classList.toggle('is-active', k === n);
       d.setAttribute('aria-pressed', k === n ? 'true' : 'false');
+    });
+    images.forEach(function (im, k) {
+      im.classList.toggle('is-active', k === slides[n].img);
     });
   }
   function show(n) {
