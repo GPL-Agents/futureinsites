@@ -1662,10 +1662,15 @@
     ctx.clearRect(0, 0, w, h);
     pointer.x += (pointer.targetX - pointer.x) * 0.14;
     pointer.y += (pointer.targetY - pointer.y) * 0.14;
-    pointer.strength += ((pointer.active ? 1 : 0) - pointer.strength) * 0.08;
+    pointer.energy *= Math.pow(0.001, dt / 900);
+    pointer.burst *= Math.pow(0.001, dt / 420);
     var ax = Math.sin(t * 0.00005) * 0.3;
     var cy = Math.cos(ay), sy = Math.sin(ay), cx = Math.cos(ax), sx = Math.sin(ax);
     var scale = Math.max(w, h) * 0.75, fov = 2.6;
+    var letterCenterX = w * (w < 700 ? 0.5 : 0.56);
+    var letterCenterY = h * 0.48;
+    var letterScaleX = Math.min(1, w / 700);
+    var letterScaleY = Math.min(1, h / 700);
     for (var i = 0; i < N; i++) {
       var s = stars[i];
       if (dt) { s.x = wrap(s.x + s.vx * dt); s.y = wrap(s.y + s.vy * dt); s.z = wrap(s.z + s.vz * dt); }
@@ -1673,13 +1678,31 @@
       var y2 = s.y * cx - z1 * sx, z2 = s.y * sx + z1 * cx + fov;
       if (z2 < 0.3) continue;
       var px = w / 2 + (x1 / z2) * scale, py = h / 2 + (y2 / z2) * scale;
-      var followRate = dt ? 1 - Math.pow(1 - s.follow, dt / 16) : 0;
-      var targetOx = pointer.strength * (pointer.x - px);
-      var targetOy = pointer.strength * (pointer.y - py);
+      var letter = letterPoints[s.targetIndex % Math.max(letterPoints.length, 1)] || { x: 0, y: 0 };
+      var targetX = letterCenterX + letter.x * letterScaleX;
+      var targetY = letterCenterY + letter.y * letterScaleY;
+      var settle = pointer.energy > 0.06 ? 0.012 : 0.05;
+      var targetOx = (1 - pointer.energy) * (targetX - px) + pointer.energy * 0.65 * (pointer.x - px);
+      var targetOy = (1 - pointer.energy) * (targetY - py) + pointer.energy * 0.65 * (pointer.y - py);
+      var followRate = dt ? 1 - Math.pow(1 - settle, dt / 16) : 0;
       s.ox += (targetOx - s.ox) * followRate;
       s.oy += (targetOy - s.oy) * followRate;
+      if (pointer.burst > 0.01) {
+        var awayX = px - pointer.x, awayY = py - pointer.y;
+        var awayLength = Math.max(Math.sqrt(awayX * awayX + awayY * awayY), 1);
+        s.ox += (awayX / awayLength * 7 + rnd(8)) * pointer.burst;
+        s.oy += (awayY / awayLength * 7 + rnd(8)) * pointer.burst;
+      }
       px += s.ox;
       py += s.oy;
+      s.cooldown -= dt / 1000;
+      if (pointer.energy < 0.06 && s.cooldown <= 0 && Math.hypot(px - targetX, py - targetY) < 4) {
+        var entryAngle = Math.random() * 6.283;
+        var entryRadius = Math.max(w, h) * 0.7;
+        s.ox = targetX - px + Math.cos(entryAngle) * entryRadius;
+        s.oy = targetY - py + Math.sin(entryAngle) * entryRadius;
+        s.cooldown = 0.7 + Math.random() * 1.8;
+      }
       if (px < -10 || px > w + 10 || py < -10 || py > h + 10) continue;
       var d = Math.max(0, Math.min(1, 1 - (z2 - 1.2) / 2.8));
       var tw = reduce ? 1 : 0.7 + 0.3 * Math.sin(t * 0.0015 + s.tw);
