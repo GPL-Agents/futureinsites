@@ -1640,15 +1640,42 @@
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var N = window.innerWidth < 700 ? 140 : 260, stars = [];
   var w = 0, h = 0, ay = 0, last = 0, raf = 0, visible = true;
-  var pointer = { x: 0, y: 0, targetX: 0, targetY: 0, strength: 0, active: false };
+  var letterPoints = [];
+  var pointer = { x: 0, y: 0, targetX: 0, targetY: 0, energy: 0, burst: 0, active: false, lastX: 0, lastY: 0 };
   function rnd(a) { return (Math.random() * 2 - 1) * a; }
+  function buildLetterPoints() {
+    var map = document.createElement('canvas');
+    var mapCtx = map.getContext('2d');
+    var mw = 520, mh = 260, step = window.innerWidth < 700 ? 6 : 5;
+    map.width = mw; map.height = mh;
+    mapCtx.clearRect(0, 0, mw, mh);
+    mapCtx.fillStyle = '#fff';
+    mapCtx.font = '800 204px Manrope, Arial Black, sans-serif';
+    mapCtx.textAlign = 'center';
+    mapCtx.textBaseline = 'middle';
+    mapCtx.fillText('AI', mw / 2, mh / 2 + 8);
+    var pixels = mapCtx.getImageData(0, 0, mw, mh).data;
+    var raw = [];
+    for (var y = 0; y < mh; y += step) {
+      for (var x = 0; x < mw; x += step) {
+        if (pixels[(y * mw + x) * 4 + 3] > 100) raw.push({ x: x - mw / 2, y: y - mh / 2 });
+      }
+    }
+    for (var i = raw.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var swap = raw[i]; raw[i] = raw[j]; raw[j] = swap;
+    }
+    letterPoints = raw;
+  }
   for (var i = 0; i < N; i++) {
     stars.push({
       x: rnd(1), y: rnd(1), z: rnd(1),
       vx: rnd(0.00004), vy: rnd(0.00004), vz: rnd(0.00004),
       ox: 0, oy: 0,
       follow: 0.006 + Math.pow(Math.random(), 1.7) * 0.055,
-      tw: Math.random() * 6.283
+      tw: Math.random() * 6.283,
+      targetIndex: i,
+      cooldown: Math.random() * 1.8
     });
   }
   function resize() {
@@ -1656,6 +1683,7 @@
     w = hero.clientWidth; h = hero.clientHeight;
     c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    buildLetterPoints();
   }
   function wrap(v) { return v > 1 ? v - 2 : (v < -1 ? v + 2 : v); }
   function draw(t, dt) {
