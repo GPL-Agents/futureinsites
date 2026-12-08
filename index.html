@@ -91,7 +91,7 @@
 (function(){
   var slides = [
     { h: 'AI solutions that<br><em>do the work.</em>', p: 'Agents, automation, and connected workflows for intake, follow-ups, documents, and the handoffs between your tools. Your team approves what matters.', img: 0 },
-    { h: 'Sites and apps<br><em>built to fit</em>', p: 'Fast, mobile-first websites with booking and client portals, plus custom apps built for your business to reduce software costs and improve efficiency.', img: 1 }
+    { h: 'Sites and apps<br><em>built to fit</em>', p: 'Fast, mobile-first websites with booking and client portals, plus custom apps built for your business to reduce costs and improve efficiency.', img: 1 }
   ];
   var h = document.getElementById('hero-title');
   var intro = document.getElementById('hero-intro');
@@ -100,6 +100,7 @@
   var images = Array.prototype.slice.call(document.querySelectorAll('.hero-slide'));
   var pauseBtn = document.getElementById('rotator-pause');
   var current = 0, timer = null, paused = false, seq = 0;
+  var slideDurations = [5000, 7000];
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function paint(n) {
@@ -115,6 +116,7 @@
     });
   }
   function show(n) {
+    current = n;
     var token = ++seq;
     wrap.classList.add('is-swapping');
     window.setTimeout(function () {
@@ -123,8 +125,8 @@
       wrap.classList.remove('is-swapping');
     }, 160);
   }
-  function stop() { if (timer) { window.clearInterval(timer); timer = null; } }
-  function start() { stop(); if (!paused && !reduce) timer = window.setInterval(function () { show((current + 1) % slides.length); }, 5000); }
+  function stop() { if (timer) { window.clearTimeout(timer); timer = null; } }
+  function start() { stop(); if (!paused && !reduce) timer = window.setTimeout(function () { show((current + 1) % slides.length); start(); }, slideDurations[current]); }
   function setPaused(v) {
     paused = v;
     if (pauseBtn) { pauseBtn.textContent = v ? 'Play' : 'Pause'; pauseBtn.setAttribute('aria-pressed', v ? 'true' : 'false'); }
