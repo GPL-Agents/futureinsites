@@ -100,6 +100,13 @@
     mask-image: radial-gradient(ellipse 95% 95% at 50% 45%, black 35%, transparent 100%);
     -webkit-mask-image: radial-gradient(ellipse 95% 95% at 50% 45%, black 35%, transparent 100%);
   }
+  .hero-ai {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0; display: block;
+    opacity: 0;
+    mask-image: radial-gradient(ellipse 95% 95% at 50% 45%, black 35%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 95% 95% at 50% 45%, black 35%, transparent 100%);
+  }
   .hero::after {
     content: '';
     position: absolute; top: 20%; left: 50%;
@@ -747,6 +754,7 @@
 <!-- HERO -->
 <section class="hero">
   <canvas class="hero-stars" aria-hidden="true"></canvas>
+  <canvas class="hero-ai" aria-hidden="true"></canvas>
   <div class="hero-inner">
     <div class="hero-text">
       <div class="hero-avail"><span class="avail-dot"></span>Open to Head of AI, AI product, and AI platform leadership roles</div>
@@ -1718,6 +1726,99 @@
   document.addEventListener("visibilitychange", function () { if (!document.hidden && visible) start(); });
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (e) { visible = e[0].isIntersecting; if (visible) start(); }).observe(hero);
+  }
+})();
+</script>
+
+<script>
+/* Idle AI formation, independent of the original hero starfield */
+(function () {
+  var c = document.querySelector(".hero-ai");
+  if (!c || !c.getContext) return;
+  var ctx = c.getContext("2d"), hero = c.parentElement;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var w = 0, h = 0, last = 0, raf = 0, visible = true, inside = false, lastMove = 0, opacity = 0;
+  var points = [], particles = [];
+  var N = window.innerWidth < 700 ? 100 : 180;
+
+  function buildPoints() {
+    var map = document.createElement("canvas"), mapCtx = map.getContext("2d");
+    var mw = 440, mh = 220, step = window.innerWidth < 700 ? 7 : 5;
+    map.width = mw; map.height = mh;
+    mapCtx.fillStyle = "#fff";
+    mapCtx.font = "900 176px Arial Black, Manrope, sans-serif";
+    mapCtx.textAlign = "center";
+    mapCtx.textBaseline = "middle";
+    mapCtx.fillText("AI", mw / 2, mh / 2 + 5);
+    var pixels = mapCtx.getImageData(0, 0, mw, mh).data;
+    var raw = [];
+    for (var y = 0; y < mh; y += step) {
+      for (var x = 0; x < mw; x += step) {
+        if (pixels[(y * mw + x) * 4 + 3] > 100) raw.push({ x: x - mw / 2, y: y - mh / 2 });
+      }
+    }
+    points = raw;
+  }
+
+  function resize() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = hero.clientWidth; h = hero.clientHeight;
+    c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    buildPoints();
+    if (!particles.length) {
+      for (var i = 0; i < N; i++) {
+        particles.push({ x: Math.random() * w, y: Math.random() * h, target: i });
+      }
+    }
+  }
+
+  function draw(t, dt) {
+    var idle = inside && (t - lastMove > 260);
+    var targetOpacity = idle ? 0.95 : 0;
+    var fadeRate = dt ? 1 - Math.pow(1 - 0.1, dt / 16) : 0;
+    opacity += (targetOpacity - opacity) * fadeRate;
+    ctx.clearRect(0, 0, w, h);
+    if (opacity < 0.01) return;
+
+    var centerX = w * (w < 700 ? 0.5 : 0.56);
+    var centerY = h * 0.48;
+    var scaleX = Math.min(0.95, w / 560);
+    var scaleY = Math.min(0.95, h / 420);
+    for (var i = 0; i < particles.length; i++) {
+      var p = particles[i];
+      var point = points[p.target % Math.max(points.length, 1)] || { x: 0, y: 0 };
+      var tx = centerX + point.x * scaleX;
+      var ty = centerY + point.y * scaleY;
+      var moveRate = dt ? 1 - Math.pow(1 - 0.075, dt / 16) : 0;
+      p.x += (tx - p.x) * moveRate;
+      p.y += (ty - p.y) * moveRate;
+      var pulse = 0.8 + 0.2 * Math.sin(t * 0.002 + i);
+      var alpha = opacity * pulse;
+      ctx.fillStyle = "rgba(45,212,255," + alpha.toFixed(3) + ")";
+      ctx.beginPath(); ctx.arc(p.x, p.y, 1.1 + pulse * 0.8, 0, 6.283); ctx.fill();
+    }
+  }
+
+  function frame(t) {
+    var dt = last ? Math.min(t - last, 50) : 16; last = t;
+    draw(t, dt);
+    raf = visible && !document.hidden ? requestAnimationFrame(frame) : 0;
+  }
+  function start() { if (!raf && !reduce) { last = 0; raf = requestAnimationFrame(frame); } }
+
+  resize();
+  if (!reduce) start();
+  window.addEventListener("pointermove", function (e) {
+    var rect = hero.getBoundingClientRect();
+    inside = e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom;
+    if (inside) lastMove = performance.now();
+  }, { passive: true });
+  hero.addEventListener("pointerleave", function () { inside = false; });
+  window.addEventListener("resize", resize);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && visible) start(); });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; if (visible) start(); }).observe(hero);
   }
 })();
 </script>
