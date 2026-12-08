@@ -124,7 +124,7 @@
     }, 160);
   }
   function stop() { if (timer) { window.clearInterval(timer); timer = null; } }
-  function start() { stop(); if (!paused && !reduce) timer = window.setInterval(function () { show((current + 1) % slides.length); }, 7000); }
+  function start() { stop(); if (!paused && !reduce) timer = window.setInterval(function () { show((current + 1) % slides.length); }, 5000); }
   function setPaused(v) {
     paused = v;
     if (pauseBtn) { pauseBtn.textContent = v ? 'Play' : 'Pause'; pauseBtn.setAttribute('aria-pressed', v ? 'true' : 'false'); }
