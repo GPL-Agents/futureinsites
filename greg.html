@@ -1642,7 +1642,7 @@
   var N = window.innerWidth < 700 ? 140 : 260, stars = [];
   var w = 0, h = 0, ay = 0, last = 0, raf = 0, visible = true;
   var letterPoints = [];
-  var pointer = { x: 0, y: 0, targetX: 0, targetY: 0, energy: 0, active: false, moving: false, movementTimer: 0, lastX: 0, lastY: 0 };
+  var pointer = { x: 0, y: 0, targetX: 0, targetY: 0, strength: 0, active: false, moving: false, movementTimer: 0 };
   function rnd(a) { return (Math.random() * 2 - 1) * a; }
   function buildLetterPoints() {
     var map = document.createElement('canvas');
@@ -1691,8 +1691,8 @@
     ctx.clearRect(0, 0, w, h);
     pointer.x += (pointer.targetX - pointer.x) * 0.14;
     pointer.y += (pointer.targetY - pointer.y) * 0.14;
-    pointer.energy *= Math.pow(0.001, dt / 900);
-    pointer.burst *= Math.pow(0.001, dt / 420);
+    var strengthRate = dt ? 1 - Math.pow(1 - 0.18, dt / 16) : 0;
+    pointer.strength += ((pointer.moving ? 1 : 0) - pointer.strength) * strengthRate;
     var ax = Math.sin(t * 0.00005) * 0.3;
     var cy = Math.cos(ay), sy = Math.sin(ay), cx = Math.cos(ax), sx = Math.sin(ax);
     var scale = Math.max(w, h) * 0.75, fov = 2.6;
@@ -1710,13 +1710,10 @@
       var letter = letterPoints[s.targetIndex % Math.max(letterPoints.length, 1)] || { x: 0, y: 0 };
       var targetX = letterCenterX + letter.x * letterScaleX;
       var targetY = letterCenterY + letter.y * letterScaleY;
-      var cursorWeight = pointer.moving ? 1 : pointer.energy;
-      var letterWeight = 1 - cursorWeight;
-      var settle = 0.08 + cursorWeight * 0.18;
-      var cursorTargetX = pointer.x + s.x * 95;
-      var cursorTargetY = pointer.y + s.y * 95;
-      var targetOx = letterWeight * (targetX - px) + cursorWeight * (cursorTargetX - px);
-      var targetOy = letterWeight * (targetY - py) + cursorWeight * (cursorTargetY - py);
+      var letterWeight = 1 - pointer.strength;
+      var targetOx = pointer.strength * (pointer.x - px) + letterWeight * (targetX - px);
+      var targetOy = pointer.strength * (pointer.y - py) + letterWeight * (targetY - py);
+      var settle = pointer.strength * s.follow + letterWeight * 0.065;
       var followRate = dt ? 1 - Math.pow(1 - settle, dt / 16) : 0;
       s.ox += (targetOx - s.ox) * followRate;
       s.oy += (targetOy - s.oy) * followRate;
@@ -1725,9 +1722,8 @@
       if (px < -10 || px > w + 10 || py < -10 || py > h + 10) continue;
       var d = Math.max(0, Math.min(1, 1 - (z2 - 1.2) / 2.8));
       var tw = reduce ? 1 : 0.7 + 0.3 * Math.sin(t * 0.0015 + s.tw);
-      var letterPresence = letterWeight;
-      var r = 0.5 + d * 1.8 + letterPresence * 0.55;
-      var a = ((0.14 + d * 0.7) + letterPresence * 0.35) * tw;
+      var r = 0.5 + d * 1.8 + letterWeight * 0.55;
+      var a = ((0.14 + d * 0.7) + letterWeight * 0.35) * tw;
       if (d > 0.6) {
         ctx.fillStyle = "rgba(45,212,255," + (a * 0.18).toFixed(3) + ")";
         ctx.beginPath(); ctx.arc(px, py, r * 3.2, 0, 6.283); ctx.fill();
@@ -1754,13 +1750,9 @@
       }
       pointer.targetX = e.clientX - rect.left;
       pointer.targetY = e.clientY - rect.top;
-      var movement = Math.hypot(pointer.targetX - pointer.lastX, pointer.targetY - pointer.lastY);
-      pointer.energy = 1;
       pointer.moving = true;
       window.clearTimeout(pointer.movementTimer);
       pointer.movementTimer = window.setTimeout(function () { pointer.moving = false; }, 180);
-      pointer.lastX = pointer.targetX;
-      pointer.lastY = pointer.targetY;
       if (!pointer.active) { pointer.x = pointer.targetX; pointer.y = pointer.targetY; }
       pointer.active = true;
     }, { passive: true });
