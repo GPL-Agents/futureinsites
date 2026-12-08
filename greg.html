@@ -1729,6 +1729,11 @@
       var rect = hero.getBoundingClientRect();
       pointer.targetX = e.clientX - rect.left;
       pointer.targetY = e.clientY - rect.top;
+      var movement = Math.hypot(pointer.targetX - pointer.lastX, pointer.targetY - pointer.lastY);
+      pointer.energy = Math.min(1, pointer.energy + Math.min(0.5, 0.16 + movement / 90));
+      pointer.burst = Math.min(1, pointer.burst + Math.min(0.55, 0.2 + movement / 80));
+      pointer.lastX = pointer.targetX;
+      pointer.lastY = pointer.targetY;
       if (!pointer.active) { pointer.x = pointer.targetX; pointer.y = pointer.targetY; }
       pointer.active = true;
     }, { passive: true });
