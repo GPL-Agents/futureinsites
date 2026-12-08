@@ -1738,6 +1738,7 @@
   var ctx = c.getContext("2d"), hero = c.parentElement;
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var w = 0, h = 0, last = 0, raf = 0, visible = true, inside = false, lastMove = 0, opacity = 0;
+  var focusX = 0, focusY = 0;
   var points = [], particles = [];
   var N = window.innerWidth < 700 ? 100 : 180;
 
@@ -1782,8 +1783,8 @@
     ctx.clearRect(0, 0, w, h);
     if (opacity < 0.01) return;
 
-    var centerX = w * (w < 700 ? 0.5 : 0.56);
-    var centerY = h * 0.48;
+    var centerX = inside ? focusX : w * 0.5;
+    var centerY = inside ? focusY : h * 0.48;
     var scaleX = Math.min(0.95, w / 560);
     var scaleY = Math.min(0.95, h / 420);
     for (var i = 0; i < particles.length; i++) {
@@ -1814,8 +1815,11 @@
     inside = true;
     lastMove = performance.now();
   }, { passive: true });
-  hero.addEventListener("pointermove", function () {
+  hero.addEventListener("pointermove", function (e) {
+    var rect = hero.getBoundingClientRect();
     inside = true;
+    focusX = e.clientX - rect.left;
+    focusY = e.clientY - rect.top;
     lastMove = performance.now();
   }, { passive: true });
   hero.addEventListener("pointerleave", function () { inside = false; });
