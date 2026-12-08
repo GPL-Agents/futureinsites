@@ -1745,10 +1745,19 @@
     var raw = [];
     function segment(x1, y1, x2, y2) {
       var distance = Math.hypot(x2 - x1, y2 - y1);
-      var steps = Math.max(1, Math.ceil(distance / 7));
+      var steps = Math.max(1, Math.ceil(distance / 5));
+      var normalX = -(y2 - y1) / distance;
+      var normalY = (x2 - x1) / distance;
       for (var i = 0; i <= steps; i++) {
         var t = i / steps;
-        raw.push({ x: x1 + (x2 - x1) * t - 220, y: y1 + (y2 - y1) * t - 110 });
+        var baseX = x1 + (x2 - x1) * t;
+        var baseY = y1 + (y2 - y1) * t;
+        for (var band = -2; band <= 2; band++) {
+          raw.push({
+            x: baseX + normalX * band * 3.5 + (Math.random() - 0.5) * 3 - 220,
+            y: baseY + normalY * band * 3.5 + (Math.random() - 0.5) * 3 - 110
+          });
+        }
       }
     }
     /* Explicit strokes keep the letters legible regardless of loaded fonts. */
@@ -1758,7 +1767,11 @@
     segment(282, 28, 358, 28);
     segment(320, 28, 320, 190);
     segment(282, 190, 358, 190);
-    points = raw;
+    for (var i = raw.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var swap = raw[i]; raw[i] = raw[j]; raw[j] = swap;
+    }
+    points = raw.slice(0, N);
   }
 
   function resize() {
