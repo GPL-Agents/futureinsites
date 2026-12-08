@@ -340,7 +340,7 @@
 
     <div id="fis-chat-panel">
       <div id="fis-chat-header">
-        <div id="fis-chat-header-avatar">${MODE === 'greg' ? '<img src="/images/greg-assistant-avatar.png" alt="">' : 'F'}</div>
+        <div id="fis-chat-header-avatar"><img src="/images/greg-assistant-avatar.png" alt=""></div>
         <div id="fis-chat-header-info">
           <div id="fis-chat-header-name">${MODE === 'greg' ? 'Ask about Greg' : 'FutureInSites AI'}</div>
           <div id="fis-chat-header-status">Online</div>

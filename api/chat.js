@@ -16,6 +16,8 @@ const GREG_SOURCE_NAMES = new Set([
 ]);
 
 const GREG_OUT_OF_SCOPE = /(?:home address|personal address|private address|phone number|personal phone|private email|password|social security|ssn|medical|health|diagnos|family member|children|spouse|dating|political affiliation|religion|salary|compensation|bank|financial account|legal advice|criminal record|drug use|private message|private conversation)/i;
+const SITE_MIN_RELEVANCE = 0.38;
+const SITE_REFUSAL = "I can help with FutureInSites, its services, approach, research, case studies, and published AI guidance. I cannot help with unrelated questions.";
 
 const GREG_SYSTEM_PROMPT = `You are Greg Loeffelholz's professional profile assistant on futureinsites.com/greg.
 
@@ -77,6 +79,42 @@ function retrieveGregFallback(query, chunks, topK = 5) {
     .filter(chunk => chunk.score > 0)
     .sort((a, b) => b.score - a.score)
     .slice(0, topK);
+}
+
+function readSiteFallbackChunks() {
+  const excludedDirs = new Set(['.git', 'node_modules', 'archive', 'clients', 'internal', 'tools', 'knowledge', 'api', 'images', 'js', 'css', 'partials', 'scripts', 'tests']);
+  const excludedFiles = new Set(['greg.html', 'hire-greg.html']);
+  const results = [];
+
+  function walk(dir) {
+    if (!fs.existsSync(dir)) return;
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (entry.name.startsWith('.fuse_hidden')) continue;
+      const filePath = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        if (!excludedDirs.has(entry.name)) walk(filePath);
+        continue;
+      }
+      if (!entry.name.endsWith('.html') || excludedFiles.has(entry.name)) continue;
+      const relative = path.relative(process.cwd(), filePath).split(path.sep).join('/');
+      const raw = fs.readFileSync(filePath, 'utf8');
+      const text = cleanGregText(raw).replace(/\[contact detail omitted\]/g, 'contact FutureInSites');
+      const parts = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [text];
+      let current = '';
+      let index = 0;
+      for (const part of parts) {
+        if ((current + part).length > 900 && current) {
+          results.push({ id: `${relative}#fallback-${index++}`, source: relative, title: relative, url: `https://www.futureinsites.com/${relative.replace(/index\.html$/, '')}`, text: current.trim(), embedding: null });
+          current = '';
+        }
+        current += ` ${part}`;
+      }
+      if (current.trim()) results.push({ id: `${relative}#fallback-${index}`, source: relative, title: relative, url: `https://www.futureinsites.com/${relative.replace(/index\.html$/, '')}`, text: current.trim(), embedding: null });
+    }
+  }
+
+  walk(process.cwd());
+  return results;
 }
 
 // ─── Find & load knowledge JSON (try multiple paths) ───
@@ -146,13 +184,22 @@ function formatContext(chunks) {
 // ─── System prompt ───
 const SYSTEM_PROMPT = `You are the FutureInSites AI assistant. You answer questions about FutureInSites, an AI Strategy & Engineering consultancy founded by Greg Loeffelholz.
 
-Answer based ONLY on the context provided. If the context doesn't contain enough information to answer, say so clearly -- do not make up information.
+Answer based ONLY on the retrieved public website context provided. If the context doesn't contain enough information to answer, say so clearly, do not make up information. Answer only questions that are about FutureInSites or topics directly covered by its published website.
 
 When relevant, mention specific services: personal AI agent setup, AI readiness assessments, strategy & roadmaps, vendor selection, AI governance, build & integration, embedded AI engineering, team training, knowledge assistants, document intelligence, intake & communication, documentation automation, and operational analysis.
 
 Keep answers concise and helpful. If the user asks about pricing, direct them to contact FutureInSites at strategy@futureinsites.com.
 
-For questions about Greg Loeffelholz specifically, draw from his career narrative and resume when they are in the knowledge base.`;
+Do not use private resume or career narrative files in this site-wide mode. For questions about Greg Loeffelholz, use only what the public website pages say.`;
+
+function sendEventStream(res, text) {
+  res.setHeader('Content-Type', 'text/event-stream');
+  res.setHeader('Cache-Control', 'no-cache');
+  res.setHeader('Connection', 'keep-alive');
+  res.write(`data: ${JSON.stringify({ text })}\n\n`);
+  res.write('data: [DONE]\n\n');
+  return res.end();
+}
 
 // ─── Handler ───
 module.exports = async (req, res) => {
@@ -170,14 +217,7 @@ module.exports = async (req, res) => {
   }
 
   const gregMode = mode === 'greg';
-  if (gregMode && GREG_OUT_OF_SCOPE.test(message)) {
-    res.setHeader('Content-Type', 'text/event-stream');
-    res.setHeader('Cache-Control', 'no-cache');
-    res.setHeader('Connection', 'keep-alive');
-    res.write(`data: ${JSON.stringify({ text: "I can help with Greg's professional background, experience, public work, and the roles or engagements he describes. I cannot help with private or sensitive personal questions." })}\n\n`);
-    res.write('data: [DONE]\n\n');
-    return res.end();
-  }
+  if (gregMode && GREG_OUT_OF_SCOPE.test(message)) return sendEventStream(res, "I can help with Greg's professional background, experience, public work, and the roles or engagements he describes. I cannot help with private or sensitive personal questions.");
 
   try {
     const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
@@ -198,7 +238,7 @@ module.exports = async (req, res) => {
     // scheduled embeddings artifact is regenerated.
     const candidateChunks = gregMode
       ? kb.chunks.filter(c => GREG_SOURCE_NAMES.has(c.source) && c.source !== 'knowledge/Greg_Loeffelholz_AI_Resume.txt')
-      : kb.chunks;
+      : kb.chunks.filter(c => c.url);
     const topChunks = retrieve(qEmb, candidateChunks, gregMode ? 8 : 5);
     if (gregMode) {
       const existingSources = new Set(topChunks.map(c => c.source));
@@ -208,6 +248,14 @@ module.exports = async (req, res) => {
         if (!topChunks.some(existing => existing.id === chunk.id)) topChunks.push(chunk);
       }
     }
+    if (!gregMode) {
+      const fallbackChunks = retrieveGregFallback(message, readSiteFallbackChunks(), 5);
+      for (const chunk of fallbackChunks) {
+        if (!topChunks.some(existing => existing.id === chunk.id)) topChunks.push(chunk);
+      }
+      topChunks.sort((a, b) => b.score - a.score);
+    }
+    if (!gregMode && (!topChunks.length || topChunks[0].score < SITE_MIN_RELEVANCE)) return sendEventStream(res, SITE_REFUSAL);
     const context = formatContext(topChunks);
 
     // 3. Build messages
