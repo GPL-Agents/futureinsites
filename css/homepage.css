@@ -152,5 +152,5 @@ main>.home-hero+.time-evidence{border-top:0}
 @media (max-width:560px){.hero-photo{min-height:0}}
 
 /* Keep the transparent apps-and-sites composition fully visible in the second slide. */
-.hero-photo img.hero-work-slide{object-fit:cover;object-position:left center;transform:scale(1.14);transform-origin:left center}
+.hero-photo img.hero-work-slide{object-fit:contain;object-position:left center}
 
