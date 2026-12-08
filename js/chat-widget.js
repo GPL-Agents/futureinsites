@@ -120,6 +120,14 @@
       font-weight: 800;
       font-size: 12px;
       flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    #fis-chat-header-avatar img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
     }
 
     #fis-chat-header-info { flex: 1; }
@@ -325,14 +333,14 @@
   container.id = 'fis-chat-bubble';
 
   container.innerHTML = `
-    <button id="fis-chat-toggle" aria-label="Open AI chat">
+    <button id="fis-chat-toggle" aria-label="${MODE === 'greg' ? 'Ask about Greg' : 'Open AI chat'}">
       <svg class="chat-icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
       <span class="close-icon" aria-hidden="true">✕</span>
     </button>
 
     <div id="fis-chat-panel">
       <div id="fis-chat-header">
-        <div id="fis-chat-header-avatar">F</div>
+        <div id="fis-chat-header-avatar">${MODE === 'greg' ? '<img src="/images/greg-assistant-avatar.png" alt="">' : 'F'}</div>
         <div id="fis-chat-header-info">
           <div id="fis-chat-header-name">${MODE === 'greg' ? 'Ask about Greg' : 'FutureInSites AI'}</div>
           <div id="fis-chat-header-status">Online</div>
