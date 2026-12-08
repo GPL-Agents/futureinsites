@@ -560,6 +560,13 @@
 
   closeBtn.addEventListener('click', close);
 
+  document.querySelectorAll('[data-open-chat]').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      open();
+    });
+  });
+
   sendBtn.addEventListener('click', () => sendMessage(input.value));
 
   input.addEventListener('input', autoResizeInput);
