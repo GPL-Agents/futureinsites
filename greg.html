@@ -1742,21 +1742,22 @@
   var N = window.innerWidth < 700 ? 100 : 180;
 
   function buildPoints() {
-    var map = document.createElement("canvas"), mapCtx = map.getContext("2d");
-    var mw = 440, mh = 220, step = window.innerWidth < 700 ? 7 : 5;
-    map.width = mw; map.height = mh;
-    mapCtx.fillStyle = "#fff";
-    mapCtx.font = "900 176px Arial Black, Manrope, sans-serif";
-    mapCtx.textAlign = "center";
-    mapCtx.textBaseline = "middle";
-    mapCtx.fillText("AI", mw / 2, mh / 2 + 5);
-    var pixels = mapCtx.getImageData(0, 0, mw, mh).data;
     var raw = [];
-    for (var y = 0; y < mh; y += step) {
-      for (var x = 0; x < mw; x += step) {
-        if (pixels[(y * mw + x) * 4 + 3] > 100) raw.push({ x: x - mw / 2, y: y - mh / 2 });
+    function segment(x1, y1, x2, y2) {
+      var distance = Math.hypot(x2 - x1, y2 - y1);
+      var steps = Math.max(1, Math.ceil(distance / 7));
+      for (var i = 0; i <= steps; i++) {
+        var t = i / steps;
+        raw.push({ x: x1 + (x2 - x1) * t - 220, y: y1 + (y2 - y1) * t - 110 });
       }
     }
+    /* Explicit strokes keep the letters legible regardless of loaded fonts. */
+    segment(48, 190, 110, 28);
+    segment(110, 28, 172, 190);
+    segment(72, 128, 148, 128);
+    segment(282, 28, 358, 28);
+    segment(320, 28, 320, 190);
+    segment(282, 190, 358, 190);
     points = raw;
   }
 
@@ -1809,10 +1810,13 @@
 
   resize();
   if (!reduce) start();
-  window.addEventListener("pointermove", function (e) {
-    var rect = hero.getBoundingClientRect();
-    inside = e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom;
-    if (inside) lastMove = performance.now();
+  hero.addEventListener("pointerenter", function () {
+    inside = true;
+    lastMove = performance.now();
+  }, { passive: true });
+  hero.addEventListener("pointermove", function () {
+    inside = true;
+    lastMove = performance.now();
   }, { passive: true });
   hero.addEventListener("pointerleave", function () { inside = false; });
   window.addEventListener("resize", resize);
