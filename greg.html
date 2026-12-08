@@ -1739,34 +1739,26 @@
   var w = 0, h = 0, last = 0, raf = 0, visible = true, inside = false, lastMove = 0, opacity = 0;
   var focusX = 0, focusY = 0;
   var points = [], particles = [];
-  var N = window.innerWidth < 700 ? 100 : 180;
+  var N = window.innerWidth < 700 ? 150 : 260;
 
   function buildPoints() {
+    var map = document.createElement("canvas"), mapCtx = map.getContext("2d");
+    var mw = 600, mh = 330, step = window.innerWidth < 700 ? 6 : 5;
+    map.width = mw; map.height = mh;
+    mapCtx.fillStyle = "#fff";
+    mapCtx.font = "900 252px Arial Black, Manrope, sans-serif";
+    mapCtx.textAlign = "center";
+    mapCtx.textBaseline = "middle";
+    mapCtx.fillText("AI", mw / 2, mh / 2 + 8);
+    var pixels = mapCtx.getImageData(0, 0, mw, mh).data;
     var raw = [];
-    function segment(x1, y1, x2, y2) {
-      var distance = Math.hypot(x2 - x1, y2 - y1);
-      var steps = Math.max(1, Math.ceil(distance / 5));
-      var normalX = -(y2 - y1) / distance;
-      var normalY = (x2 - x1) / distance;
-      for (var i = 0; i <= steps; i++) {
-        var t = i / steps;
-        var baseX = x1 + (x2 - x1) * t;
-        var baseY = y1 + (y2 - y1) * t;
-        for (var band = -2; band <= 2; band++) {
-          raw.push({
-            x: baseX + normalX * band * 3.5 + (Math.random() - 0.5) * 3 - 220,
-            y: baseY + normalY * band * 3.5 + (Math.random() - 0.5) * 3 - 110
-          });
+    for (var y = 0; y < mh; y += step) {
+      for (var x = 0; x < mw; x += step) {
+        if (pixels[(y * mw + x) * 4 + 3] > 100) {
+          raw.push({ x: x - mw / 2, y: y - mh / 2 });
         }
       }
     }
-    /* Explicit strokes keep the letters legible regardless of loaded fonts. */
-    segment(48, 190, 110, 28);
-    segment(110, 28, 172, 190);
-    segment(72, 128, 148, 128);
-    segment(282, 28, 358, 28);
-    segment(320, 28, 320, 190);
-    segment(282, 190, 358, 190);
     for (var i = raw.length - 1; i > 0; i--) {
       var j = Math.floor(Math.random() * (i + 1));
       var swap = raw[i]; raw[i] = raw[j]; raw[j] = swap;
