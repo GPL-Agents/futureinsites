@@ -781,7 +781,7 @@
         </div>
       </div>
 
-      
+
 
       <div class="hero-ctas">
         <button type="button" class="btn btn-primary" data-open-inquiry>Discuss Opportunity</button>
@@ -1641,33 +1641,8 @@
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var N = window.innerWidth < 700 ? 140 : 260, stars = [];
   var w = 0, h = 0, ay = 0, last = 0, raf = 0, visible = true;
-  var letterPoints = [];
-  var pointer = { x: 0, y: 0, targetX: 0, targetY: 0, strength: 0, active: false, moving: false, movementTimer: 0 };
+  var pointer = { x: 0, y: 0, targetX: 0, targetY: 0, strength: 0, active: false };
   function rnd(a) { return (Math.random() * 2 - 1) * a; }
-  function buildLetterPoints() {
-    var map = document.createElement('canvas');
-    var mapCtx = map.getContext('2d');
-    var mw = 520, mh = 260, step = window.innerWidth < 700 ? 6 : 5;
-    map.width = mw; map.height = mh;
-    mapCtx.clearRect(0, 0, mw, mh);
-    mapCtx.fillStyle = '#fff';
-    mapCtx.font = '800 204px Manrope, Arial Black, sans-serif';
-    mapCtx.textAlign = 'center';
-    mapCtx.textBaseline = 'middle';
-    mapCtx.fillText('AI', mw / 2, mh / 2 + 8);
-    var pixels = mapCtx.getImageData(0, 0, mw, mh).data;
-    var raw = [];
-    for (var y = 0; y < mh; y += step) {
-      for (var x = 0; x < mw; x += step) {
-        if (pixels[(y * mw + x) * 4 + 3] > 100) raw.push({ x: x - mw / 2, y: y - mh / 2 });
-      }
-    }
-    for (var i = raw.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var swap = raw[i]; raw[i] = raw[j]; raw[j] = swap;
-    }
-    letterPoints = raw;
-  }
   for (var i = 0; i < N; i++) {
     stars.push({
       x: rnd(1), y: rnd(1), z: rnd(1),
@@ -1675,8 +1650,7 @@
       ox: 0, oy: 0,
       follow: 0.006 + Math.pow(Math.random(), 1.7) * 0.055,
       tw: Math.random() * 6.283,
-      targetIndex: i,
-      cooldown: Math.random() * 1.8
+      
     });
   }
   function resize() {
@@ -1684,22 +1658,16 @@
     w = hero.clientWidth; h = hero.clientHeight;
     c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    buildLetterPoints();
   }
   function wrap(v) { return v > 1 ? v - 2 : (v < -1 ? v + 2 : v); }
   function draw(t, dt) {
     ctx.clearRect(0, 0, w, h);
     pointer.x += (pointer.targetX - pointer.x) * 0.14;
     pointer.y += (pointer.targetY - pointer.y) * 0.14;
-    var strengthRate = dt ? 1 - Math.pow(1 - 0.18, dt / 16) : 0;
-    pointer.strength += ((pointer.moving ? 1 : 0) - pointer.strength) * strengthRate;
+    pointer.strength += ((pointer.active ? 1 : 0) - pointer.strength) * 0.08;
     var ax = Math.sin(t * 0.00005) * 0.3;
     var cy = Math.cos(ay), sy = Math.sin(ay), cx = Math.cos(ax), sx = Math.sin(ax);
     var scale = Math.max(w, h) * 0.75, fov = 2.6;
-    var letterCenterX = w * (w < 700 ? 0.5 : 0.56);
-    var letterCenterY = h * 0.48;
-    var letterScaleX = Math.min(0.9, w / 640);
-    var letterScaleY = Math.min(0.9, h / 420);
     for (var i = 0; i < N; i++) {
       var s = stars[i];
       if (dt) { s.x = wrap(s.x + s.vx * dt); s.y = wrap(s.y + s.vy * dt); s.z = wrap(s.z + s.vz * dt); }
@@ -1707,14 +1675,9 @@
       var y2 = s.y * cx - z1 * sx, z2 = s.y * sx + z1 * cx + fov;
       if (z2 < 0.3) continue;
       var px = w / 2 + (x1 / z2) * scale, py = h / 2 + (y2 / z2) * scale;
-      var letter = letterPoints[s.targetIndex % Math.max(letterPoints.length, 1)] || { x: 0, y: 0 };
-      var targetX = letterCenterX + letter.x * letterScaleX;
-      var targetY = letterCenterY + letter.y * letterScaleY;
-      var letterWeight = 1 - pointer.strength;
-      var targetOx = pointer.strength * (pointer.x - px) + letterWeight * (targetX - px);
-      var targetOy = pointer.strength * (pointer.y - py) + letterWeight * (targetY - py);
-      var settle = pointer.strength * s.follow + letterWeight * 0.065;
-      var followRate = dt ? 1 - Math.pow(1 - settle, dt / 16) : 0;
+      var followRate = dt ? 1 - Math.pow(1 - s.follow, dt / 16) : 0;
+      var targetOx = pointer.strength * (pointer.x - px);
+      var targetOy = pointer.strength * (pointer.y - py);
       s.ox += (targetOx - s.ox) * followRate;
       s.oy += (targetOy - s.oy) * followRate;
       px += s.ox;
@@ -1722,8 +1685,7 @@
       if (px < -10 || px > w + 10 || py < -10 || py > h + 10) continue;
       var d = Math.max(0, Math.min(1, 1 - (z2 - 1.2) / 2.8));
       var tw = reduce ? 1 : 0.7 + 0.3 * Math.sin(t * 0.0015 + s.tw);
-      var r = 0.5 + d * 1.8 + letterWeight * 0.55;
-      var a = ((0.14 + d * 0.7) + letterWeight * 0.35) * tw;
+      var r = 0.4 + d * 1.8, a = (0.12 + d * 0.7) * tw;
       if (d > 0.6) {
         ctx.fillStyle = "rgba(45,212,255," + (a * 0.18).toFixed(3) + ")";
         ctx.beginPath(); ctx.arc(px, py, r * 3.2, 0, 6.283); ctx.fill();
@@ -1742,22 +1704,15 @@
   resize();
   if (reduce) { draw(0, 0); } else { start(); }
   if (!reduce) {
-    window.addEventListener("pointermove", function (e) {
+    hero.addEventListener("pointermove", function (e) {
       var rect = hero.getBoundingClientRect();
-      if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) {
-        pointer.active = false;
-        return;
-      }
       pointer.targetX = e.clientX - rect.left;
       pointer.targetY = e.clientY - rect.top;
-      pointer.moving = true;
-      window.clearTimeout(pointer.movementTimer);
-      pointer.movementTimer = window.setTimeout(function () { pointer.moving = false; }, 180);
       if (!pointer.active) { pointer.x = pointer.targetX; pointer.y = pointer.targetY; }
       pointer.active = true;
     }, { passive: true });
-    hero.addEventListener("pointerleave", function () { pointer.active = false; pointer.moving = false; });
-    hero.addEventListener("pointercancel", function () { pointer.active = false; pointer.moving = false; });
+    hero.addEventListener("pointerleave", function () { pointer.active = false; });
+    hero.addEventListener("pointercancel", function () { pointer.active = false; });
   }
   window.addEventListener("resize", function () { resize(); if (reduce) draw(0, 0); });
   document.addEventListener("visibilitychange", function () { if (!document.hidden && visible) start(); });
