@@ -114,3 +114,21 @@ main>.home-hero+.time-evidence{border-top:0}
   body > nav .nav-more-btn .nav-more-arrow{font-size:12px!important;margin-left:8px!important}
   body > nav .nav-more.open > .nav-more-btn .nav-more-arrow{transform:rotate(180deg)!important}
 }
+
+/* Hero rotator: three value props, AI first */
+.hero-intro{min-height:5.4em}
+.hero-content h1,
+.hero-intro{transition:opacity .16s ease}
+.hero-content.is-swapping h1,
+.hero-content.is-swapping .hero-intro{opacity:0}
+.hero-rotator{display:flex;align-items:center;gap:10px;margin-top:20px}
+.rotator-dot{width:8px;height:8px;border-radius:999px;border:0;padding:0;background:#c7d2e0;cursor:pointer;transition:width .2s ease,background .2s ease;flex:0 0 auto}
+.rotator-dot:hover{background:#94a3b8}
+.rotator-dot.is-active{width:24px;background:#2563EB}
+.rotator-dot:focus-visible,
+.rotator-pause:focus-visible{outline:2px solid #2563EB;outline-offset:3px}
+.rotator-pause{margin-left:4px;border:0;background:none;padding:4px 2px;font:inherit;font-size:11px;font-weight:600;letter-spacing:.02em;color:#64748b;cursor:pointer}
+.rotator-pause:hover{color:#0B0C10}
+@media (prefers-reduced-motion: reduce){
+  .hero-content h1,.hero-intro,.rotator-dot{transition:none}
+}
