@@ -560,11 +560,11 @@
 
   closeBtn.addEventListener('click', close);
 
-  document.querySelectorAll('[data-open-chat]').forEach((el) => {
-    el.addEventListener('click', (e) => {
-      e.preventDefault();
-      open();
-    });
+  document.addEventListener('click', (e) => {
+    const launcher = e.target.closest('[data-open-chat]');
+    if (!launcher) return;
+    e.preventDefault();
+    open();
   });
 
   sendBtn.addEventListener('click', () => sendMessage(input.value));
