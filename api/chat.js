@@ -18,6 +18,7 @@ const GREG_SOURCE_NAMES = new Set([
 const GREG_OUT_OF_SCOPE = /(?:home address|personal address|private address|phone number|personal phone|private email|password|social security|ssn|medical|health|diagnos|family member|children|spouse|dating|political affiliation|religion|salary|compensation|bank|financial account|legal advice|criminal record|drug use|private message|private conversation)/i;
 const SITE_MIN_RELEVANCE = 0.38;
 const SITE_REFUSAL = "I can help with FutureInSites, its services, approach, research, case studies, and published AI guidance. I cannot help with unrelated questions.";
+const SITE_TOPIC_PATTERN = /\b(?:futureinsites|services?|solutions?|approach|assessment|training|pricing|cost|contact|consult(?:ing|ant)?|business|company|team|greg|ai|artificial intelligence|machine learning|automation|agent(?:s|ic)?|workflow|integration|document(?:s|ation)?|intake|scheduling|follow[- ]?ups?|governance|security|privacy|rag|retrieval|knowledge base|case stud(?:y|ies)|research|blog|primer|landscape|openclaw|saas|model(?:s|ing)?|vendor|platform|website|app(?:s|lication)?|career|hiring|role|build|built|help|offer|work)\b/i;
 
 const GREG_SYSTEM_PROMPT = `You are Greg Loeffelholz's professional profile assistant on futureinsites.com/greg.
 
@@ -190,7 +191,7 @@ When relevant, mention specific services: personal AI agent setup, AI readiness 
 
 Keep answers concise and helpful. If the user asks about pricing, direct them to contact FutureInSites at strategy@futureinsites.com.
 
-Do not use private resume or career narrative files in this site-wide mode. For questions about Greg Loeffelholz, use only what the public website pages say.`;
+Do not use private resume or career narrative files in this site-wide mode. If asked who Greg Loeffelholz is, give only the public company-level fact that he is FutureInSites' founder and principal. Do not discuss his private career background or personal details.`;
 
 function sendEventStream(res, text) {
   res.setHeader('Content-Type', 'text/event-stream');
@@ -238,7 +239,7 @@ module.exports = async (req, res) => {
     // scheduled embeddings artifact is regenerated.
     const candidateChunks = gregMode
       ? kb.chunks.filter(c => GREG_SOURCE_NAMES.has(c.source) && c.source !== 'knowledge/Greg_Loeffelholz_AI_Resume.txt')
-      : kb.chunks.filter(c => c.url);
+      : kb.chunks.filter(c => c.url && !GREG_SOURCE_NAMES.has(c.source));
     const topChunks = retrieve(qEmb, candidateChunks, gregMode ? 8 : 5);
     if (gregMode) {
       const existingSources = new Set(topChunks.map(c => c.source));
@@ -255,7 +256,7 @@ module.exports = async (req, res) => {
       }
       topChunks.sort((a, b) => b.score - a.score);
     }
-    if (!gregMode && (!topChunks.length || topChunks[0].score < SITE_MIN_RELEVANCE)) return sendEventStream(res, SITE_REFUSAL);
+    if (!gregMode && (!SITE_TOPIC_PATTERN.test(message) || !topChunks.length || topChunks[0].score < SITE_MIN_RELEVANCE)) return sendEventStream(res, SITE_REFUSAL);
     const context = formatContext(topChunks);
 
     // 3. Build messages

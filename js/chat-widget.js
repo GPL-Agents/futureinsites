@@ -384,7 +384,7 @@
   ] : [
     'What does FutureInSites do?',
     'What services do you offer?',
-    'Who is Greg Loeffelholz?',
+    'What business problems can you help with?',
     'How do I get started?',
   ];
 
@@ -421,14 +421,18 @@
     return div;
   }
 
-  function replaceTyping(text, sources) {
+  function updateTyping(text) {
     const typing = document.getElementById('fis-typing');
     if (typing) {
       typing.className = 'fis-msg bot';
       typing.textContent = text;
-      typing.id = '';
     }
+  }
 
+  function finishTyping(text, sources) {
+    updateTyping(text);
+    const typing = document.getElementById('fis-typing');
+    if (typing) typing.id = '';
     if (sources && Array.isArray(sources)) {
       const srcDiv = document.createElement('div');
       srcDiv.className = 'fis-sources';
@@ -467,7 +471,7 @@
 
       if (!resp.ok) {
         const err = await resp.json().catch(() => ({}));
-        replaceTyping(err.error || 'Something went wrong. Please try again.');
+        finishTyping(err.error || 'Something went wrong. Please try again.');
         return;
       }
 
@@ -492,7 +496,7 @@
             const parsed = JSON.parse(data);
             if (parsed.text !== undefined) {
               fullText += parsed.text;
-              replaceTyping(fullText, null);
+              updateTyping(fullText);
             }
             if (parsed.sources) {
               sources = parsed.sources;
@@ -503,10 +507,10 @@
         }
       }
 
-      replaceTyping(fullText, sources);
+      finishTyping(fullText || 'I could not generate an answer from the available site content.', sources);
       conversationHistory.push({ role: 'model', content: fullText });
     } catch (err) {
-      replaceTyping('Sorry, I had trouble connecting. Please try again.');
+      finishTyping('Sorry, I had trouble connecting. Please try again.');
     }
 
     sendBtn.disabled = false;
