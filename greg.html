@@ -100,12 +100,6 @@
     mask-image: radial-gradient(ellipse 95% 95% at 50% 45%, black 35%, transparent 100%);
     -webkit-mask-image: radial-gradient(ellipse 95% 95% at 50% 45%, black 35%, transparent 100%);
   }
-  .hero-ai {
-    position: absolute; inset: 0; width: 100%; height: 100%;
-    pointer-events: none; z-index: 0; display: block;
-    mask-image: radial-gradient(ellipse 95% 95% at 50% 45%, black 35%, transparent 100%);
-    -webkit-mask-image: radial-gradient(ellipse 95% 95% at 50% 45%, black 35%, transparent 100%);
-  }
   .hero::after {
     content: '';
     position: absolute; top: 20%; left: 50%;
@@ -753,7 +747,6 @@
 <!-- HERO -->
 <section class="hero">
   <canvas class="hero-stars" aria-hidden="true"></canvas>
-  <canvas class="hero-ai" aria-hidden="true"></canvas>
   <div class="hero-inner">
     <div class="hero-text">
       <div class="hero-avail"><span class="avail-dot"></span>Open to Head of AI, AI product, and AI platform leadership roles</div>
@@ -1640,31 +1633,60 @@
 </script>
 
 <script>
-/* Hero 3D starfield */
+/* Hero starfield: the same dots gather into an AI shape at the cursor */
 (function () {
   var c = document.querySelector(".hero-stars");
   if (!c || !c.getContext) return;
   var ctx = c.getContext("2d"), hero = c.parentElement;
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var N = window.innerWidth < 700 ? 140 : 260, stars = [];
+  var N = window.innerWidth < 700 ? 140 : 260, stars = [], points = [];
   var w = 0, h = 0, ay = 0, last = 0, raf = 0, visible = true;
   var pointer = { x: 0, y: 0, targetX: 0, targetY: 0, strength: 0, active: false };
+  var entryInit = false;
   function rnd(a) { return (Math.random() * 2 - 1) * a; }
   for (var i = 0; i < N; i++) {
     stars.push({
       x: rnd(1), y: rnd(1), z: rnd(1),
       vx: rnd(0.00004), vy: rnd(0.00004), vz: rnd(0.00004),
       ox: 0, oy: 0,
-      follow: 0.006 + Math.pow(Math.random(), 1.7) * 0.055,
+      follow: 0.025 + Math.pow(Math.random(), 1.5) * 0.06,
       tw: Math.random() * 6.283,
-
+      nextEntry: 0
     });
+  }
+  function buildPoints() {
+    var map = document.createElement("canvas"), mapCtx = map.getContext("2d");
+    var mw = 600, mh = 330, step = window.innerWidth < 700 ? 6 : 5;
+    map.width = mw; map.height = mh;
+    mapCtx.fillStyle = "#fff";
+    mapCtx.font = "900 252px sans-serif";
+    mapCtx.textAlign = "center";
+    mapCtx.textBaseline = "middle";
+    mapCtx.fillText("AI", mw / 2, mh / 2 + 8);
+    var pixels = mapCtx.getImageData(0, 0, mw, mh).data;
+    var raw = [];
+    for (var y = 0; y < mh; y += step) {
+      for (var x = 0; x < mw; x += step) {
+        if (pixels[(y * mw + x) * 4 + 3] > 100) raw.push({ x: x - mw / 2, y: y - mh / 2 });
+      }
+    }
+    for (var i = raw.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = raw[i]; raw[i] = raw[j]; raw[j] = t;
+    }
+    points = raw.slice(0, N);
+  }
+  function ensurePoints() {
+    if (points.length) return;
+    buildPoints();
+    if (!points.length) setTimeout(ensurePoints, 250);
   }
   function resize() {
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     w = hero.clientWidth; h = hero.clientHeight;
     c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    buildPoints();
   }
   function wrap(v) { return v > 1 ? v - 2 : (v < -1 ? v + 2 : v); }
   function draw(t, dt) {
@@ -1675,16 +1697,31 @@
     var ax = Math.sin(t * 0.00005) * 0.3;
     var cy = Math.cos(ay), sy = Math.sin(ay), cx = Math.cos(ax), sx = Math.sin(ax);
     var scale = Math.max(w, h) * 0.75, fov = 2.6;
+    var kx = Math.min(0.95, w / 620), ky = Math.min(0.95, h / 420);
     for (var i = 0; i < N; i++) {
       var s = stars[i];
       if (dt) { s.x = wrap(s.x + s.vx * dt); s.y = wrap(s.y + s.vy * dt); s.z = wrap(s.z + s.vz * dt); }
       var x1 = s.x * cy - s.z * sy, z1 = s.x * sy + s.z * cy;
       var y2 = s.y * cx - z1 * sx, z2 = s.y * sx + z1 * cx + fov;
-      if (z2 < 0.3) continue;
+      if (z2 < 0.45) continue;
       var px = w / 2 + (x1 / z2) * scale, py = h / 2 + (y2 / z2) * scale;
+      var pt = points[i % points.length] || { x: 0, y: 0 };
+      var tx = pointer.x + pt.x * kx + Math.cos(t * 0.0011 + s.tw) * 2.2;
+      var ty = pointer.y + pt.y * ky + Math.sin(t * 0.0013 + s.tw * 1.7) * 2.2;
+      if (!entryInit && pointer.strength > 0.4) {
+        entryInit = true;
+        for (var j = 0; j < N; j++) stars[j].nextEntry = t + 3000 + Math.random() * 9000;
+      }
       var followRate = dt ? 1 - Math.pow(1 - s.follow, dt / 16) : 0;
-      var targetOx = pointer.strength * (pointer.x - px);
-      var targetOy = pointer.strength * (pointer.y - py);
+      if (pointer.strength > 0.5 && s.nextEntry && t > s.nextEntry) {
+        var fromLeft = Math.random() < 0.5;
+        var ex = fromLeft ? -30 - Math.random() * 140 : w + 30 + Math.random() * 140;
+        s.ox = ex - px;
+        s.oy = Math.random() * h - py;
+        s.nextEntry = t + 10000 + Math.random() * 18000;
+      }
+      var targetOx = pointer.strength * (tx - px);
+      var targetOy = pointer.strength * (ty - py);
       s.ox += (targetOx - s.ox) * followRate;
       s.oy += (targetOy - s.oy) * followRate;
       px += s.ox;
@@ -1709,6 +1746,7 @@
   }
   function start() { if (!raf && !reduce) { last = 0; raf = requestAnimationFrame(frame); } }
   resize();
+  ensurePoints();
   if (reduce) { draw(0, 0); } else { start(); }
   if (!reduce) {
     hero.addEventListener("pointermove", function (e) {
@@ -1718,6 +1756,7 @@
       if (!pointer.active) { pointer.x = pointer.targetX; pointer.y = pointer.targetY; }
       pointer.active = true;
     }, { passive: true });
+    hero.addEventListener("pointerdown", function () { pointer.active = true; }, { passive: true });
     hero.addEventListener("pointerleave", function () { pointer.active = false; });
     hero.addEventListener("pointercancel", function () { pointer.active = false; });
   }
@@ -1725,126 +1764,6 @@
   document.addEventListener("visibilitychange", function () { if (!document.hidden && visible) start(); });
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (e) { visible = e[0].isIntersecting; if (visible) start(); }).observe(hero);
-  }
-})();
-</script>
-
-<script>
-/* Idle AI formation, independent of the original hero starfield */
-(function () {
-  var c = document.querySelector(".hero-ai");
-  if (!c || !c.getContext) return;
-  var ctx = c.getContext("2d"), hero = c.parentElement;
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var w = 0, h = 0, last = 0, raf = 0, visible = true, inside = false, lastMove = 0, opacity = 0;
-  var wasIdle = false, assemblyStart = 0;
-  var focusX = 0, focusY = 0;
-  var points = [], particles = [];
-  var N = window.innerWidth < 700 ? 150 : 260;
-
-  function buildPoints() {
-    var map = document.createElement("canvas"), mapCtx = map.getContext("2d");
-    var mw = 600, mh = 330, step = window.innerWidth < 700 ? 6 : 5;
-    map.width = mw; map.height = mh;
-    mapCtx.fillStyle = "#fff";
-    mapCtx.font = "900 252px Arial Black, Manrope, sans-serif";
-    mapCtx.textAlign = "center";
-    mapCtx.textBaseline = "middle";
-    mapCtx.fillText("AI", mw / 2, mh / 2 + 8);
-    var pixels = mapCtx.getImageData(0, 0, mw, mh).data;
-    var raw = [];
-    for (var y = 0; y < mh; y += step) {
-      for (var x = 0; x < mw; x += step) {
-        if (pixels[(y * mw + x) * 4 + 3] > 100) {
-          raw.push({ x: x - mw / 2, y: y - mh / 2 });
-        }
-      }
-    }
-    for (var i = raw.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var swap = raw[i]; raw[i] = raw[j]; raw[j] = swap;
-    }
-    points = raw.slice(0, N);
-  }
-
-  function resize() {
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    w = hero.clientWidth; h = hero.clientHeight;
-    c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    buildPoints();
-    if (!particles.length) {
-      for (var i = 0; i < N; i++) {
-        particles.push({ x: Math.random() * w, y: Math.random() * h, target: i, delay: 0 });
-      }
-    }
-  }
-
-  function draw(t, dt) {
-    var idle = inside && (t - lastMove > 260);
-    if (idle && !wasIdle) {
-      assemblyStart = t;
-      for (var j = 0; j < particles.length; j++) {
-        var p0 = particles[j];
-        var fromSide = Math.random() < 0.72;
-        p0.x = fromSide ? (Math.random() < 0.5 ? -30 - Math.random() * 100 : w + 30 + Math.random() * 100) : Math.random() * w;
-        p0.y = Math.random() * h;
-        p0.delay = Math.random() * 1250;
-      }
-    }
-    wasIdle = idle;
-    var targetOpacity = idle ? 0.95 : 0;
-    var fadeRate = dt ? 1 - Math.pow(1 - 0.1, dt / 16) : 0;
-    opacity += (targetOpacity - opacity) * fadeRate;
-    ctx.clearRect(0, 0, w, h);
-    if (opacity < 0.01) return;
-
-    var centerX = inside ? focusX : w * 0.5;
-    var centerY = inside ? focusY : h * 0.48;
-    var scaleX = Math.min(0.95, w / 560);
-    var scaleY = Math.min(0.95, h / 420);
-    for (var i = 0; i < particles.length; i++) {
-      var p = particles[i];
-      var point = points[p.target % Math.max(points.length, 1)] || { x: 0, y: 0 };
-      var tx = centerX + point.x * scaleX;
-      var ty = centerY + point.y * scaleY;
-      var stage = idle ? Math.max(0, Math.min(1, (t - assemblyStart - p.delay) / 1900)) : 0;
-      var moveRate = dt ? 1 - Math.pow(1 - (0.025 + stage * 0.09), dt / 16) : 0;
-      p.x += (tx - p.x) * moveRate;
-      p.y += (ty - p.y) * moveRate;
-      var pulse = 0.8 + 0.2 * Math.sin(t * 0.002 + i);
-      var alpha = opacity * Math.min(1, stage * 1.5) * pulse;
-      if (alpha < 0.01) continue;
-      ctx.fillStyle = "rgba(45,212,255," + alpha.toFixed(3) + ")";
-      ctx.beginPath(); ctx.arc(p.x, p.y, 1.1 + pulse * 0.8, 0, 6.283); ctx.fill();
-    }
-  }
-
-  function frame(t) {
-    var dt = last ? Math.min(t - last, 50) : 16; last = t;
-    draw(t, dt);
-    raf = visible && !document.hidden ? requestAnimationFrame(frame) : 0;
-  }
-  function start() { if (!raf && !reduce) { last = 0; raf = requestAnimationFrame(frame); } }
-
-  resize();
-  if (!reduce) start();
-  hero.addEventListener("pointerenter", function () {
-    inside = true;
-    lastMove = performance.now();
-  }, { passive: true });
-  hero.addEventListener("pointermove", function (e) {
-    var rect = hero.getBoundingClientRect();
-    inside = true;
-    focusX = e.clientX - rect.left;
-    focusY = e.clientY - rect.top;
-    lastMove = performance.now();
-  }, { passive: true });
-  hero.addEventListener("pointerleave", function () { inside = false; });
-  window.addEventListener("resize", resize);
-  document.addEventListener("visibilitychange", function () { if (!document.hidden && visible) start(); });
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; if (visible) start(); }).observe(hero);
   }
 })();
 </script>
