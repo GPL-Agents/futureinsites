@@ -597,6 +597,8 @@
   // Click outside to close
   document.addEventListener('click', (e) => {
     if (!isOpen) return;
+    // A launcher outside the widget must not immediately close what it opened.
+    if (e.target.closest('[data-open-chat]')) return;
     if (!container.contains(e.target)) {
       close();
     }
