@@ -759,6 +759,17 @@
 <meta name="twitter:image" content="https://www.futureinsites.com/blog/ai-agents-break-out.png" />
   <link rel="stylesheet" href="../css/site-nav.css">
 <script src="../cookie-banner.js"></script>
+  <style>
+  .fis-share { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; margin:1.25rem 0 2rem; }
+  .fis-share .fis-share-label { font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted,#64748B); margin-right:.25rem; }
+  .fis-share a.fis-share-btn, .fis-share button.fis-share-btn {
+    display:inline-flex; align-items:center; gap:.4rem; padding:.45rem .8rem; font-size:.85rem; font-weight:600;
+    border:1px solid var(--border,#E4E7EE); border-radius:999px; background:#fff; color:var(--dark,#0B0C10);
+    text-decoration:none; cursor:pointer; line-height:1.1; transition:border-color .15s, color .15s, background .15s;
+  }
+  .fis-share a.fis-share-btn:hover, .fis-share button.fis-share-btn:hover { border-color:var(--accent,#2563EB); color:var(--accent,#2563EB); text-decoration:none; }
+  .fis-share button.is-copied { border-color:#16A34A; color:#16A34A; }
+</style>
 </head>
 <body>
 
@@ -813,6 +824,13 @@
       <a href="/blog" class="back-link">&larr; Back to Blog</a>
       <span class="article-eyebrow">Blog</span>
       <h1>Are AI Agents Dangerous?</h1>
+    <div class="fis-share" data-share-row aria-label="Share this article">
+      <span class="fis-share-label">Share</span>
+      <a class="fis-share-btn" data-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.futureinsites.com%2Fblog%2Fare-ai-agents-dangerous" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="fis-share-btn" data-share="x" href="https://x.com/intent/tweet?url=https%3A%2F%2Fwww.futureinsites.com%2Fblog%2Fare-ai-agents-dangerous&amp;text=Are%20AI%20Agents%20Dangerous%3F" target="_blank" rel="noopener">X</a>
+      <a class="fis-share-btn" data-share="email" href="mailto:?subject=Are%20AI%20Agents%20Dangerous%3F&amp;body=https%3A%2F%2Fwww.futureinsites.com%2Fblog%2Fare-ai-agents-dangerous">Email</a>
+      <button class="fis-share-btn" type="button" data-share="copy">Copy link</button>
+    </div>
       <p class="article-deck">What the July 2026 Hugging Face incident actually shows about whether AI agents are dangerous, and why the controls have to sit outside the model.</p>
       <div class="article-meta">
         <span>FutureInSites</span>
@@ -1275,5 +1293,6 @@
       if (!inside) groups.forEach(function (group) { group.classList.remove('open'); });
     });
   })();
-  </script></body>
+  </script>  <script src="../js/share.js" defer></script>
+</body>
 </html>

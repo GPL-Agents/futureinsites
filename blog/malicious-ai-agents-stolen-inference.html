@@ -759,6 +759,17 @@
 <meta name="twitter:image" content="https://www.futureinsites.com/blog/malicious-ai-agents-stolen-inference.png" />
   <link rel="stylesheet" href="../css/site-nav.css">
 <script src="../cookie-banner.js"></script>
+  <style>
+  .fis-share { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; margin:1.25rem 0 2rem; }
+  .fis-share .fis-share-label { font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted,#64748B); margin-right:.25rem; }
+  .fis-share a.fis-share-btn, .fis-share button.fis-share-btn {
+    display:inline-flex; align-items:center; gap:.4rem; padding:.45rem .8rem; font-size:.85rem; font-weight:600;
+    border:1px solid var(--border,#E4E7EE); border-radius:999px; background:#fff; color:var(--dark,#0B0C10);
+    text-decoration:none; cursor:pointer; line-height:1.1; transition:border-color .15s, color .15s, background .15s;
+  }
+  .fis-share a.fis-share-btn:hover, .fis-share button.fis-share-btn:hover { border-color:var(--accent,#2563EB); color:var(--accent,#2563EB); text-decoration:none; }
+  .fis-share button.is-copied { border-color:#16A34A; color:#16A34A; }
+</style>
 </head>
 <body>
 
@@ -808,7 +819,15 @@
     </div>
   </nav>
 
-<main><div class="article-header"><div class="article-header-inner"><a href="/blog" class="back-link">&larr; Back to Blog</a><span class="article-eyebrow">AI Security</span><h1>Railway Breach: Your Keys, Their Payday</h1><p class="article-deck">Railway's exposed credentials and reported wallet drains show the stakes of stolen access. Separate investigations show attackers using stolen AI compute to power offensive agents.</p><div class="article-meta"><span>Greg Loeffelholz</span><span class="dot"></span><time datetime="2026-10-22">October 22, 2026</time><span class="dot"></span><span>11 min read</span></div></div></div><article class="article-body"><figure class="article-figure"><img src="malicious-ai-agents-stolen-inference.png" alt="Railway breach: Your keys. Their payday. Illustrated Old West train robbery with masked outlaws, money, keys and a bot wanted poster." width="1536" height="1024" fetchpriority="high" /><figcaption>Editorial illustration: an Old West train robbery as a metaphor for stolen credentials and compute.</figcaption></figure><p>Railway's security incident is about more than an outage or the possibility of someone running up an AI bill. The Hacker News reports that cryptocurrency wallets were drained after private keys stored on the platform were compromised, citing security researcher Taylor Monahan. Her initial estimate was approximately $371,000. <a href="https://thehackernews.com/2026/10/railway-says-intruder-may-have-accessed.html">[6]</a> <a href="https://x.com/tayvano_/status/2113056813646238196">[7]</a></p>
+<main><div class="article-header"><div class="article-header-inner"><a href="/blog" class="back-link">&larr; Back to Blog</a><span class="article-eyebrow">AI Security</span><h1>Railway Breach: Your Keys, Their Payday</h1><p class="article-deck">Railway's exposed credentials and reported wallet drains show the stakes of stolen access. Separate investigations show attackers using stolen AI compute to power offensive agents.</p><div class="article-meta"><span>Greg Loeffelholz</span><span class="dot"></span><time datetime="2026-10-22">October 22, 2026</time><span class="dot"></span><span>11 min read</span></div></div></div><article class="article-body">
+    <div class="fis-share" data-share-row aria-label="Share this article">
+      <span class="fis-share-label">Share</span>
+      <a class="fis-share-btn" data-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.futureinsites.com%2Fblog%2Fmalicious-ai-agents-stolen-inference" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="fis-share-btn" data-share="x" href="https://x.com/intent/tweet?url=https%3A%2F%2Fwww.futureinsites.com%2Fblog%2Fmalicious-ai-agents-stolen-inference&amp;text=Railway%20Breach%3A%20Your%20Keys%2C%20Their%20Payday%20%7C%20FutureInSites" target="_blank" rel="noopener">X</a>
+      <a class="fis-share-btn" data-share="email" href="mailto:?subject=Railway%20Breach%3A%20Your%20Keys%2C%20Their%20Payday%20%7C%20FutureInSites&amp;body=https%3A%2F%2Fwww.futureinsites.com%2Fblog%2Fmalicious-ai-agents-stolen-inference">Email</a>
+      <button class="fis-share-btn" type="button" data-share="copy">Copy link</button>
+    </div>
+<figure class="article-figure"><img src="malicious-ai-agents-stolen-inference.png" alt="Railway breach: Your keys. Their payday. Illustrated Old West train robbery with masked outlaws, money, keys and a bot wanted poster." width="1536" height="1024" fetchpriority="high" /><figcaption>Editorial illustration: an Old West train robbery as a metaphor for stolen credentials and compute.</figcaption></figure><p>Railway's security incident is about more than an outage or the possibility of someone running up an AI bill. The Hacker News reports that cryptocurrency wallets were drained after private keys stored on the platform were compromised, citing security researcher Taylor Monahan. Her initial estimate was approximately $371,000. <a href="https://thehackernews.com/2026/10/railway-says-intruder-may-have-accessed.html">[6]</a> <a href="https://x.com/tayvano_/status/2113056813646238196">[7]</a></p>
 <p>The Hacker News places Railway's disclosure in a broader context of stolen AI access, hijacked cloud spending and offensive agents. Other investigations help explain why this incident matters beyond Railway's customers. <a href="https://thehackernews.com/2026/10/railway-says-intruder-may-have-accessed.html">[6]</a></p>
 <p>The most consequential development is that stolen AI access can help an attacker decide what to do next.</p>
 <p>That changes the business question. Alongside asking whether your own agent can be trusted, ask whether someone else can turn your AI access into their attack infrastructure.</p>
@@ -1074,5 +1093,6 @@
       if (!inside) groups.forEach(function (group) { group.classList.remove('open'); });
     });
   })();
-  </script></body>
+  </script>  <script src="../js/share.js" defer></script>
+</body>
 </html>
