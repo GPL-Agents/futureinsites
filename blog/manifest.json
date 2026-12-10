@@ -1,5 +1,19 @@
 [
   {
+    "slug": "ai-generated-lead-scoring-model",
+    "title": "Generate the Lead Scoring Model, Then Let AI Keep It Current",
+    "date": "2026-12-10",
+    "excerpt": "A model that is generated instead of hand built can sit between the inquiry form and the CRM, ask better questions, show sales its reasoning, and retune itself on real outcomes.",
+    "author": "Greg Loeffelholz",
+    "tags": [
+      "AI Strategy",
+      "Lead Scoring",
+      "CRM",
+      "Case Studies"
+    ],
+    "image": "ai-generated-lead-scoring-model.png"
+  },
+  {
     "slug": "malicious-ai-agents-stolen-inference",
     "title": "Railway Breach: Your Keys, Their Payday",
     "date": "2026-10-22",
