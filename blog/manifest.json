@@ -1,9 +1,9 @@
 [
   {
     "slug": "the-ai-lead-model-is-also-the-crm",
-    "title": "Build a Lead Scoring Model That Keeps Itself Current",
+    "title": "Generate the Lead Scoring Model, Then Let AI Keep It Current",
     "date": "2026-12-10",
-    "excerpt": "AI can generate the scoring model and run it as a layer between your inquiry form and your CRM, so the form asks better questions, the record captures what your reps learn on calls, and sales sees why a lead scored where it did.",
+    "excerpt": "A model that is generated instead of hand built can sit between the inquiry form and the CRM, ask better questions, show sales its reasoning, and retune itself on real outcomes.",
     "author": "Greg Loeffelholz",
     "tags": [
       "AI Strategy",
