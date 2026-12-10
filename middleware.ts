@@ -125,6 +125,16 @@ export default async function middleware(request: Request): Promise<Response> {
 
   const segments = url.pathname.split('/').filter(Boolean);
   const workspace = normalizeWorkspace(segments[1]);
+
+  // A stale /clients/admin/... link must not 404: the admin workspace lives
+  // at /admin.
+  if (workspace === 'admin') {
+    return new Response(null, {
+      status: 302,
+      headers: { 'Cache-Control': 'private, no-store', Location: '/admin', 'X-Robots-Tag': 'noindex, nofollow, noarchive' },
+    });
+  }
+
   if (!workspace) return loginRedirect(request, '');
 
   const token = getCookie(request, COOKIE_NAME);

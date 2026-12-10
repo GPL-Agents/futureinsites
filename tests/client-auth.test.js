@@ -96,3 +96,12 @@ test('post-login redirects remain inside the authenticated workspace', () => {
   assert.equal(safeNextPath('https://example.com/', 'trace'), '/clients/trace/portal');
   assert.equal(safeNextPath('//example.com/clients/trace', 'trace'), '/clients/trace/portal');
 });
+
+test('the admin workspace redirects to /admin, never a client portal', () => {
+  assert.equal(safeNextPath('/admin', 'admin'), '/admin');
+  assert.equal(safeNextPath('/admin?days=28', 'admin'), '/admin?days=28');
+  assert.equal(safeNextPath('/clients/admin/portal', 'admin'), '/admin');
+  assert.equal(safeNextPath('/clients/trace/introduction', 'admin'), '/admin');
+  assert.equal(safeNextPath('https://example.com/admin', 'admin'), '/admin');
+  assert.equal(safeNextPath('', 'admin'), '/admin');
+});
