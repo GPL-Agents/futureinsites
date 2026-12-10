@@ -107,6 +107,22 @@ function portalRedirect(request: Request, workspace: string): Response {
 
 export default async function middleware(request: Request): Promise<Response> {
   const url = new URL(request.url);
+
+  // Admin dashboard: one fixed workspace ('admin'), no portal redirect.
+  if (url.pathname === '/admin' || url.pathname.startsWith('/admin/')) {
+    const adminToken = getCookie(request, COOKIE_NAME);
+    if (!adminToken) return loginRedirect(request, 'admin');
+    if (!(await verifySession(adminToken, 'admin'))) return loginRedirect(request, 'admin', 'expired');
+
+    return next({
+      headers: {
+        'Cache-Control': 'private, no-store',
+        Vary: 'Cookie',
+        'X-Robots-Tag': 'noindex, nofollow, noarchive',
+      },
+    });
+  }
+
   const segments = url.pathname.split('/').filter(Boolean);
   const workspace = normalizeWorkspace(segments[1]);
   if (!workspace) return loginRedirect(request, '');
@@ -126,5 +142,5 @@ export default async function middleware(request: Request): Promise<Response> {
 }
 
 export const config = {
-  matcher: ['/clients', '/clients/:path*'],
+  matcher: ['/clients', '/clients/:path*', '/admin', '/admin/:path*'],
 };

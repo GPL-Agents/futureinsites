@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin · Monitoring | FutureInSites</title>
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --dark: #0B0C10;
+      --dark2: #12141A;
+      --panel: #171A21;
+      --panel-2: #1E222B;
+      --accent: #2563EB;
+      --cyan: #2DD4FF;
+      --good: #34D399;
+      --warn: #FBBF24;
+      --bad: #F87171;
+      --border: #262B36;
+      --muted: #93A0B4;
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --display: 'Manrope', var(--font);
+    }
+
+    body {
+      background: var(--dark);
+      color: #F3F5F9;
+      font-family: var(--font);
+      font-size: 15px;
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 22px 64px; }
+
+    header.top {
+      display: flex; flex-wrap: wrap; gap: 16px;
+      align-items: center; justify-content: space-between;
+      padding-bottom: 22px; border-bottom: 1px solid var(--border); margin-bottom: 26px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--cyan));
+      display: grid; place-items: center; font-family: var(--display); font-weight: 800; color: #061018;
+    }
+    .brand h1 { font-family: var(--display); font-size: 19px; font-weight: 800; letter-spacing: -0.01em; }
+    .brand p { color: var(--muted); font-size: 12.5px; }
+
+    .toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .range { display: flex; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .range button {
+      appearance: none; border: 0; background: transparent; color: var(--muted);
+      font: inherit; font-size: 13px; font-weight: 600; padding: 8px 14px; cursor: pointer;
+    }
+    .range button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+    .range button:not([aria-pressed="true"]):hover { color: #fff; }
+
+    .btn {
+      appearance: none; border: 1px solid var(--border); background: var(--panel); color: #E7ECF4;
+      font: inherit; font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 10px; cursor: pointer;
+    }
+    .btn:hover { border-color: #38404F; }
+    .btn.ghost { background: transparent; }
+
+    .meta { color: var(--muted); font-size: 12.5px; }
+
+    .grid { display: grid; gap: 16px; }
+    .kpis { grid-template-columns: repeat(auto-fit, minmax(178px, 1fr)); margin-bottom: 22px; }
+
+    .card {
+      background: linear-gradient(180deg, var(--panel), var(--panel-2));
+      border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px;
+    }
+    .card h3 { font-family: var(--display); font-size: 12px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    .kpi-value { font-family: var(--display); font-size: 30px; font-weight: 800; letter-spacing: -0.02em; margin-top: 6px; }
+    .kpi-sub { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+
+    .cols { grid-template-columns: 1.35fr 1fr; align-items: start; }
+    @media (max-width: 860px) { .cols { grid-template-columns: 1fr; } }
+
+    section.block { margin-bottom: 16px; }
+    section.block > header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
+    section.block h2 { font-family: var(--display); font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+    section.block .hint { color: var(--muted); font-size: 12px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th { text-align: left; color: var(--muted); font-weight: 600; font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; padding: 8px 8px 8px 0; border-bottom: 1px solid var(--border); }
+    td { padding: 9px 8px 9px 0; border-bottom: 1px solid rgba(38,43,54,0.6); vertical-align: top; }
+    tr:last-child td { border-bottom: 0; }
+    td.num, th.num { text-align: right; padding-right: 0; font-variant-numeric: tabular-nums; }
+    td.path { max-width: 320px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .pill.ok { background: rgba(52,211,153,0.12); color: var(--good); }
+    .pill.bad { background: rgba(248,113,113,0.12); color: var(--bad); }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+    .notice { border: 1px solid rgba(251,191,36,0.35); background: rgba(251,191,36,0.08); color: #FDE68A; padding: 12px 14px; border-radius: 12px; font-size: 13px; margin-bottom: 16px; }
+    .notice code { background: rgba(0,0,0,0.3); padding: 1px 5px; border-radius: 5px; font-size: 12px; }
+
+    .empty { color: var(--muted); font-size: 13px; padding: 10px 0; }
+    .error { color: var(--bad); font-size: 12.5px; }
+
+    .bars { display: grid; gap: 8px; }
+    .bar-row { display: grid; grid-template-columns: 120px 1fr 48px; gap: 10px; align-items: center; font-size: 13px; }
+    .bar-track { height: 7px; border-radius: 99px; background: rgba(255,255,255,0.06); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--cyan)); }
+    .bar-row .val { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+    footer { margin-top: 34px; color: #5B6675; font-size: 12px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .loading { opacity: 0.45; transition: opacity .2s; }
+  </style>
+</head>
+<body>
+  <div class="wrap" id="app">
+    <header class="top">
+      <div class="brand">
+        <div class="brand-mark">F</div>
+        <div>
+          <h1>Monitoring</h1>
+          <p>FutureInSites · admin</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="range" role="group" aria-label="Date range">
+          <button data-days="1" aria-pressed="false">24h</button>
+          <button data-days="7" aria-pressed="true">7d</button>
+          <button data-days="28" aria-pressed="false">28d</button>
+          <button data-days="90" aria-pressed="false">90d</button>
+        </div>
+        <button class="btn" id="refresh">Refresh</button>
+        <a class="btn ghost" href="/client-logout">Sign out</a>
+      </div>
+    </header>
+
+    <div id="notices"></div>
+
+    <div class="grid kpis" id="kpis"></div>
+
+    <div class="grid cols">
+      <div>
+        <section class="block card">
+          <header>
+            <h2>Top pages</h2>
+            <span class="hint">GA4 · page views</span>
+          </header>
+          <div id="pages"></div>
+        </section>
+
+        <section class="block card">
+          <header>
+            <h2>Search queries</h2>
+            <span class="hint">Search Console · clicks</span>
+          </header>
+          <div id="queries"></div>
+        </section>
+      </div>
+
+      <div>
+        <section class="block card">
+          <header>
+            <h2>Sites</h2>
+            <span class="hint" id="sitesStamp">uptime</span>
+          </header>
+          <div id="sites"></div>
+        </section>
+
+        <section class="block card">
+          <header>
+            <h2>Traffic sources</h2>
+            <span class="hint">GA4 · sessions</span>
+          </header>
+          <div id="channels"></div>
+        </section>
+      </div>
+    </div>
+
+    <footer>
+      <span id="stamp">—</span>
+      <span>Data: GA4 + Search Console + live uptime · cached 5 min</span>
+    </footer>
+  </div>
+
+  <script>
+    const state = { days: 7, loading: false };
+
+    const el = (id) => document.getElementById(id);
+    const fmt = (n) => (typeof n === 'number' ? n.toLocaleString('en-US') : '—');
+    const secs = (s) => {
+      if (typeof s !== 'number') return '—';
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return m ? `${m}m ${r}s` : `${r}s`;
+    };
+
+    function esc(value) {
+      return String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function notice(text) {
+      const box = document.createElement('div');
+      box.className = 'notice';
+      box.innerHTML = text;
+      el('notices').appendChild(box);
+    }
+
+    function kpi(label, value, sub) {
+      return `<div class="card"><h3>${esc(label)}</h3><div class="kpi-value">${value}</div><div class="kpi-sub">${esc(sub || '')}</div></div>`;
+    }
+
+    function renderKpis(data) {
+      const ga4 = data.ga4 || {};
+      const gsc = data.gsc || {};
+      const up = (data.sites || []).filter((s) => s.ok).length;
+      el('kpis').innerHTML = [
+        kpi('Visitors', data.ga4 ? fmt(ga4.users) : '—', data.ga4 ? `GA4 · last ${data.range.days}d` : 'not configured'),
+        kpi('Page views', data.ga4 ? fmt(ga4.pageviews) : '—', data.ga4 ? `${fmt(ga4.sessions)} sessions` : 'not configured'),
+        kpi('Avg. session', data.ga4 ? secs(ga4.avgSessionSeconds) : '—', data.ga4 ? `${ga4.engagementRate ?? '—'}% engaged` : 'not configured'),
+        kpi('Search clicks', data.gsc ? fmt(gsc.clicks) : '—', data.gsc ? `${fmt(gsc.impressions)} impressions · ${gsc.ctr ?? '—'}% CTR` : 'not configured'),
+        kpi('Sites up', `${up}/${(data.sites || []).length}`, up === (data.sites || []).length ? 'all responding' : 'check the list'),
+      ].join('');
+    }
+
+    function renderPages(data) {
+      const rows = data.ga4?.topPages || [];
+      el('pages').innerHTML = data.ga4
+        ? (rows.length ? `<table><thead><tr><th>Page</th><th class="num">Views</th><th class="num">Users</th></tr></thead><tbody>${
+            rows.map((r) => `<tr><td class="path" title="${esc(r.path)}">${esc(r.path)}</td><td class="num">${fmt(r.views)}</td><td class="num">${fmt(r.users)}</td></tr>`).join('')
+          }</tbody></table>` : '<div class="empty">No page views in this range.</div>')
+        : `<div class="error">${esc(data.ga4Error || 'GA4 unavailable')}</div>`;
+    }
+
+    function renderQueries(data) {
+      const rows = data.gsc?.topQueries || [];
+      el('queries').innerHTML = data.gsc
+        ? (rows.length ? `<table><thead><tr><th>Query</th><th class="num">Clicks</th><th class="num">Impr.</th><th class="num">Pos.</th></tr></thead><tbody>${
+            rows.map((r) => `<tr><td class="path" title="${esc(r.query)}">${esc(r.query)}</td><td class="num">${fmt(r.clicks)}</td><td class="num">${fmt(r.impressions)}</td><td class="num">${r.position}</td></tr>`).join('')
+          }</tbody></table>` : '<div class="empty">No search impressions in this range.</div>')
+        : `<div class="error">${esc(data.gscError || 'Search Console unavailable')}</div>`;
+    }
+
+    function renderChannels(data) {
+      const rows = data.ga4?.channels || [];
+      if (!data.ga4) return (el('channels').innerHTML = `<div class="error">${esc(data.ga4Error || 'GA4 unavailable')}</div>`);
+      if (!rows.length) return (el('channels').innerHTML = '<div class="empty">No sessions in this range.</div>');
+      const max = Math.max(...rows.map((r) => r.sessions), 1);
+      el('channels').innerHTML = `<div class="bars">${rows.map((r) => `
+        <div class="bar-row">
+          <span title="${esc(r.channel)}">${esc(r.channel)}</span>
+          <span class="bar-track"><span class="bar-fill" style="width:${Math.round((r.sessions / max) * 100)}%"></span></span>
+          <span class="val">${fmt(r.sessions)}</span>
+        </div>`).join('')}</div>`;
+    }
+
+    function renderSites(data) {
+      const rows = data.sites || [];
+      if (!rows.length) {
+        el('sites').innerHTML = `<div class="error">${esc(data.sitesError || 'no sites configured')}</div>`;
+        return;
+      }
+      el('sites').innerHTML = `<table><thead><tr><th>Site</th><th class="num">Status</th><th class="num">ms</th></tr></thead><tbody>${
+        rows.map((s) => `<tr>
+          <td class="path" title="${esc(s.url)}"><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a></td>
+          <td class="num"><span class="pill ${s.ok ? 'ok' : 'bad'}"><span class="dot"></span>${s.ok ? 'up' : (s.note || 'down')}</span></td>
+          <td class="num">${s.ms}</td>
+        </tr>`).join('')
+      }</tbody></table>`;
+      el('sitesStamp').textContent = `checked ${new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}`;
+    }
+
+    async function load() {
+      if (state.loading) return;
+      state.loading = true;
+      el('app').classList.add('loading');
+      try {
+        const response = await fetch(`/api/admin/overview?days=${state.days}`, { credentials: 'same-origin' });
+        if (response.status === 401) { window.location.href = '/client-login?workspace=admin&next=/admin'; return; }
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
+
+        el('notices').innerHTML = '';
+        if (!data.configured.google) {
+          notice('Google is not connected yet: set <code>GOOGLE_SERVICE_ACCOUNT_JSON</code>, <code>GA4_PROPERTY_ID</code> and <code>GSC_SITE_URL</code> in Vercel, then redeploy.');
+        } else {
+          if (!data.configured.ga4) notice('Add <code>GA4_PROPERTY_ID</code> to show analytics.');
+          if (!data.configured.gsc) notice('Add <code>GSC_SITE_URL</code> to show search performance.');
+        }
+
+        renderKpis(data);
+        renderPages(data);
+        renderQueries(data);
+        renderChannels(data);
+        renderSites(data);
+        el('stamp').textContent = `${data.cached ? 'Cached' : 'Updated'} ${new Date(data.generatedAt).toLocaleString('en-US')}`;
+      } catch (error) {
+        el('notices').innerHTML = '';
+        notice(`Could not load the dashboard: ${esc(error.message)}`);
+      } finally {
+        state.loading = false;
+        el('app').classList.remove('loading');
+      }
+    }
+
+    document.querySelectorAll('.range button').forEach((button) => {
+      button.addEventListener('click', () => {
+        state.days = Number(button.dataset.days);
+        document.querySelectorAll('.range button').forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+        load();
+      });
+    });
+
+    el('refresh').addEventListener('click', load);
+    load();
+  </script>
+</body>
+</html>
