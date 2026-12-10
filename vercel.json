@@ -1,4 +1,5 @@
 {
+  "buildCommand": "node scripts/build-blog-carousel.js",
   "cleanUrls": true,
   "rewrites": [
     {

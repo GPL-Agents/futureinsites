@@ -5,7 +5,9 @@
   "scripts": {
     "test": "node --test tests/*.test.js",
     "client:credential": "node scripts/generate-client-credential.js",
-    "build:footer": "node scripts/build-footer.js"
+    "build:footer": "node scripts/build-footer.js",
+    "build:blog": "node scripts/build-blog-carousel.js",
+    "build": "node scripts/build-blog-carousel.js"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
