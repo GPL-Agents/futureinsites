@@ -1,14 +1,14 @@
 [
   {
     "slug": "the-ai-lead-model-is-also-the-crm",
-    "title": "The AI Lead Model Is Also the CRM, the Form, and the Sales Workflow",
-    "date": "2026-12-09",
-    "excerpt": "Lead scoring is not a feature bolted onto a form, a model and a workflow. An attribute lives in five places at once, and AI's real job is keeping them in sync.",
+    "title": "Build a Lead Scoring Model That Keeps Itself Current",
+    "date": "2026-12-10",
+    "excerpt": "AI can generate the scoring model and run it as a layer between your inquiry form and your CRM, so the form asks better questions, the record captures what your reps learn on calls, and sales sees why a lead scored where it did.",
     "author": "Greg Loeffelholz",
     "tags": [
       "AI Strategy",
-      "Lead Scoring",
       "CRM",
+      "Lead Scoring",
       "Sales Systems",
       "AI Agents"
     ],

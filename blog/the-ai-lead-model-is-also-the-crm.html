@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The AI Lead Model Is Also the CRM, the Form, and the Sales Workflow | FutureInSites</title>
-  <meta name="description" content="Lead scoring is not a feature bolted onto a form, a model and a workflow. An attribute lives in five places at once, and AI&#x27;s real job is keeping them in sync." />
+  <title>Build a Lead Scoring Model That Keeps Itself Current | FutureInSites</title>
+  <meta name="description" content="How an AI generated lead scoring model works: the variables behind it, the three places its values come from, why a blank field stays blank, and what keeps it accurate over time." />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 
@@ -749,12 +749,12 @@
   .article-body ol:not(.refs) { margin: 0 0 1.5rem 1.6rem; }
 </style>
 <link rel="canonical" href="https://www.futureinsites.com/blog/the-ai-lead-model-is-also-the-crm" /> />
-<meta property="og:title" content="The AI Lead Model Is Also the CRM, the Form, and the Sales Workflow" /> />
-<meta property="og:description" content="Lead scoring is not a feature bolted onto a form, a model and a workflow. An attribute lives in five places at once, and AI&#x27;s real job is keeping them in sync." /> />
+<meta property="og:title" content="Build a Lead Scoring Model That Keeps Itself Current" /> />
+<meta property="og:description" content="How an AI generated lead scoring model works: the variables behind it, the three places its values come from, why a blank field stays blank, and what keeps it accurate over time." /> />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://www.futureinsites.com/blog/the-ai-lead-model-is-also-the-crm" /> />
 <meta property="og:image" content="https://www.futureinsites.com/blog/the-ai-lead-model-is-also-the-crm.png" /> />
-<meta property="og:image:alt" content="The AI lead model is also the CRM and the form. One blue node wired to five places: a form, a CRM record, a weighting gauge, a branching path and a sales conversation."> /> />
+<meta property="og:image:alt" content="Illustration: a website form, a CRM record and a scoring dial connected by one line, representing the layer between front end and CRM" /> />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://www.futureinsites.com/blog/the-ai-lead-model-is-also-the-crm.png" /> />
   <link rel="stylesheet" href="../css/site-nav.css">
@@ -819,63 +819,60 @@
     </div>
   </nav>
 
-<main><div class="article-header"><div class="article-header-inner"><a href="/blog" class="back-link">&larr; Back to Blog</a><span class="article-eyebrow">AI Strategy</span><h1>The AI Lead Model Is Also the CRM, the Form, and the Sales Workflow</h1><p class="article-deck">Lead scoring is not a feature bolted onto a form, a model and a workflow. An attribute lives in five places at once, and AI&#x27;s real job is keeping them in sync.</p><div class="article-meta"><span>Greg Loeffelholz</span><span class="dot"></span><time datetime="2026-12-09">December 9, 2026</time><span class="dot"></span><span>7 min read</span></div></div></div><article class="article-body">
+<main><div class="article-header"><div class="article-header-inner"><a href="/blog" class="back-link">&larr; Back to Blog</a><span class="article-eyebrow">AI Strategy</span><h1>Build a Lead Scoring Model That Keeps Itself Current</h1><p class="article-deck">AI can generate the scoring model and run it as a layer between your inquiry form and your CRM, so the form asks better questions, the record captures what your reps learn on calls, and sales sees why a lead scored where it did.</p><div class="article-meta"><span>Greg Loeffelholz</span><span class="dot"></span><time datetime="2026-12-10">December 10, 2026</time><span class="dot"></span><span>7 min read</span></div></div></div><article class="article-body">
 <div class="fis-share" data-share-row aria-label="Share this article">
       <span class="fis-share-label">Share</span>
       <a class="fis-share-btn" data-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.futureinsites.com%2Fblog%2Fthe-ai-lead-model-is-also-the-crm" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="fis-share-btn" data-share="x" href="https://x.com/intent/tweet?url=https%3A%2F%2Fwww.futureinsites.com%2Fblog%2Fthe-ai-lead-model-is-also-the-crm&amp;text=The%20AI%20Lead%20Model%20Is%20Also%20the%20CRM%2C%20the%20Form%2C%20and%20the%20Sales%20Workflow%20%7C%20FutureInSites" target="_blank" rel="noopener">X</a>
-      <a class="fis-share-btn" data-share="email" href="mailto:?subject=The%20AI%20Lead%20Model%20Is%20Also%20the%20CRM%2C%20the%20Form%2C%20and%20the%20Sales%20Workflow%20%7C%20FutureInSites&amp;body=https%3A%2F%2Fwww.futureinsites.com%2Fblog%2Fthe-ai-lead-model-is-also-the-crm">Email</a>
+      <a class="fis-share-btn" data-share="x" href="https://x.com/intent/tweet?url=https%3A%2F%2Fwww.futureinsites.com%2Fblog%2Fthe-ai-lead-model-is-also-the-crm&amp;text=Build%20a%20Lead%20Scoring%20Model%20That%20Keeps%20Itself%20Current" target="_blank" rel="noopener">X</a>
+      <a class="fis-share-btn" data-share="email" href="mailto:?subject=Your%20Lead%20Score%20Is%20Only%20as%20Good%20as%20the%20Systems%20Feeding%20It%20%7C%20FutureInSites&amp;body=https%3A%2F%2Fwww.futureinsites.com%2Fblog%2Fthe-ai-lead-model-is-also-the-crm">Email</a>
       <button class="fis-share-btn" type="button" data-share="copy">Copy link</button>
     </div>
-<figure class="article-figure"><img src="the-ai-lead-model-is-also-the-crm.png" alt="Editorial illustration: navy panel with the headline The AI lead model is also the CRM and the form, beside a blue node wired to five icons - a form, a CRM record, a weighting gauge, a branching path and a sales conversation." width="1536" height="1024" fetchpriority="high" />
-<figcaption>Editorial illustration: one attribute wired to five places at once — the form question, the CRM record, the weighting control, the next step, and the sales conversation.</figcaption></figure>
-<p>Most conversations about AI in sales begin with the wrong object. They begin with lead scoring, as if scoring were a feature to be bolted onto an existing form, an existing model, and an existing workflow — three fixtures that the score is computed against.</p>
-<p>That framing is a category error. In any lead system that actually works, the attribute does not live in one place. It lives in five at once.</p>
-<h2>One attribute, five places</h2>
-<p>Pick a single attribute — say, company size, or whether the inquiry came from a returning visitor, or how soon they need the work delivered. That attribute exists simultaneously as:</p>
-<ul>
-<li><strong>a question</strong> in the inquiry flow, asked at some point, in some order, in some tone</li>
-<li><strong>a data point</strong> in the CRM, with a field, a type, and a validation rule</li>
-<li><strong>an input</strong> to one or more predictions, weighted against everything else</li>
-<li><strong>a factor</strong> in the next thing the visitor sees — a page, a path, a follow-up</li>
-<li><strong>context</strong> for the sales team, deciding what to lead with when they make contact</li>
-</ul>
-<p>Five surfaces, one attribute. Change any one of them and the other four are now slightly wrong, and nothing about the system tells you so. Remove a question and the CRM fills with nulls the model has learned to treat as meaningful. Re-weight the prediction and the follow-up path that was tuned to the old weights sends the wrong content. The drift is invisible in production and it accumulates.</p>
-<p>This is the actual problem in sales systems, and it is not a modelling problem. It is a maintenance problem.</p>
-<h2>Why the pieces never move together</h2>
-<p>The reason is organisational, not technical. The form belongs to marketing. The CRM belongs to sales ops. The model belongs to whoever built the prediction, or to a vendor who hosts it. The follow-up path belongs to whoever owns the lifecycle automation. Nobody owns the relationship between them, so the relationship is whatever the last person to change one layer happened to leave behind.</p>
-<p>The usual answer is a quarterly review: someone assembles the mapping by hand, decides a handful of changes, files tickets against four different owners, and the changes land over six weeks in an order nobody planned. The review then documents a system that is already out of date by the time it is written down.</p>
-<p>The reason to bring AI into this is not that it can produce a score faster. It is that it can hold the mapping — all five surfaces at once — and move them together.</p>
-<h2>What maintenance actually looks like</h2>
-<p>Concretely, a system that maintains its own connections can:</p>
-<ul>
-<li>add or remove an attribute from the model, and add or remove the corresponding CRM field</li>
-<li>add, remove, or rewrite the questions that collect it</li>
-<li>reorder the questions — by role of the visitor, by current uncertainty, by information value to the next prediction</li>
-<li>adjust the weights and the answer values that feed the model</li>
-<li>change which content or follow-up path appears next, consistent with the new weights</li>
-<li>test proposed changes against historical outcomes before they go anywhere near a visitor</li>
-<li>expose the whole change — the attribute, the field, the question, the weight, the expected effect — for a human to review before publication</li>
-</ul>
-<p>Read that list again as a single object rather than seven capabilities. Each line is the same edit applied to a different layer. That is what makes it maintainable: one change, one review, five surfaces consistent.</p>
-<p>The last line is the one that makes the rest acceptable. An adaptive system that cannot show you its proposed change is a system you have to trust. A system that shows you the diff — and the historical test behind it — is a system you can approve.</p>
-<p>In the Benchmark engagement this stops being abstract. Sixteen signals — gathered from the inquiry form, phone calls, web behaviour and the CRM — collapse into five predictions: who is searching, who is driving the search, who decides, what care level is needed, and how likely the family is to convert. Each prediction carries its own certainty, because a guess about a family should never be presented as a fact. Every answer is a timestamped event on one lead record, and the score recalculates after each touchpoint. That recalculation is the maintenance loop, running where the customer and the sales team can both see it.</p>
-<p>Two rules in that model show what "maintained by AI" actually demands outside a laboratory. First, gates run before weights: a known mismatch on distance, budget or care level caps a lead no matter how strong every other signal looks. Second, unknown answers count as neutral, never as bad — a system that punishes a family for information it has not yet collected has quietly turned missing data into a verdict. And care needs set the care level only, never the lead's priority, because ranking families by care need is a fair-housing problem, not a modelling choice.</p>
-<p>None of those are preferences. They are the boundaries that make an adaptive system deployable, and they have to live in the layer that moves the others — not in a policy document nobody reads at build time.</p>
-<h2>The Benchmark engagement</h2>
-<p>The architecture is not hypothetical. In the Benchmark engagement it appears as four connected instruments:</p>
-<ul>
-<li><strong>Inquiry Design</strong> — the adaptive experience. Which questions, in what order, for which visitor.</li>
-<li><strong>Lead Scorer</strong> — the shared record and the predictions computed from it.</li>
-<li><strong>Model Controls</strong> — the editable assumptions: weights, answer values, attribute definitions.</li>
-<li><strong>Model Tuning</strong> — the update and validation loop that proposes a change, tests it against history, and puts it in front of a human.</li>
-</ul>
-<p>None of these is a standalone product. Inquiry Design without the scorer is a questionnaire. The scorer without controls is a black box. Controls without tuning are a settings page nobody updates. Tuning without the inquiry feed has no new data to learn from. The value is in the seams between them, which is exactly the place conventional stacks leave unowned.</p>
-<h2>Lead scoring is the example, not the subject</h2>
-<p>The point is not that AI can score leads. Software has scored leads for twenty years, and the score has always been the least interesting part of the system.</p>
-<p>The point is that AI is not simply scoring leads. It is maintaining the relationship between the customer experience, the CRM, the prediction model, and the sales process — four things that are usually described as separate systems, staffed by separate teams, and allowed to drift apart.</p>
-<p>Stated more sharply: the next generation of lead systems will not have a fixed form, a fixed model, and a fixed workflow. They will be interconnected systems that continuously adapt all three, in public, with a review step where a person can stop them.</p>
-<p>That is a different claim from the one competitors are making, and it is a harder one to deliver, because it requires owning the seams rather than shipping a better score.</p>
+<figure class="article-figure"><img src="the-ai-lead-model-is-also-the-crm.png" alt="A navy diagram with a central blue hub connecting five line icons: an inquiry form, a CRM record, a scoring dial, a branching path and a sales conversation." width="1536" height="1024" fetchpriority="high" />
+<figcaption>Form, record, ranking, next step, conversation. Each hands off to the next, and the handoff is where the layer works.</figcaption></figure>
+
+<p>Most lead scoring models are built once. Someone agrees a set of points, the workbook gets saved, and the ranking goes on describing the business as it was that quarter. It keeps arriving on time and it keeps being believed, which is the problem with a model nobody revisits.</p>
+
+<p>The proposal here is different in one respect: AI generates the model, and then keeps working as a layer between your inquiry form and your CRM. That layer improves the questions the form asks, captures what your reps learn on calls, and shows the sales team why a lead scored where it did. The website stays the front door. The CRM stays your record. The layer is the part that keeps the model current.</p>
+
+<h2>What the model is made of</h2>
+
+<p>A scoring model is a set of variables. Each variable holds a set of possible answers, and each answer carries points. Five for an inquiry that arrived through paid search, three for one that came from outbound dialing, one for a visitor who only read a guide. Add the points and you have a score.</p>
+
+<p>Some models go further and weight the variables against each other, so a budget signal counts for more than a page visit. Others stay with points alone, which is easier to explain and often enough. Both are legitimate, and the choice depends on how much the business knows about what actually predicts a sale.</p>
+
+<p>Some variables work as gates instead of points. If the distance, the budget or the level of service falls outside what you can deliver, the lead caps regardless of how strong the rest of the profile looks. A gate prevents a confident score on a lead the business would never take.</p>
+
+<h2>Where the values come from</h2>
+
+<p>Three channels feed the same model, and each covers ground the others miss.</p>
+
+<p>The form supplies what a visitor answers in real time. Because the layer holds the model, the form can respond: the first answer can set the path, since someone searching for a parent and someone searching for themselves need different questions and different evidence.</p>
+
+<p>The website supplies values automatically, with nobody typing them. The page a visitor landed on, the source that sent them, the furthest action they have taken so far.</p>
+
+<p>The conversation supplies the rest. After first contact a rep collects what a form handles badly: who pays, who approves, how soon the move has to happen, what level of support is needed. Those answers belong on the same lead record as the form, timestamped like any other, so the score recalculates after every touchpoint.</p>
+
+<h2>What changes in practice</h2>
+
+<p>A blank answer stays blank. In a weighted model, a missing value typically behaves like a weak answer, so a lead is judged on what it never said. The layer keeps missing values out of the arithmetic, tracks how much of the profile is known, and lets the score move the moment the answer arrives. A lead nobody has asked about budget reads as incomplete, which is what it is.</p>
+
+<p>The questions adapt. A variable that stops predicting can be retired, one the data supports can be added, and the order can shift so the most informative question comes first for that visitor. The person who owns the form keeps control, and the model supplies the reasoning.</p>
+
+<p>The output becomes several answers rather than one number. Who is searching. Who is driving the decision. Who decides. What level of help is needed. How likely the lead is to convert. Each carries its own confidence, and a weak answer is labelled instead of presented as a fact.</p>
+
+<p>The rep sees the reasoning. Alongside the score, the layer can say what is known, what was inferred, how confident that inference is, and what would sharpen it. That is the difference between a list someone follows and a list someone overrides.</p>
+
+<h2>Why it stays accurate</h2>
+
+<p>A model calibrated once describes a business that has since moved. The layer closes that gap on a schedule: it pulls finalized outcomes from the CRM, splits them into a training group and a held out group, compares what the model predicted with what happened, adjusts the points and weights, and publishes the version that performs better on leads it was not tuned on. A named owner reviews the change, sees the before and after values, and can roll it back. A location with too little history keeps the shared model until it has enough of its own.</p>
+
+<h2>What the business gets</h2>
+
+<p>More conversations worth having, from the inquiries already arriving. Reps spend their hours on the leads that deserve them, and they can say why a lead sits at the top of the list. Marketing learns which questions actually predict a sale, because the model reports which ones carry weight. Operations sees a dataset that stays complete instead of a record that thins out over time.</p>
+
+<p>The same shape fits any business that takes inquiries and sorts them: home services, healthcare intake, senior living, professional services, logistics, education.</p>
+
+<p>None of it requires replacing the CRM or rebuilding the website. It requires a layer in between that treats the model as something that keeps working, and lets the business see it work.</p>
 </article></main>
 
 <!-- CTA -->
@@ -892,60 +889,114 @@
   <!-- FOOTER -->
 
   <!-- FOOTER:START generated from partials/footer.html; edit that file, then run pnpm build:footer -->
-  <link rel="stylesheet" href="../css/footer.css">
-  <footer>
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <a href="../index.html" class="footer-wordmark">FutureInSites</a>
-        <div class="footer-tagline">AI for Small Business</div>
-        <div class="footer-social">
-          <a href="https://www.linkedin.com/company/futureinsites/" target="_blank" rel="noopener" aria-label="FutureInSites on LinkedIn" title="Follow FutureInSites on LinkedIn"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg></a>
-          <a href="https://x.com/FutureInSites" target="_blank" rel="noopener" aria-label="FutureInSites on X" title="Follow FutureInSites on X"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-          <a href="https://aigriftreport.substack.com/" target="_blank" rel="noopener" aria-label="FutureInSites on Substack" title="Read FutureInSites on Substack"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M2 2h20v3.2H2V2zm0 5.4h20v3.2H2V7.4zM2 12.8h20V22l-10-5.2L2 22v-9.2z"/></svg></a>
-        </div>
-        <p class="footer-copy">&copy; 2026 FutureInSites LLC<br>New York, NY &nbsp;&middot;&nbsp; Boston, MA</p>
-      </div>
-      <div class="footer-vert-divider"></div>
-      <div class="footer-link-cols">
-        <div class="footer-col">
-          <p class="footer-col-label">Business</p>
-          <ul>
-            <li><a href="../approach.html">How We Work</a></li>
-            <li><a href="../solutions.html">Solutions</a></li>
-            <li><a href="../ai-readiness.html">Assessment</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <p class="footer-col-label">Company</p>
-          <ul>
-            <li><a href="../our-story.html">Our Story</a></li>
-            <li><a href="../blog/index.html">Blog</a></li>
-            <li><a href="https://aigriftreport.substack.com/" target="_blank" rel="noopener">Substack</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <p class="footer-col-label">Research</p>
-          <ul>
-            <li><a href="../resources.html">Resources</a></li>
-            <li><a href="../case-studies/index.html">Case Studies</a></li>
-            <li><a href="../landscape/index.html">AI Landscape</a></li>
-            <li><a href="../landscape/ai-bolt-ons.html">AI Bolt-Ons</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <p class="footer-col-label">Connect</p>
-          <ul>
-            <li><a href="../contact.html">Contact</a></li>
-            <li><a href="../faq.html">FAQ</a></li>
-            <li><a href="../privacy.html">Privacy</a></li>
-            <li><a href="../careers.html">Careers</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </footer>
-  <script src="../js/chat-widget.js" defer data-api-url="../api/chat" data-mode="site" data-greeting="Hi! I’m the FutureInSites assistant. Ask me about our services, approach, research, case studies, or anything else published on the site."></script>
-  <!-- Vercel Web Analytics: cookieless, no consent gate, counts every real visit. -->
+  <link rel="stylesheet" href="../css/footer.css">
+
+  <footer>
+
+    <div class="footer-inner">
+
+      <div class="footer-brand">
+
+        <a href="../index.html" class="footer-wordmark">FutureInSites</a>
+
+        <div class="footer-tagline">AI for Small Business</div>
+
+        <div class="footer-social">
+
+          <a href="https://www.linkedin.com/company/futureinsites/" target="_blank" rel="noopener" aria-label="FutureInSites on LinkedIn" title="Follow FutureInSites on LinkedIn"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg></a>
+
+          <a href="https://x.com/FutureInSites" target="_blank" rel="noopener" aria-label="FutureInSites on X" title="Follow FutureInSites on X"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+
+          <a href="https://aigriftreport.substack.com/" target="_blank" rel="noopener" aria-label="FutureInSites on Substack" title="Read FutureInSites on Substack"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M2 2h20v3.2H2V2zm0 5.4h20v3.2H2V7.4zM2 12.8h20V22l-10-5.2L2 22v-9.2z"/></svg></a>
+
+        </div>
+
+        <p class="footer-copy">&copy; 2026 FutureInSites LLC<br>New York, NY &nbsp;&middot;&nbsp; Boston, MA</p>
+
+      </div>
+
+      <div class="footer-vert-divider"></div>
+
+      <div class="footer-link-cols">
+
+        <div class="footer-col">
+
+          <p class="footer-col-label">Business</p>
+
+          <ul>
+
+            <li><a href="../approach.html">How We Work</a></li>
+
+            <li><a href="../solutions.html">Solutions</a></li>
+
+            <li><a href="../ai-readiness.html">Assessment</a></li>
+
+          </ul>
+
+        </div>
+
+        <div class="footer-col">
+
+          <p class="footer-col-label">Company</p>
+
+          <ul>
+
+            <li><a href="../our-story.html">Our Story</a></li>
+
+            <li><a href="../blog/index.html">Blog</a></li>
+
+            <li><a href="https://aigriftreport.substack.com/" target="_blank" rel="noopener">Substack</a></li>
+
+          </ul>
+
+        </div>
+
+        <div class="footer-col">
+
+          <p class="footer-col-label">Research</p>
+
+          <ul>
+
+            <li><a href="../resources.html">Resources</a></li>
+
+            <li><a href="../case-studies/index.html">Case Studies</a></li>
+
+            <li><a href="../landscape/index.html">AI Landscape</a></li>
+
+            <li><a href="../landscape/ai-bolt-ons.html">AI Bolt-Ons</a></li>
+
+          </ul>
+
+        </div>
+
+        <div class="footer-col">
+
+          <p class="footer-col-label">Connect</p>
+
+          <ul>
+
+            <li><a href="../contact.html">Contact</a></li>
+
+            <li><a href="../faq.html">FAQ</a></li>
+
+            <li><a href="../privacy.html">Privacy</a></li>
+
+            <li><a href="../careers.html">Careers</a></li>
+
+          </ul>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+  <script src="../js/chat-widget.js" defer data-api-url="../api/chat" data-mode="site" data-greeting="Hi! I’m the FutureInSites assistant. Ask me about our services, approach, research, case studies, or anything else published on the site."></script>
+
+  <!-- Vercel Web Analytics: cookieless, no consent gate, counts every real visit. -->
+
   <script defer src="/_vercel/insights/script.js"></script>
   <!-- FOOTER:END -->
 
