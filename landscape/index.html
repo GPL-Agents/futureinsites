@@ -1758,7 +1758,7 @@
       .nav-cta { right: 1rem; padding: 0.45rem 0.82rem; font-size: 0.72rem; }
     }
     /* --- Monthly update capture --- */
-    .fis-sub { max-width:1080px; margin:1.2rem auto 2.4rem; padding:0 1.5rem; }
+    .fis-sub { margin:0 0 1.6rem; padding:0; }
     .fis-sub-inner { display:grid; grid-template-columns:1.05fr .95fr; gap:2rem; align-items:center; padding:1.8rem 2rem; background:#fff; border:1px solid var(--border); border-radius:14px; }
     .fis-sub-eyebrow { font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:700; margin-bottom:.4rem; }
     .fis-sub h2 { font-family:'Manrope',sans-serif; font-size:1.45rem; line-height:1.25; margin-bottom:.5rem; color:var(--dark); }
@@ -1957,6 +1957,35 @@
 
   <!-- LANDSCAPE THUMBNAIL + CTAs + METHODOLOGY -->
   <div style="max-width:1200px; margin:0 auto; padding:1rem 2rem 0;">
+  <!-- MONTHLY UPDATE -->
+  <section class="fis-sub" id="subscribe" aria-labelledby="fis-sub-title">
+    <div class="fis-sub-inner">
+      <div class="fis-sub-copy">
+        <p class="fis-sub-eyebrow">Monthly email</p>
+        <h2 id="fis-sub-title">The monthly AI landscape update</h2>
+        <p>Be the first to know each month when the new landscape is posted. The email includes the updated landscape image and an outline of the additions and changes across the AI landscape, plus the newest AI tools, technology, solutions, and businesses worth a closer look.</p>
+      </div>
+      <form class="fis-sub-form" id="fis-sub-form" novalidate>
+        <label class="sr-only" for="fis-sub-email">Email address</label>
+        <div class="fis-sub-row">
+          <input id="fis-sub-email" name="email" type="email" required autocomplete="email" placeholder="you@company.com">
+          <button type="submit">Get the monthly update</button>
+        </div>
+        <fieldset class="fis-sub-cats">
+          <legend>Optional: which parts do you follow?</legend>
+          <label><input type="checkbox" name="category" value="models"> Models and labs</label>
+          <label><input type="checkbox" name="category" value="agents"> Agents and automation</label>
+          <label><input type="checkbox" name="category" value="infrastructure"> Infrastructure</label>
+          <label><input type="checkbox" name="category" value="applications"> Business apps</label>
+          <label><input type="checkbox" name="category" value="governance"> Governance</label>
+        </fieldset>
+        <input class="fis-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="fis-sub-note">One email at the start of each month. Unsubscribe anytime.</p>
+        <p class="fis-sub-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
     <a href="ai-vendor-landscape-full.html" style="display:block; border-radius:8px; overflow:hidden; border:1px solid var(--border); text-decoration:none;">
       <img src="../images/landscape-ai-thumb.png?v=20261201" alt="AI Tech Landscape December 2026: treemap of 316 vendors across 14 categories, sized by company-wide valuation" style="display:block; width:100%; height:auto;">
     </a>
@@ -1973,7 +2002,7 @@
   </div>
 
   <!-- CONTENT -->
-  <div class="resources-content" style="padding-top:1.5rem;">
+  <div class="resources-content" style="padding:1.5rem 2rem 0;">
 
     <!-- SECTION BREAK -->
     <hr style="border:none; border-top:1px solid var(--border); margin:0 0 2.2rem 0;">
@@ -2033,40 +2062,12 @@
       <ul>
         <li>December edition is live: 316 vendors across 14 categories.</li>
         <li>AI Bolt-Ons added as a companion reference for tools that attach to platforms you already run.</li>
-        <li>Subscribers get the new edition first, with the updated landscape image and an outline of the additions and changes. Subscribe below.</li>
+        <li>Subscribers get the new edition first, with the updated landscape image and an outline of the additions and changes.</li>
       </ul>
       <p class="fis-wn-archive">Previous months: <a href="../archive/landscape/2026-11/ai-vendor-landscape.html">November 2026</a> &middot; <a href="../archive/landscape/2026-10/ai-vendor-landscape.html">October 2026</a> &middot; <a href="../archive/landscape/2026-09/ai-vendor-landscape.html">September 2026</a></p>
     </div>
   </section>
 
-  <!-- MONTHLY UPDATE -->
-  <section class="fis-sub" id="subscribe" aria-labelledby="fis-sub-title">
-    <div class="fis-sub-inner">
-      <div class="fis-sub-copy">
-        <p class="fis-sub-eyebrow">Monthly email</p>
-        <h2 id="fis-sub-title">The monthly AI landscape update</h2>
-        <p>Be the first to know each month when the new landscape is posted. The email includes the updated landscape image and an outline of the additions and changes across the AI landscape, plus the newest AI tools, technology, solutions, and businesses worth a closer look.</p>
-      </div>
-      <form class="fis-sub-form" id="fis-sub-form" novalidate>
-        <label class="sr-only" for="fis-sub-email">Email address</label>
-        <div class="fis-sub-row">
-          <input id="fis-sub-email" name="email" type="email" required autocomplete="email" placeholder="you@company.com">
-          <button type="submit">Get the monthly update</button>
-        </div>
-        <fieldset class="fis-sub-cats">
-          <legend>Optional: which parts do you follow?</legend>
-          <label><input type="checkbox" name="category" value="models"> Models and labs</label>
-          <label><input type="checkbox" name="category" value="agents"> Agents and automation</label>
-          <label><input type="checkbox" name="category" value="infrastructure"> Infrastructure</label>
-          <label><input type="checkbox" name="category" value="applications"> Business apps</label>
-          <label><input type="checkbox" name="category" value="governance"> Governance</label>
-        </fieldset>
-        <input class="fis-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <p class="fis-sub-note">One email at the start of each month. Unsubscribe anytime.</p>
-        <p class="fis-sub-status" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-  </section>
   <section class="category" id="frontier">
       <div class="category-header">
         <span class="category-label">01</span>
