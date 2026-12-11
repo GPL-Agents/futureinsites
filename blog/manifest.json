@@ -3,7 +3,7 @@
     "slug": "ai-generated-lead-scoring-model",
     "title": "Your Lead Form and Lead Score Should Be One System",
     "date": "2026-12-10",
-    "excerpt": "Lead scoring that explains itself, improves the questions, and learns from outcomes.",
+    "excerpt": "When the inquiry form and the lead score are built separately, neither learns from the other. This design makes them one system: questions that fit each persona, scores that show their reasoning, and closed outcomes that improve both the scoring and the questions.",
     "author": "Greg Loeffelholz",
     "tags": [
       "AI Strategy",
