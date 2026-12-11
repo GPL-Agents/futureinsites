@@ -860,6 +860,11 @@
     .chart-panel img.narrow { max-width: 600px; margin: 0 auto; display: block; }
     .hero-logo { display: inline-block; background: #FFFFFF; border-radius: 10px; padding: 0.9rem 1.6rem; margin-bottom: 2rem; }
     .hero-logo img { display: block; height: 48px; width: auto; }
+    .explore-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 1.5rem; }
+    .explore-card { display: block; text-decoration: none; color: inherit; transition: transform .15s, border-color .15s; }
+    .explore-card:hover { transform: translateY(-2px); border-top-color: var(--ink); }
+    .explore-card span { display: inline-block; margin-top: .75rem; color: var(--accent); font-weight: 600; font-size: .9rem; }
+    @media (max-width: 900px) { .explore-grid { grid-template-columns: 1fr; } }
     .sim-note { background: var(--accent-dim); border-left: 3px solid var(--accent); padding: 1rem 1.25rem; border-radius: 6px; font-size: 0.95rem; line-height: 1.6; margin: 0 0 1.75rem; }
     .chart-caption a, .body-text a { color: var(--accent); }
     .body-text p, .thesis-block, .priority-card p, .method-step p, .implication-card p { text-wrap: pretty; }
@@ -884,12 +889,12 @@
   <nav>
     <a href="../index.html" class="nav-logo">FutureInSites</a>
     <ul class="nav-links">
-      <li><a href="#summary">Summary</a></li>
-      <li><a href="#problem">Problem</a></li>
-      <li><a href="#system">System</a></li>
-      <li><a href="#inquiry">Inquiry</a></li>
-      <li><a href="#tuning">Tuning</a></li>
-      <li><a href="#applying">Applying</a></li>
+      <li><a href="/case-studies/benchmark-senior-living/ai-applications">AI Applications</a></li>
+      <li><a href="/case-studies/benchmark-senior-living/inquiry">Inquiry Design</a></li>
+      <li><a href="/case-studies/benchmark-senior-living/lead-scorer">Lead Scorer</a></li>
+      <li><a href="/case-studies/benchmark-senior-living/model-controls">Model Controls</a></li>
+      <li><a href="/case-studies/benchmark-senior-living/model-tuning">Model Tuning</a></li>
+      <li><a href="/case-studies/benchmark-senior-living/operating-model">Operating Model</a></li>
           <li class="nav-more">
         <a href="#" class="nav-more-btn">More <span class="nav-more-arrow">&#9662;</span></a>
         <ul class="nav-more-dropdown">
@@ -982,6 +987,23 @@
         </div>
       </div>
 
+    </div>
+  </section>
+
+  <!-- EXPLORE -->
+  <section class="implications" id="explore">
+    <div class="section-inner">
+      <p class="section-label">Explore the System</p>
+      <h2 class="section-title">Six pages, including the working demos</h2>
+      <div class="body-text"><p>The inquiry and the Lead Scorer are live demonstrations with simulated data. Answers carry over between the two, so you can complete the inquiry as a visitor and then see the record a sales counselor would receive.</p></div>
+      <div class="explore-grid">
+        <a class="implication-card explore-card" href="/case-studies/benchmark-senior-living/ai-applications"><h3>AI Applications</h3><p>The two places AI works in the funnel, how they sync, effort, operating requirements and guardrails.</p><span>Read more →</span></a>
+        <a class="implication-card explore-card" href="/case-studies/benchmark-senior-living/inquiry"><h3>Inquiry Design</h3><p>Live demo. The persona-based inquiry, with the model's predictions updating beside it as you answer.</p><span>Try the demo →</span></a>
+        <a class="implication-card explore-card" href="/case-studies/benchmark-senior-living/lead-scorer"><h3>Lead Scorer</h3><p>Live demo. Five predictions with coverage and margin, next to the CRM lead profile and its source tags.</p><span>Try the demo →</span></a>
+        <a class="implication-card explore-card" href="/case-studies/benchmark-senior-living/model-controls"><h3>Model Controls</h3><p>Settings and thresholds, variable weights and the full answer library, all visible and editable.</p><span>Open the controls →</span></a>
+        <a class="implication-card explore-card" href="/case-studies/benchmark-senior-living/model-tuning"><h3>Model Tuning</h3><p>The scheduled AI tuning cycle: pull outcomes, split, compare, tune, then validate and approve.</p><span>See the loop →</span></a>
+        <a class="implication-card explore-card" href="/case-studies/benchmark-senior-living/operating-model"><h3>Operating Model</h3><p>Ownership, workflow and SLAs, plus the technical and governance requirements for running the system.</p><span>Read more →</span></a>
+      </div>
     </div>
   </section>
 
@@ -1092,7 +1114,7 @@
       <div class="chart-grid-2">
         <div class="chart-panel">
           <img src="../images/lead-scoring/inquiry-resident.png" alt="Inquiry demo on the prospective resident path, step 3 of 7: What is prompting the search? Answers lead with connection, activities or purpose and home upkeep">
-          <p class="chart-caption"><strong>Fig. 1:</strong> Prospective resident path. Answers lead with lifestyle and convenience.</p>
+          <p class="chart-caption"><strong>Fig. 1:</strong> Prospective resident path. Answers lead with lifestyle and convenience. <a href="/case-studies/benchmark-senior-living/inquiry">Try the inquiry →</a></p>
         </div>
         <div class="chart-panel">
           <img src="../images/lead-scoring/inquiry-adult-child.png" alt="The same question on the adult child path, with answers led by a safety or caregiving concern and memory or cognitive changes">
@@ -1119,7 +1141,7 @@
 
       <div class="chart-panel">
         <img src="../images/lead-scoring/variable-weights.png" alt="Variable weights table: sixteen variables with weights from 0 to 10 across the Searching, Driving, Deciding, Convert and Care level predictions">
-        <p class="chart-caption"><strong>Fig. 3:</strong> Variable weights. Each column is one prediction; zero removes a variable from it.</p>
+        <p class="chart-caption"><strong>Fig. 3:</strong> Variable weights. Each column is one prediction; zero removes a variable from it. <a href="/case-studies/benchmark-senior-living/model-controls">Open Model Controls →</a></p>
       </div>
 
       <div class="chart-panel">
@@ -1146,7 +1168,7 @@
       </div>
 
       <div class="body-text">
-        <p>In the Lead Scorer, each prediction appears with its coverage and margin, and every field on the lead record is tagged by source: the form, automatic capture from the website, or manual entry by an advisor. Score, role and care level pass to the CRM with a follow-up priority and response time. Role selects the follow-up journey, and Hot leads, scored 70 or above with high certainty, are called first.</p>
+        <p>In the <a href="/case-studies/benchmark-senior-living/lead-scorer">Lead Scorer</a>, each prediction appears with its coverage and margin, and every field on the lead record is tagged by source: the form, automatic capture from the website, or manual entry by an advisor. Score, role and care level pass to the CRM with a follow-up priority and response time. Role selects the follow-up journey, and Hot leads, scored 70 or above with high certainty, are called first.</p>
       </div>
 
     </div>
@@ -1160,13 +1182,13 @@
 
       <div class="chart-panel">
         <img class="narrow" src="../images/lead-scoring/tuning-loop.png" alt="Five-step tuning loop around a scheduled AI tuning agent: pull CRM outcomes, split train and test, compare predicted versus actual, tune points and weights, validate then publish">
-        <p class="chart-caption"><strong>Fig. 6:</strong> The tuning cycle, run weekly or monthly for each community.</p>
+        <p class="chart-caption"><strong>Fig. 6:</strong> The tuning cycle, run weekly or monthly for each community. <a href="/case-studies/benchmark-senior-living/model-tuning">See Model Tuning →</a></p>
       </div>
 
       <div class="body-text">
         <p>Each cycle pulls leads that reached a final outcome, won or lost, with the answers and predictions recorded when they were scored. It splits them into a training group and a held-out test group, then compares predicted with actual conversion for every variable. Points and weights move where the two diverge, weak variables are flagged, and new ones are proposed when the CRM data points to a signal the model does not capture.</p>
         <p>A tuned version goes live only if it beats the current model on the test group and a marketing owner approves it. Every change appears in Model Controls with before and after values, and the team can keep it or roll it back. Each community can carry its own tuned model; one with too few finalized leads keeps the shared model until it has enough history.</p>
-        <p>The same evidence applies to the inquiry. Beyond the Benchmark design, the system can propose clearer wording for a question, a different order when an early question predicts less than a later one, or a replacement for a question that adds little, with the same human approval.</p>
+        <p>The same evidence applies to the inquiry. The tuning agent can propose clearer wording for a question, a different order when an early question predicts less than a later one, or a replacement for a question that adds little, with the same human approval.</p>
       </div>
 
       <div class="body-text">
