@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Generate the Lead Scoring Model, Then Let AI Keep It Current | FutureInSites</title>
-  <meta name="description" content="A generated lead scoring model run as a layer between the inquiry form and the CRM: how it is tuned on a schedule, why missing data stays neutral, and what the sales team sees." />
+  <meta name="description" content="A generated lead scoring model run as a layer between the inquiry form and the CRM: how it is tuned on a schedule, how each type of buyer gets its own inquiry, why missing data stays neutral, and what the sales team sees." />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 
@@ -755,7 +755,7 @@
 </style>
 <link rel="canonical" href="https://www.futureinsites.com/blog/ai-generated-lead-scoring-model" />
 <meta property="og:title" content="Generate the Lead Scoring Model, Then Let AI Keep It Current" />
-<meta property="og:description" content="A generated lead scoring model run as a layer between the inquiry form and the CRM: how it is tuned on a schedule, why missing data stays neutral, and what the sales team sees." />
+<meta property="og:description" content="A generated lead scoring model run as a layer between the inquiry form and the CRM: how it is tuned on a schedule, how each type of buyer gets its own inquiry, why missing data stays neutral, and what the sales team sees." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://www.futureinsites.com/blog/ai-generated-lead-scoring-model" />
 <meta property="og:image" content="https://www.futureinsites.com/blog/ai-generated-lead-scoring-model.png" />
@@ -824,7 +824,7 @@
     </div>
   </nav>
 
-<main><div class="article-header"><div class="article-header-inner"><a href="/blog" class="back-link">&larr; Back to Blog</a><span class="article-eyebrow">AI Strategy</span><h1>Generate the Lead Scoring Model, Then Let AI Keep It Current</h1><p class="article-deck">A model that is generated instead of hand built can sit between the inquiry form and the CRM, ask better questions, show sales its reasoning, and retune itself on real outcomes.</p><div class="article-meta"><span>Greg Loeffelholz</span><span class="dot"></span><time datetime="2026-12-10">December 10, 2026</time><span class="dot"></span><span>4 min read</span></div></div></div><article class="article-body">
+<main><div class="article-header"><div class="article-header-inner"><a href="/blog" class="back-link">&larr; Back to Blog</a><span class="article-eyebrow">AI Strategy</span><h1>Generate the Lead Scoring Model, Then Let AI Keep It Current</h1><p class="article-deck">A model that is generated instead of hand built can sit between the inquiry form and the CRM, give each type of buyer an inquiry in their own terms, show sales its reasoning, and retune itself on real outcomes.</p><div class="article-meta"><span>Greg Loeffelholz</span><span class="dot"></span><time datetime="2026-12-10">December 10, 2026</time><span class="dot"></span><span>5 min read</span></div></div></div><article class="article-body">
 <div class="fis-share" data-share-row aria-label="Share this article">
       <span class="fis-share-label">Share</span>
       <a class="fis-share-btn" data-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.futureinsites.com%2Fblog%2Fai-generated-lead-scoring-model" target="_blank" rel="noopener">LinkedIn</a>
@@ -834,7 +834,7 @@
     </div>
 <figure class="article-figure"><img src="ai-generated-lead-scoring-model.png" alt="Hero image for the post: an AI-generated lead scoring model working between the inquiry form and the CRM." width="1536" height="1024" fetchpriority="high" /></figure>
 
-<p>A lead scoring model doesn't have to be a spreadsheet that someone builds once and then leaves alone. AI can generate it, run it between the inquiry form and the CRM, and keep tuning it so it reflects how leads are converting now. Below is the design our team proposed for Benchmark Senior Living in a Boston College MBA project.</p>
+<p>A lead scoring model doesn't have to be a spreadsheet that someone builds once and then leaves alone. AI can generate it, run it between the inquiry form and the CRM, and keep tuning it so it reflects how leads are converting now. Along the way, each type of buyer gets an inquiry written for them. Below is the design our team proposed for Benchmark Senior Living in a Boston College MBA project.</p>
 
 <h2>Generated once, then tuned on a schedule</h2>
 
@@ -844,24 +844,28 @@
 
 <p>The same agent can tune a separate model for each location, so predictions match the care that community offers, its local pricing and distance ranges, and the outcomes its own leads produce. A community with too few finalized leads keeps the shared model until it has enough history of its own.</p>
 
+<h2>One inquiry, written for each buyer</h2>
+
+<p>Benchmark's site chat offered the same path to every visitor, whether an older adult planning their own move or an adult child worried about a parent. The design replaces that with an inquiry for each type of buyer. The first question asks who is searching, and the answer sets the path: one for prospective residents, one for adult children and other family or friends, and a referral path for care professionals.</p>
+
+<p>Each path gathers the same signals the model needs, but phrases the questions and answers for the person reading them. Asked what is prompting the search, a resident sees choices like "Home upkeep is becoming a burden" and "More connection, activities, or purpose." An adult child sees "A safety or caregiving concern" and "Memory or cognitive changes" near the top of the list. Each answer maps to the same model value. The framing behind each step shifts as well: the resident path leads with independence, lifestyle, relief from home upkeep, clear costs and proof from peers, while the adult child path leads with safety, future care, financial clarity, logistics and evidence the parent keeps control.</p>
+
+<p>Because every path feeds the same variables, the model can score a lead no matter which persona starts the conversation, and no visitor has to answer in someone else's terms. Four strong signals come before contact details: relationship, help wanted, what triggered the search, and timeline. After that, each question is chosen to reduce the largest remaining uncertainty, so a first visit never turns into an intake interview.</p>
+
+<figure class="article-figure figure-pair">
+<div class="figure-pair-grid">
+<img src="lead-scoring-inquiry-resident.png" alt="The inquiry demo on the prospective resident path, step 3 of 7: What is prompting the search? Answers include more connection, activities, or purpose and home upkeep is becoming a burden." width="2360" height="1914" loading="lazy" />
+<img src="lead-scoring-inquiry-adult-child.png" alt="The same question on the adult child path, with answers led by a safety or caregiving concern and memory or cognitive changes." width="2360" height="2056" loading="lazy" />
+</div>
+<figcaption>The same question on two paths. The answers are worded for each buyer, and each one maps to the same model value.</figcaption></figure>
+
+<p>Every answer becomes a timestamped signal on one lead record, and the score recalculates after the web inquiry, the advisor call, the tour and each follow-up email. Some topics are better handled in conversation than on a web form, such as who pays, who gives final approval, family agreement, budget, distance and care needs. The advisor adds those on the call. The tuning cycle closes the loop by showing which questions actually predict a move-in and which ones can go.</p>
+
 <h2>Missing data stays neutral</h2>
 
 <p>A blank answer counts as neutral in this design, never as a bad answer. Coverage is tracked separately and measures how much of the weighted evidence is known. Margin measures how far the top answer leads the next one. When certainty falls below the threshold, the prediction is held back or clearly labeled as low certainty.</p>
 
 <p>So a lead that nobody has asked about budget isn't marked down for it. Its score holds steady and its coverage stays low, and both update the moment the answer comes in. Hard limits still apply: a known mismatch on distance, budget or care caps the lead at Nurture. Only a confirmed mismatch triggers the cap, not a missing answer.</p>
-
-<h2>A layer that shapes the questions</h2>
-
-<p>The same model runs the inquiry. The first question asks who is searching, and the path then branches like a decision tree, with one track for adult children and another for older adults. Four strong signals come before contact details: relationship, help wanted, what triggered the search, and timeline. After that, each question is chosen to reduce the largest remaining uncertainty, so a first visit never turns into an intake interview.</p>
-
-<figure class="article-figure figure-pair">
-<div class="figure-pair-grid">
-<img src="lead-scoring-inquiry-adult-child.png" alt="The inquiry demo on the adult child path, step 2 of 7, asking what would be most helpful today, with a side panel showing who is searching, likelihood to convert, likely care level and data coverage." width="2360" height="1772" loading="lazy" />
-<img src="lead-scoring-inquiry-resident.png" alt="The same inquiry step on the prospective resident path, with the explanation of why the question is asked framed for the resident." width="2360" height="1772" loading="lazy" />
-</div>
-<figcaption>The same step on each path. The questions stay the same while the framing behind them changes.</figcaption></figure>
-
-<p>Every answer becomes a timestamped signal on one lead record, and the score recalculates after the web inquiry, the advisor call, the tour and each follow-up email. Some topics are better handled in conversation than on a web form, such as who pays, who gives final approval, family agreement, budget, distance and care needs. The advisor adds those on the call. The tuning cycle closes the loop by showing which questions actually predict a move-in and which ones can go.</p>
 
 <h2>What the sales team sees</h2>
 
