@@ -41,13 +41,13 @@
 
   function controls() {
     let stored = {};
-    try { stored = JSON.parse(localStorage.getItem("benchmarkModelControls") || "{}"); } catch (e) {}
+    try { stored = JSON.parse(localStorage.getItem("fisLeadScoringControls") || "{}"); } catch (e) {}
     return Object.assign({}, defaults, stored.settings || {});
   }
 
   function weightsFor(v) {
     let stored = {};
-    try { stored = JSON.parse(localStorage.getItem("benchmarkModelControls") || "{}"); } catch (e) {}
+    try { stored = JSON.parse(localStorage.getItem("fisLeadScoringControls") || "{}"); } catch (e) {}
     return stored.weights && stored.weights[v.key] ? stored.weights[v.key] : v.weights;
   }
 

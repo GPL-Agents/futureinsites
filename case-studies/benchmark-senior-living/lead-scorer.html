@@ -1,111 +1,187 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Benchmark Lead Scorer Demo | Benchmark Senior Living Case Study | FutureInSites</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lead Scorer | Benchmark Senior Living Lead Scoring Case Study | FutureInSites</title>
+  <meta name="description" content="A live Lead Scorer demo: five predictions with coverage and margin next to a CRM lead profile whose fields are tagged by source. Simulated data." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Merriweather:wght@400;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
-  <style>
-    * { box-sizing: border-box; }
-    body { margin:0; background:#f5f2ec; color:#15342f; font-family:"DM Sans",Arial,sans-serif; line-height:1.5; }
-    button,input,select { font:inherit; }
-    .topbar { min-height:62px; padding:0 4vw; display:flex; align-items:center; justify-content:space-between; background:#15342f; color:white; }
-    .brand { color:white; text-decoration:none; font-weight:600; }
-    .nav { display:flex; gap:1rem; align-items:center; }
-    .nav a { color:#cfe1dc; text-decoration:none; font-size:.78rem; }
-    .nav .active { color:white; font-weight:700; }
-    .hero { padding:2.6rem 0 2.2rem; background:#214d44; color:white; }
-    .hero > div { width:min(92%,1180px); margin:auto; display:flex; justify-content:space-between; gap:2rem; align-items:end; }
-    .eyebrow { margin:0 0 .7rem; color:#a8d8cc; text-transform:uppercase; letter-spacing:.16em; font-size:.68rem; font-weight:700; }
-    h1,h2,h3 { margin-top:0; }
-    h1 { margin-bottom:.5rem; font:600 clamp(2.4rem,5vw,4.6rem)/1 "Newsreader",Georgia,serif; letter-spacing:-.03em; }
-    .hero p:last-child { max-width:720px; margin:0; color:#d4e7e2; }
-    .heroactions { display:flex; gap:.7rem; flex-wrap:wrap; }
-    .button { padding:.75rem 1rem; border:1px solid #d5824b; border-radius:9px; color:white; background:#d5824b; text-decoration:none; cursor:pointer; font-weight:600; }
-    .button.secondary { color:#d7ebe6; background:transparent; border-color:#7da098; }
-    main { width:min(92%,1180px); margin:auto; padding:2rem 0 4rem; }
-    .predictions { display:grid; grid-template-columns:repeat(5,1fr); gap:.75rem; margin-bottom:2rem; }
-    .prediction { min-height:150px; padding:1.1rem; background:white; border:1px solid #ddd6ca; border-radius:14px; }
-    .prediction .label { min-height:34px; color:#6b7975; text-transform:uppercase; letter-spacing:.08em; font-size:.62rem; font-weight:700; }
-    .prediction .value { display:block; margin:.7rem 0 .35rem; font:600 1.45rem/1.05 "Newsreader",Georgia,serif; }
-    .prediction .detail { color:#687873; font-size:.72rem; }
-    .prediction.hot { border-top:4px solid #d5824b; }
-    .workspace { display:grid; grid-template-columns:minmax(330px,.82fr) minmax(520px,1.18fr); gap:1rem; align-items:start; }
-    .panel { background:white; border:1px solid #ddd6ca; border-radius:17px; overflow:hidden; }
-    .panelhead { padding:1.1rem 1.3rem; display:flex; justify-content:space-between; gap:1rem; align-items:center; border-bottom:1px solid #e5ded3; }
-    .panelhead h2 { margin:0; font-size:1rem; }
-    .panelhead span { color:#788681; font-size:.7rem; }
-    .inquiry { padding:1.5rem; min-height:550px; }
-    .progress { height:6px; margin-bottom:1.7rem; overflow:hidden; border-radius:99px; background:#e7e2da; }
-    .progress i { display:block; height:100%; width:12%; background:#d5824b; transition:width .2s; }
-    .question { font:600 1.8rem/1.08 "Newsreader",Georgia,serif; }
-    .helper { margin-top:-.5rem; color:#6b7975; font-size:.82rem; }
-    .choices { display:grid; gap:.65rem; margin-top:1.2rem; }
-    .choice { padding:.85rem 1rem; text-align:left; color:#15342f; background:#f8f6f2; border:1px solid #ded8cd; border-radius:10px; cursor:pointer; }
-    .choice:hover { background:#edf6f3; border-color:#4d887d; }
-    .contactgrid { display:grid; grid-template-columns:1fr 1fr; gap:.8rem; }
-    .contactgrid label { color:#60706b; font-size:.72rem; }
-    .contactgrid input { width:100%; margin-top:.25rem; padding:.75rem; border:1px solid #d4cec4; border-radius:8px; }
-    .wide { grid-column:1/-1; }
-    .inquirynav { margin-top:1.2rem; display:flex; gap:.6rem; }
-    .smallbutton { padding:.55rem .8rem; border:1px solid #bdb7ad; border-radius:8px; background:white; cursor:pointer; }
-    .smallbutton.primary { color:white; background:#15342f; border-color:#15342f; }
-    .fields { padding:0; }
-    .groupbar { padding:.75rem 1.2rem; display:flex; justify-content:space-between; background:#eef3f1; color:#52645e; font-size:.72rem; font-weight:700; }
-    .fieldrow { display:grid; grid-template-columns:1.2fr .9fr 90px; gap:.75rem; align-items:center; padding:.7rem 1.2rem; border-top:1px solid #eee9e0; }
-    .fieldrow label { font-size:.76rem; }
-    .fieldrow select,.fieldrow input { width:100%; min-width:0; padding:.5rem; border:1px solid #d8d2c8; border-radius:7px; background:white; font-size:.74rem; }
-    .source { padding:.25rem .45rem; border-radius:99px; text-align:center; font-size:.58rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; }
-    .source.form { color:#176254; background:#dcefe9; }
-    .source.manual { color:#8b4c22; background:#fae7d8; }
-    .source.automatic { color:#435c7b; background:#e3ebf5; }
-    .changed { background:#fffaf1; }
-    .legend { display:flex; gap:.5rem; padding:1rem 1.2rem; flex-wrap:wrap; border-top:1px solid #e5ded3; }
-    .sourcedefs { margin:0 1.2rem 1.1rem; padding:0; color:#5f6f6a; font-size:.72rem; }
-    .sourcedefs div + div { margin-top:.35rem; }
-    .sourcedefs dt { display:inline; font-weight:700; color:#263f59; }
-    .sourcedefs dd { display:inline; margin:0; }
-    .sourcedefs dd::before { content:"  "; }
-    .heroactions .button:not(.secondary) { border:1px solid rgba(255,255,255,.65) !important; }
-    .choice.selected { border-color:#007672; background:#edf6f3; font-weight:600; }
-    .notice { margin-top:1rem; padding:1rem 1.2rem; border-radius:12px; color:#5f6f6a; background:#ebe6dc; font-size:.76rem; }
-    @media (max-width:1000px) { .predictions { grid-template-columns:repeat(3,1fr); } .workspace { grid-template-columns:1fr; } }
-    @media (max-width:650px) { .topbar { padding-left:1rem; padding-right:1rem; } .hero > div,main { width:calc(100% - 2rem); } .hero > div { display:block; } .heroactions { margin-top:1.4rem; } .predictions { grid-template-columns:1fr 1fr; } .fieldrow { grid-template-columns:1fr; } .source { width:max-content; } }
-  </style>
-  <link rel="stylesheet" href="benchmark-theme.css?v=balanced-heroes">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/case-studies/benchmark-senior-living/case-study.css">
+  <link rel="stylesheet" href="/case-studies/benchmark-senior-living/lead-scoring.css">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/fis-favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/fis-favicon-16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script src="/cookie-banner.js"></script>
   <link rel="canonical" href="https://www.futureinsites.com/case-studies/benchmark-senior-living/lead-scorer">
+  <meta property="og:title" content="Lead Scorer | Benchmark Senior Living Lead Scoring Case Study" />
+  <meta property="og:description" content="A live Lead Scorer demo: five predictions with coverage and margin next to a CRM lead profile whose fields are tagged by source. Simulated data." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.futureinsites.com/case-studies/benchmark-senior-living/lead-scorer" />
+  <meta property="og:image" content="https://www.futureinsites.com/images/lead-scoring/lead-scorer.png" />
+  <meta name="twitter:card" content="summary_large_image" />
 </head>
 <body>
-  <header class="topbar benchmark-header"><a class="benchmark-logo left-logo" href="/case-studies/benchmark-senior-living"><img src="assets/benchmark-logo.png" alt="Benchmark Senior Living"></a><a class="project-credit" href="/case-studies"><strong>FutureInSites</strong><span>Case Study</span></a><nav class="nav benchmark-nav" aria-label="Case study navigation"><a href="/case-studies/benchmark-senior-living">Overview</a><a href="ai-applications">AI Applications</a><a href="inquiry">Inquiry Design</a><a class="active" href="lead-scorer">Lead Scorer</a><a href="model-controls">Model Controls</a><a href="model-tuning">Model Tuning</a><a href="operating-model">Operating Model</a><a href="/case-studies">All Case Studies</a></nav></header>
-  
-  <section class="hero"><div><div><p class="eyebrow">Benchmark model demonstration</p><h1>Lead Scorer</h1><p>Benchmark's side of the inquiry in <a href="inquiry" style="color:#fff">Inquiry Design</a>. Answers carry over between the two pages. Complete the inquiry on the left and watch form, behavioral, and manually collected values populate one CRM-ready profile while all five predictions update in real time.</p></div><div class="heroactions"><button class="button" id="downloadButton" type="button">Download lead data</button><button class="button secondary" id="resetButton" type="button">Reset demo</button></div></div></section>
-  <main>
-    <section class="predictions" aria-label="Live predictions">
-      <article class="prediction"><div class="label">Who is searching</div><span class="value" id="searchingValue">Unknown</span><div class="detail" id="searchingDetail">0% coverage</div></article>
-      <article class="prediction"><div class="label">Who is driving</div><span class="value" id="drivingValue">Unknown</span><div class="detail" id="drivingDetail">0% coverage</div></article>
-      <article class="prediction"><div class="label">Who decides</div><span class="value" id="decidingValue">Unknown</span><div class="detail" id="decidingDetail">0% coverage</div></article>
-      <article class="prediction hot"><div class="label">Likelihood to convert</div><span class="value" id="conversionValue">49, Nurture</span><div class="detail" id="conversionDetail">0% coverage</div></article>
-      <article class="prediction"><div class="label">Likely care level</div><span class="value" id="careValue">Unknown</span><div class="detail" id="careDetail">0% coverage</div></article>
-    </section>
 
-    <div class="workspace">
-      <section class="panel">
-        <div class="panelhead"><h2>Prospect inquiry</h2><span id="stepLabel">Step 1 of 7</span></div>
-        <div class="inquiry"><div class="progress"><i id="progressBar"></i></div><div id="questionArea"></div><div class="inquirynav"><button class="smallbutton" id="backButton" type="button" hidden>Back</button></div></div>
-      </section>
-      <section class="panel">
-        <div class="panelhead"><h2>CRM lead profile</h2><span id="completionValue">0 of 16 model fields known</span></div>
-        <div class="fields" id="fieldList"></div>
-        <div class="legend"><span class="source form">Form</span><span class="source automatic">Automatic</span><span class="source manual">Manual and editable</span></div>
-        <dl class="sourcedefs"><div><dt>Form</dt><dd>Answered in the inquiry by the prospect or a family member.</dd></div><div><dt>Automatic</dt><dd>Captured by the website and analytics, with no one typing it: referral source, the page they entered on, and the highest engagement so far (form, guide download, call, tour request, event).</dd></div><div><dt>Manual</dt><dd>Added by an advisor during follow-up: payer, final approval, budget, distance, family agreement, and care needs.</dd></div></dl>
-      </section>
+  <!-- NAV -->
+  <nav>
+    <a href="/index.html" class="nav-logo">FutureInSites</a>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Open navigation menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="nav-links-menu">
+      <li><a href="/case-studies/benchmark-senior-living">Overview</a></li>
+      <li><a href="/case-studies/benchmark-senior-living/ai-applications">AI Applications</a></li>
+      <li><a href="/case-studies/benchmark-senior-living/inquiry">Inquiry Design</a></li>
+      <li><a href="/case-studies/benchmark-senior-living/lead-scorer" class="nav-link-active" aria-current="page">Lead Scorer</a></li>
+      <li><a href="/case-studies/benchmark-senior-living/model-controls">Model Controls</a></li>
+      <li><a href="/case-studies/benchmark-senior-living/model-tuning">Model Tuning</a></li>
+      <li><a href="/case-studies/benchmark-senior-living/operating-model">Operating Model</a></li>
+      <li class="nav-more">
+        <a href="#" class="nav-more-btn">More <span class="nav-more-arrow">&#9662;</span></a>
+        <ul class="nav-more-dropdown">
+          <li><a href="/resources.html">Resources</a></li>
+          <li><a href="/careers.html">Careers</a></li>
+          <li><a href="/blog/index.html">Blog</a></li>
+          <li><a href="/faq.html">FAQ</a></li>
+          <li><a href="/ai-readiness.html">Readiness Questionnaire</a></li>
+          <li><a href="/assessment.html">Opportunity Assessment</a></li>
+        </ul>
+      </li>
+    </ul>
+    <a href="/case-studies" class="nav-cta">All Case Studies &rarr;</a>
+  </nav>
+
+
+  <!-- HERO -->
+  <section class="hero sub-hero" aria-label="Hero">
+    <div class="hero-inner">
+      <p class="hero-eyebrow">Lead Scoring Case Study &nbsp;·&nbsp; Benchmark Senior Living &nbsp;·&nbsp; Lead Scorer</p>
+      <span class="hero-title-main">Lead Scorer</span>
+      <p class="hero-tagline">The sales side of the inquiry. Five predictions update in real time next to the CRM lead profile, with every field tagged by where it came from.</p>
     </div>
-    <div class="notice">This is a transparent demonstration of the scoring logic. No data is sent. Answers are kept only in this browser tab so Inquiry Design and the Lead Scorer show the same inquiry; closing the tab clears them. Unknown values remain neutral and reduce coverage. Ongoing calibration against Benchmark outcomes keeps the operational model accurate.</div>
-  </main>
-  <script src="model-data.js"></script>
-  <script src="inquiry-flow.js"></script>
+  </section>
+
+  <section class="alt" id="demo">
+    <div class="section-inner wide">
+      <p class="section-label">Live Demo</p>
+      <h2 class="section-title">Five predictions and one CRM-ready profile</h2>
+      <div class="demo-toolbar">
+        <p class="demo-note">Complete the inquiry on the left and watch form, automatic and manually collected values fill one lead profile while all five predictions update. Answers carry over from <a href="/case-studies/benchmark-senior-living/inquiry" style="color:var(--accent)">Inquiry Design</a>.</p>
+        <div class="btns"><button class="pill-btn" id="downloadButton" type="button">Download lead data</button><button class="pill-btn secondary" id="resetButton" type="button">Reset demo</button></div>
+      </div>
+      <div class="predictions" aria-label="Live predictions">
+        <div class="prediction"><div class="label">Who is searching</div><span class="value" id="searchingValue">Unknown</span><div class="detail" id="searchingDetail">0% coverage</div></div>
+        <div class="prediction"><div class="label">Who is driving</div><span class="value" id="drivingValue">Unknown</span><div class="detail" id="drivingDetail">0% coverage</div></div>
+        <div class="prediction"><div class="label">Who decides</div><span class="value" id="decidingValue">Unknown</span><div class="detail" id="decidingDetail">0% coverage</div></div>
+        <div class="prediction hot"><div class="label">Likelihood to convert</div><span class="value" id="conversionValue">49, Nurture</span><div class="detail" id="conversionDetail">0% coverage</div></div>
+        <div class="prediction"><div class="label">Likely care level</div><span class="value" id="careValue">Unknown</span><div class="detail" id="careDetail">0% coverage</div></div>
+      </div>
+      <div class="workspace">
+        <div class="panel">
+          <div class="panelhead"><h2>Prospect inquiry</h2><span id="stepLabel">Step 1 of 7</span></div>
+          <div class="inquiry"><div class="progress"><i id="progressBar"></i></div><div id="questionArea"></div><div class="inquirynav"><button class="smallbutton" id="backButton" type="button" hidden>Back</button></div></div>
+        </div>
+        <div class="panel">
+          <div class="panelhead"><h2>CRM lead profile</h2><span id="completionValue">0 of 16 model fields known</span></div>
+          <div class="fields" id="fieldList"></div>
+          <div class="legend"><span class="source form">Form</span><span class="source automatic">Automatic</span><span class="source manual">Manual and editable</span></div>
+          <dl class="sourcedefs"><div><dt>Form</dt><dd>Answered in the inquiry by the prospect or a family member.</dd></div><div><dt>Automatic</dt><dd>Captured by the website and analytics with no one typing it: referral source, entry page, and the highest engagement so far (form, guide download, call, tour request, event).</dd></div><div><dt>Manual</dt><dd>Added by an advisor during follow-up: payer, final approval, budget, distance, family agreement and care needs.</dd></div></dl>
+        </div>
+      </div>
+      <div class="sim-note below">This is a transparent demonstration of the scoring logic with simulated data. Nothing is sent. Answers are kept only in this browser tab, so Inquiry Design and the Lead Scorer show the same inquiry; closing the tab clears them. Unknown values stay neutral and lower coverage. Ongoing calibration against closed outcomes keeps a live model accurate.</div>
+    </div>
+  </section>
+
+  <section class="plain">
+    <div class="section-inner">
+      <p class="section-label">Reading the Scores</p>
+      <h2 class="section-title">What sales sees, and why</h2>
+
+      <div class="body-text">
+        <p>Each prediction shows its <strong>coverage</strong>, how much of the weighted evidence is known, and its <strong>margin</strong>, how far the top answer leads the next. A blank answer counts as neutral, never as a bad answer, so a lead nobody has asked about budget is not marked down for it.</p>
+        <p>Every field on the lead record is tagged by source. Score, role and care level pass to the CRM with a follow-up priority. Role selects the follow-up journey, and Hot leads, scored 70 or above with high certainty, are called first. The weights and thresholds behind every number are in <a href="/case-studies/benchmark-senior-living/model-controls">Model Controls</a>.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="plain" aria-label="More from this case study">
+    <div class="section-inner">
+      <div class="pager">
+        <a href="/case-studies/benchmark-senior-living/inquiry"><span>&larr; Previous</span><strong>Inquiry Design</strong></a>
+        <a class="next" href="/case-studies/benchmark-senior-living/model-controls"><span>Next &rarr;</span><strong>Model Controls</strong></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA STRIP -->
+  <div class="cta-strip">
+    <h3>Want your inquiry and lead score to work as one system?</h3>
+    <p>FutureInSites designs lead scoring systems that connect the inquiry, the CRM and ongoing tuning, with settings your team can see and changes your team approves.</p>
+    <a href="/contact.html">Get in touch →</a>
+  </div>
+
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="/index.html" class="footer-wordmark">FutureInSites</a>
+        <div class="footer-tagline">AI for Small Business</div>
+        <div class="footer-social">
+          <a href="https://www.linkedin.com/company/futureinsites/" target="_blank" rel="noopener" aria-label="FutureInSites on LinkedIn" title="Follow FutureInSites on LinkedIn"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg></a>
+          <a href="https://x.com/FutureInSites" target="_blank" rel="noopener" aria-label="FutureInSites on X" title="Follow FutureInSites on X"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          <a href="https://aigriftreport.substack.com/" target="_blank" rel="noopener" aria-label="FutureInSites on Substack" title="Read FutureInSites on Substack"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M2 2h20v3.2H2V2zm0 5.4h20v3.2H2V7.4zM2 12.8h20V22l-10-5.2L2 22v-9.2z"/></svg></a>
+        </div>
+        <p class="footer-copy">&copy; 2026 FutureInSites LLC<br>New York, NY &nbsp;&middot;&nbsp; Boston, MA</p>
+      </div>
+      <div class="footer-vert-divider"></div>
+      <div class="footer-link-cols">
+        <div class="footer-col">
+          <p class="footer-col-label">Business</p>
+          <ul>
+            <li><a href="/approach.html">How We Work</a></li>
+            <li><a href="/solutions.html">Solutions</a></li>
+            <li><a href="/ai-readiness.html">Assessment</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-label">Company</p>
+          <ul>
+            <li><a href="/our-story.html">Our Story</a></li>
+            <li><a href="/blog/index.html">Blog</a></li>
+            <li><a href="https://aigriftreport.substack.com/" target="_blank" rel="noopener">Substack</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-label">Resources</p>
+          <ul>
+            <li><a href="/case-studies">Case Studies</a></li>
+            <li><a href="/landscape/index.html">AI Landscape</a></li>
+            <li><a href="/landscape/ai-bolt-ons.html">AI Bolt-Ons</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-label">Connect</p>
+          <ul>
+            <li><a href="/contact.html">Contact</a></li>
+            <li><a href="/faq.html">FAQ</a></li>
+            <li><a href="/privacy.html">Privacy</a></li>
+            <li><a href="/careers.html">Careers</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/chat-widget.js" defer data-api-url="../api/chat" data-greeting="Hi! I’m the FutureInSites assistant. Ask me about our services, approach, research, case studies, or anything else published on the site."></script>
+
+  <script src="/case-studies/benchmark-senior-living/nav.js"></script>
+  <script src="/case-studies/benchmark-senior-living/model-data.js"></script>
+  <script src="/case-studies/benchmark-senior-living/inquiry-flow.js"></script>
   <script>
     const model = window.BenchmarkModel;
     const flow = window.BenchmarkInquiry;
@@ -129,7 +205,7 @@
         };
       } else if (s.key === "done") {
         const name = [state.contact.firstName, state.contact.lastName].filter(Boolean).join(" ");
-        area.innerHTML = `<h3 class="question">${name ? esc(name) + "'s" : "The"} inquiry profile is ready.</h3><p class="helper">The advisor receives the same values shown in the CRM profile. Manual fields can be completed during follow-up.</p><div class="choices"><button class="choice" id="downloadInside" type="button">Download CRM-ready text record</button><a class="choice" style="text-decoration:none" href="model-controls">Open model controls</a><a class="choice" style="text-decoration:none" href="inquiry">See this inquiry as the visitor saw it</a></div>`;
+        area.innerHTML = `<h3 class="question">${name ? esc(name) + "'s" : "The"} inquiry profile is ready.</h3><p class="helper">The advisor receives the same values shown in the CRM profile. Manual fields can be completed during follow-up.</p><div class="choices"><button class="choice" id="downloadInside" type="button">Download CRM-ready text record</button><a class="choice" href="/case-studies/benchmark-senior-living/model-controls">Open model controls</a><a class="choice" href="/case-studies/benchmark-senior-living/inquiry">See this inquiry as the visitor saw it</a></div>`;
         document.getElementById("downloadInside").onclick = download;
       } else {
         const current = flow.selected(s.key, state);
@@ -168,8 +244,8 @@
     function download() {
       const r=model.calculate(values());
       const contact = { ...state.contact, intent: state.intent };
-      const lines=["Benchmark Lead Scorer Demo","Generated: "+new Date().toLocaleString(),"","CONTACT",...Object.entries(contact).map(([k,v])=>`${k}: ${v||"Unknown"}`),"","PREDICTIONS",`Who is searching: ${r.searching.label}`,`Who is driving: ${r.driving.label}`,`Who decides: ${r.deciding.label}`,`Conversion: ${Math.round(r.conversion.score)} (${r.conversion.tier})`,`Care level: ${r.care.label}`,"","CRM FIELDS",...model.variables.map(v=>`${v.label}: ${values()[v.key]||"Unknown"} [${v.source}]`)];
-      const blob=new Blob([lines.join("\n")],{type:"text/plain"}); const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="benchmark-lead-profile.txt"; a.click(); URL.revokeObjectURL(a.href);
+      const lines=["Lead Scorer Demo (simulated data)","Generated: "+new Date().toLocaleString(),"","CONTACT",...Object.entries(contact).map(([k,v])=>`${k}: ${v||"Unknown"}`),"","PREDICTIONS",`Who is searching: ${r.searching.label}`,`Who is driving: ${r.driving.label}`,`Who decides: ${r.deciding.label}`,`Conversion: ${Math.round(r.conversion.score)} (${r.conversion.tier})`,`Care level: ${r.care.label}`,"","CRM FIELDS",...model.variables.map(v=>`${v.label}: ${values()[v.key]||"Unknown"} [${v.source}]`)];
+      const blob=new Blob([lines.join("\n")],{type:"text/plain"}); const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="lead-profile-demo.txt"; a.click(); URL.revokeObjectURL(a.href);
     }
 
     document.getElementById("backButton").onclick=()=>{ flow.back(state); renderInquiry(); };
@@ -177,6 +253,5 @@
     document.getElementById("resetButton").onclick=()=>{ state = flow.reset(); renderInquiry(); updateAll(); };
     renderInquiry(); updateAll();
   </script>
-  <footer class="page-footer">Lead scoring system designed by FutureInSites in a Boston College MBA project for Benchmark Senior Living. All demo data is simulated.</footer>
 </body>
 </html>

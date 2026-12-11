@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>One Inquiry, One Model: A Lead Scoring System That Learns | FutureInSites</title>
-  <meta name="description" content="A lead scoring system where the inquiry form and the score work as one: persona-specific questions on a shared model, predictions that show their reasoning, and scheduled tuning that improves both. Configured for Benchmark Senior Living with simulated data." />
+  <title>Every Community, Its Own Lead Score | Benchmark Senior Living Case Study | FutureInSites</title>
+  <meta name="description" content="AI lead scoring for a senior living operator: inquiries worded for each buyer, predictions that show their reasoning, and a scoring model each community tunes to its own outcomes. Configured for Benchmark Senior Living with simulated data." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -869,6 +869,7 @@
     .chart-caption a, .body-text a { color: var(--accent); }
     .body-text p, .thesis-block, .priority-card p, .method-step p, .implication-card p { text-wrap: pretty; }
   </style>
+  <link rel="stylesheet" href="/case-studies/benchmark-senior-living/lead-scoring.css">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" type="image/png" sizes="32x32" href="../images/fis-favicon-32.png">
@@ -876,8 +877,8 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script src="../cookie-banner.js"></script>
   <link rel="canonical" href="https://www.futureinsites.com/case-studies/benchmark-senior-living">
-  <meta property="og:title" content="One Inquiry, One Model: A Lead Scoring System That Learns" />
-  <meta property="og:description" content="A lead scoring system where the inquiry form and the score work as one: persona-specific questions on a shared model, predictions that show their reasoning, and scheduled tuning that improves both. Configured for Benchmark Senior Living with simulated data." />
+  <meta property="og:title" content="Every Community, Its Own Lead Score" />
+  <meta property="og:description" content="AI lead scoring for a senior living operator: inquiries worded for each buyer, predictions that show their reasoning, and a scoring model each community tunes to its own outcomes. Configured for Benchmark Senior Living with simulated data." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://www.futureinsites.com/case-studies/benchmark-senior-living" />
   <meta property="og:image" content="https://www.futureinsites.com/images/lead-scoring/lead-scorer.png" />
@@ -887,26 +888,31 @@
 
   <!-- NAV -->
   <nav>
-    <a href="../index.html" class="nav-logo">FutureInSites</a>
-    <ul class="nav-links">
+    <a href="/index.html" class="nav-logo">FutureInSites</a>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Open navigation menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="nav-links-menu">
+      <li><a href="/case-studies/benchmark-senior-living" class="nav-link-active" aria-current="page">Overview</a></li>
       <li><a href="/case-studies/benchmark-senior-living/ai-applications">AI Applications</a></li>
       <li><a href="/case-studies/benchmark-senior-living/inquiry">Inquiry Design</a></li>
       <li><a href="/case-studies/benchmark-senior-living/lead-scorer">Lead Scorer</a></li>
       <li><a href="/case-studies/benchmark-senior-living/model-controls">Model Controls</a></li>
       <li><a href="/case-studies/benchmark-senior-living/model-tuning">Model Tuning</a></li>
       <li><a href="/case-studies/benchmark-senior-living/operating-model">Operating Model</a></li>
-          <li class="nav-more">
+      <li class="nav-more">
         <a href="#" class="nav-more-btn">More <span class="nav-more-arrow">&#9662;</span></a>
         <ul class="nav-more-dropdown">
-          <li><a href="../resources.html">Resources</a></li>
-          <li><a href="../careers.html">Careers</a></li>
-          <li><a href="../blog/index.html">Blog</a></li>
-          <li><a href="../faq.html">FAQ</a></li>
-          <li><a href="../ai-readiness.html">Readiness Questionnaire</a></li>
-          <li><a href="../assessment.html">Opportunity Assessment</a></li>
+          <li><a href="/resources.html">Resources</a></li>
+          <li><a href="/careers.html">Careers</a></li>
+          <li><a href="/blog/index.html">Blog</a></li>
+          <li><a href="/faq.html">FAQ</a></li>
+          <li><a href="/ai-readiness.html">Readiness Questionnaire</a></li>
+          <li><a href="/assessment.html">Opportunity Assessment</a></li>
         </ul>
-      </li></ul>
-    <a href="index.html" class="nav-cta">All Case Studies →</a>
+      </li>
+    </ul>
+    <a href="/case-studies" class="nav-cta">All Case Studies &rarr;</a>
   </nav>
 
   <!-- HERO -->
@@ -917,9 +923,9 @@
 
       <div class="hero-logo"><img src="../images/lead-scoring/benchmark-logo.png" alt="Benchmark Senior Living"></div>
 
-      <span class="hero-title-main">One Inquiry, One Model</span>
+      <span class="hero-title-main">Every Community, Its Own Lead Score</span>
 
-      <p class="hero-tagline">A lead scoring system where the inquiry and the score work as one, show their reasoning, and improve together from closed outcomes. Configured for Benchmark Senior Living with simulated data.</p>
+      <p class="hero-tagline">Inquiries written for each buyer, predictions that show their reasoning, and a scoring model each community can tune to the people its own marketing reaches. Configured for Benchmark Senior Living with simulated data.</p>
 
       <div class="hero-chart">
         <img src="../images/lead-scoring/lead-scorer.png" alt="Lead Scorer demo: five prediction cards with coverage and margin above a prospect inquiry and a CRM lead profile whose fields are tagged form, automatic or manual">
@@ -946,7 +952,7 @@
 
       <div class="thesis-block">
         When an inquiry form and a lead score are built separately, the form collects answers, the CRM scores them, and neither learns from the other. This system connects them. <strong>Every question exists because the model needs it, and every answer maps to a scoring value and a CRM field.</strong><br><br>
-        Different people get questions in their own terms while the model captures the same underlying evidence. Each prediction shows how much is known and how confident it is. A scheduled AI agent compares predictions with closed outcomes, proposes changes to <strong>both the scoring and the questions</strong>, and a person approves each change before it goes live. The sales process stays as it is: the system sits between lead sources and the CRM.
+        Different people get questions in their own terms while the model captures the same underlying evidence. Each prediction shows how much is known and how confident it is. A scheduled AI agent compares predictions with closed outcomes, proposes changes to <strong>both the scoring and the questions</strong>, and a person approves each change before it goes live. Because each community offers different levels of care and different benefits, and markets to its own area, each one can run its own model, tuned on its own outcomes. The sales process stays as it is: the system sits between lead sources and the CRM.
       </div>
 
       <div class="stats-row">
@@ -964,7 +970,7 @@
         </div>
         <div class="stat-card">
           <span class="stat-number">1</span>
-          <div class="stat-label">Shared<br>Data Model</div>
+          <div class="stat-label">Model per<br>Community</div>
         </div>
       </div>
 
@@ -1099,7 +1105,7 @@
   <section class="findings" id="inquiry">
     <div class="section-inner">
       <p class="section-label">Part A</p>
-      <h2 class="section-title">One inquiry, written for each buyer</h2>
+      <h2 class="section-title">Inquiries written for each buyer</h2>
 
       <div class="chart-panel">
         <img class="narrow" src="../images/lead-scoring/benchmark-billboard.png" alt="Benchmark Senior Living billboard showing two residents laughing together with the line: Every smile has a story behind it">
@@ -1123,7 +1129,7 @@
       </div>
 
       <div class="body-text">
-        <p>Every answer becomes a timestamped signal on one lead record, and the score recalculates after the web inquiry, the advisor call, the tour and each follow-up email. Topics better handled in conversation, such as who pays, who gives final approval, family agreement, budget, distance and care needs, are added by the advisor on the call.</p>
+        <p>Every answer becomes a timestamped signal on the lead record, and the score recalculates after the web inquiry, the advisor call, the tour and each follow-up email. Topics better handled in conversation, such as who pays, who gives final approval, family agreement, budget, distance and care needs, are added by the advisor on the call.</p>
       </div>
 
     </div>
@@ -1215,7 +1221,7 @@
         </div>
         <div class="implication-card">
           <h3>Enterprise</h3>
-          <p>Several brands, regions and CRM instances can share one transparent model, tuned by persona, brand or location, with every change reviewed before it goes live.</p>
+          <p>Several brands, regions and CRM instances can each run their own transparent model, tuned by persona, brand or location, with every change reviewed before it goes live.</p>
         </div>
         <div class="implication-card">
           <h3>Other industries</h3>
@@ -1289,6 +1295,7 @@
       </div>
     </div>
   </footer>
+  <script src="/case-studies/benchmark-senior-living/nav.js"></script>
   <script src="../js/chat-widget.js" defer data-api-url="../api/chat" data-greeting="Hi! I’m the FutureInSites assistant. Ask me about our services, approach, research, case studies, or anything else published on the site."></script>
 
 </body>

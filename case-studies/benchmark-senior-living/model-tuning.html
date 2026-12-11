@@ -1,9 +1,172 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Model Tuning | Benchmark Senior Living Case Study | FutureInSites</title><meta name="description" content="How Benchmark's AI lead scoring model keeps learning from real CRM outcomes, with scheduled AI tuning and community-level models."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="benchmark-theme.css?v=balanced-heroes"><link rel="stylesheet" href="campaign-pages.css"><style>.loop-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.5rem;align-items:center;margin-bottom:2.5rem}.loop{width:100%;max-width:520px;height:auto;display:block;margin:auto;font-family:"DM Sans",Arial,sans-serif}.loop-text p{color:#60716f}.loop-text h2{margin-top:0}.steps{display:grid;gap:.7rem}.steps article{display:grid;grid-template-columns:2.4rem 1fr;gap:.2rem 1rem;padding:1rem 1.2rem;background:white;border:1px solid #d8e1de;border-left:4px solid #007672;border-radius:0 12px 12px 0}.steps b{grid-row:span 2;color:#007672;font-size:1.1rem}.steps h3{margin:0;color:#004d7c;font-size:1rem}.steps p{margin:0;color:#60716f;font-size:.85rem}@media(max-width:850px){.loop-layout{grid-template-columns:1fr}}</style>  <link rel="canonical" href="https://www.futureinsites.com/case-studies/benchmark-senior-living/model-tuning">
-</head><body>
-<header class="benchmark-header"><a class="benchmark-logo left-logo" href="/case-studies/benchmark-senior-living"><img src="assets/benchmark-logo.png" alt="Benchmark Senior Living"></a><a class="project-credit" href="/case-studies"><strong>FutureInSites</strong><span>Case Study</span></a><nav class="nav benchmark-nav" aria-label="Case study navigation"><a href="/case-studies/benchmark-senior-living">Overview</a><a href="ai-applications">AI Applications</a><a href="inquiry">Inquiry Design</a><a href="lead-scorer">Lead Scorer</a><a href="model-controls">Model Controls</a><a class="active" href="model-tuning">Model Tuning</a><a href="operating-model">Operating Model</a><a href="/case-studies">All Case Studies</a></nav></header>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Model Tuning | Benchmark Senior Living Lead Scoring Case Study | FutureInSites</title>
+  <meta name="description" content="How an AI lead scoring model keeps learning from real CRM outcomes, with a scheduled AI tuning cycle, human approval and community-level models." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/case-studies/benchmark-senior-living/case-study.css">
+  <link rel="stylesheet" href="/case-studies/benchmark-senior-living/lead-scoring.css">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/fis-favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/fis-favicon-16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script src="/cookie-banner.js"></script>
+  <link rel="canonical" href="https://www.futureinsites.com/case-studies/benchmark-senior-living/model-tuning">
+  <meta property="og:title" content="Model Tuning | Benchmark Senior Living Lead Scoring Case Study" />
+  <meta property="og:description" content="How an AI lead scoring model keeps learning from real CRM outcomes, with a scheduled AI tuning cycle, human approval and community-level models." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.futureinsites.com/case-studies/benchmark-senior-living/model-tuning" />
+  <meta property="og:image" content="https://www.futureinsites.com/images/lead-scoring/lead-scorer.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+</head>
+<body>
 
-<section class="campaign-page-hero"><div><p class="project-kicker" style="color:#cde89d">AI lead scoring, ongoing optimization</p><h1>A model that keeps learning</h1><p>Real results from Benchmark's CRM flow back into the lead scoring model, so its conversion predictions get sharper over time and fit the care each community offers.</p></div></section>
-<main class="project-shell"><section class="loop-layout"><div><svg class="loop" viewBox="0 0 520 520" role="img" aria-labelledby="loopTitle loopDesc"><title id="loopTitle">Model tuning feedback loop</title><desc id="loopDesc">A five-step cycle: pull finalized CRM outcomes, split them into training and test groups, compare predicted and actual conversion, tune weights and variables, validate on the test group and publish. An AI tuning agent runs the cycle weekly or monthly for each community.</desc><circle cx="260" cy="260" r="185" fill="none" stroke="#9fc3bd" stroke-width="10"/><polygon points="-11,-11 13,0 -11,11" fill="#007672" transform="translate(368.7 110.3) rotate(36.0)"/><polygon points="-11,-11 13,0 -11,11" fill="#007672" transform="translate(435.9 317.2) rotate(108.0)"/><polygon points="-11,-11 13,0 -11,11" fill="#007672" transform="translate(260.0 445.0) rotate(180.0)"/><polygon points="-11,-11 13,0 -11,11" fill="#007672" transform="translate(84.1 317.2) rotate(252.0)"/><polygon points="-11,-11 13,0 -11,11" fill="#007672" transform="translate(151.3 110.3) rotate(324.0)"/><g><circle cx="260.0" cy="75.0" r="56" fill="#004d7c"/><text x="260.0" y="61.0" text-anchor="middle" fill="#cde89d" font-size="13" font-weight="700">1</text><text x="260.0" y="80.0" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">Pull</text><text x="260.0" y="97.0" text-anchor="middle" fill="#d8ebe8" font-size="10.5">CRM outcomes</text></g><g><circle cx="435.9" cy="202.8" r="56" fill="#004d7c"/><text x="435.9" y="188.8" text-anchor="middle" fill="#cde89d" font-size="13" font-weight="700">2</text><text x="435.9" y="207.8" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">Split</text><text x="435.9" y="224.8" text-anchor="middle" fill="#d8ebe8" font-size="10.5">train and test</text></g><g><circle cx="368.7" cy="409.7" r="56" fill="#004d7c"/><text x="368.7" y="395.7" text-anchor="middle" fill="#cde89d" font-size="13" font-weight="700">3</text><text x="368.7" y="414.7" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">Compare</text><text x="368.7" y="431.7" text-anchor="middle" fill="#d8ebe8" font-size="10.5">predicted vs. actual</text></g><g><circle cx="151.3" cy="409.7" r="56" fill="#004d7c"/><text x="151.3" y="395.7" text-anchor="middle" fill="#cde89d" font-size="13" font-weight="700">4</text><text x="151.3" y="414.7" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">Tune</text><text x="151.3" y="431.7" text-anchor="middle" fill="#d8ebe8" font-size="10.5">points, weights</text></g><g><circle cx="84.1" cy="202.8" r="56" fill="#004d7c"/><text x="84.1" y="188.8" text-anchor="middle" fill="#cde89d" font-size="13" font-weight="700">5</text><text x="84.1" y="207.8" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">Validate</text><text x="84.1" y="224.8" text-anchor="middle" fill="#d8ebe8" font-size="10.5">then publish</text></g><circle cx="260" cy="260" r="88" fill="#fff" stroke="#d8e1de"/><text x="260" y="246" text-anchor="middle" fill="#8a1538" font-size="11" font-weight="700" letter-spacing="1.5">SCHEDULED</text><text x="260" y="268" text-anchor="middle" fill="#004d7c" font-size="17" font-weight="700">AI tuning agent</text><text x="260" y="288" text-anchor="middle" fill="#60716f" font-size="12">weekly or monthly,</text><text x="260" y="304" text-anchor="middle" fill="#60716f" font-size="12">per community</text></svg></div><div class="loop-text"><p class="project-kicker">The feedback loop</p><h2 class="section-heading">Calibrate once, then keep tuning</h2><p>The first calibration uses Benchmark's historical won and lost leads. After launch, every inquiry that reaches a final outcome becomes new evidence. The loop compares what the model predicted with what actually happened, then tunes the existing variables and considers adding or removing variables.</p><p>Model Controls keeps the settings visible and understandable, and lets the team apply small manual tweaks to specific variables. Overall, though, this is a model that can be automated: a scheduled AI process, weekly or monthly, pulls recent CRM results and continuously tunes the model.</p></div></section>
-<h2 class="section-heading">How each cycle works</h2><section class="steps"><article><b>01</b><h3>Pull finalized CRM outcomes</h3><p>Each cycle pulls leads that have reached a final outcome, won (deposit or move-in) or lost (with lost-lead reason), along with the answers, signals and predictions recorded when each lead was scored.</p></article><article><b>02</b><h3>Split into training and test groups</h3><p>Finalized leads are divided into a training group used to adjust the model and a held-out test group used only to check whether the adjusted model predicts better.</p></article><article><b>03</b><h3>Compare predicted vs. actual conversion</h3><p>For every variable, compare the model's predicted conversion rate with what actually happened. Which answers moved conversion more, or less, than their current points and weights assume?</p></article><article><b>04</b><h3>Tune weights and variables</h3><p>Adjust answer points and weights where predictions and outcomes diverge. Flag variables that add little predictive value for removal, and propose new variables when patterns in the CRM data point to a signal the model does not yet capture.</p></article><article><b>05</b><h3>Validate, review, then publish</h3><p>The tuned model must beat the current model on the test group before it goes live. A marketing owner reviews the proposed changes in Model Controls, approves them, and the new version starts scoring the next inquiries.</p></article></section>
-<h2 class="section-heading">Automated, visible, and local</h2><section class="campaign-grid"><article class="campaign-card"><h3>Scheduled AI tuning</h3><p>An AI agent runs the cycle on a weekly or monthly schedule: it pulls recent CRM outcomes, runs the comparison, drafts the proposed changes with the evidence behind each one, and queues them for review. No one has to remember to recalibrate.</p></article><article class="campaign-card"><h3>Model Controls stay in the loop</h3><p>Every setting the agent changes is shown in <a href="model-controls">Model Controls</a>, with the before and after values. The team can see why the model scores the way it does, apply small manual tweaks to specific variables, and keep or roll back a change.</p></article><article class="campaign-card"><h3>Tuned for each community</h3><p>The same agent can tune a model for each location, so conversion predictions match the care that community offers, its local pricing and distance buckets, and the outcomes its own leads produce. A community without memory care, for example, is not tuned on memory care conversions.</p></article><article class="campaign-card"><h3>Enough data before a change</h3><p>Communities with few finalized leads keep the shared model until they have enough outcomes to tune reliably; the minimum sample size is set with Benchmark.</p></article><article class="campaign-card"><h3>Fair housing checks every cycle</h3><p>Care needs set care level only, not lead priority. Each cycle checks that tuning has not shifted priority onto care needs or protected-class proxies before a change can be approved.</p></article><article class="campaign-card"><h3>What Benchmark provides</h3><p>CRM access to finalized outcomes (deposit, move-in, lost reason) by community and lead source, and a named owner who approves model changes.</p></article></section>
-</main><footer class="page-footer">Lead scoring system designed by FutureInSites in a Boston College MBA project for Benchmark Senior Living. All demo data is simulated.</footer></body></html>
+  <!-- NAV -->
+  <nav>
+    <a href="/index.html" class="nav-logo">FutureInSites</a>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Open navigation menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="nav-links-menu">
+      <li><a href="/case-studies/benchmark-senior-living">Overview</a></li>
+      <li><a href="/case-studies/benchmark-senior-living/ai-applications">AI Applications</a></li>
+      <li><a href="/case-studies/benchmark-senior-living/inquiry">Inquiry Design</a></li>
+      <li><a href="/case-studies/benchmark-senior-living/lead-scorer">Lead Scorer</a></li>
+      <li><a href="/case-studies/benchmark-senior-living/model-controls">Model Controls</a></li>
+      <li><a href="/case-studies/benchmark-senior-living/model-tuning" class="nav-link-active" aria-current="page">Model Tuning</a></li>
+      <li><a href="/case-studies/benchmark-senior-living/operating-model">Operating Model</a></li>
+      <li class="nav-more">
+        <a href="#" class="nav-more-btn">More <span class="nav-more-arrow">&#9662;</span></a>
+        <ul class="nav-more-dropdown">
+          <li><a href="/resources.html">Resources</a></li>
+          <li><a href="/careers.html">Careers</a></li>
+          <li><a href="/blog/index.html">Blog</a></li>
+          <li><a href="/faq.html">FAQ</a></li>
+          <li><a href="/ai-readiness.html">Readiness Questionnaire</a></li>
+          <li><a href="/assessment.html">Opportunity Assessment</a></li>
+        </ul>
+      </li>
+    </ul>
+    <a href="/case-studies" class="nav-cta">All Case Studies &rarr;</a>
+  </nav>
+
+
+  <!-- HERO -->
+  <section class="hero sub-hero" aria-label="Hero">
+    <div class="hero-inner">
+      <p class="hero-eyebrow">Lead Scoring Case Study &nbsp;·&nbsp; Benchmark Senior Living &nbsp;·&nbsp; Model Tuning</p>
+      <span class="hero-title-main">A model that keeps learning</span>
+      <p class="hero-tagline">Closed outcomes from the CRM flow back into the lead scoring model, so its predictions get sharper over time and fit the care each community offers.</p>
+    </div>
+  </section>
+
+  <section class="plain">
+    <div class="section-inner">
+      <p class="section-label">The Feedback Loop</p>
+      <h2 class="section-title">Calibrate once, then keep tuning</h2>
+      <div class="loop-layout">
+        <div><svg class="loop" viewBox="0 0 520 520" role="img" aria-labelledby="loopTitle loopDesc"><title id="loopTitle">Model tuning feedback loop</title><desc id="loopDesc">A five-step cycle: pull finalized CRM outcomes, split them into training and test groups, compare predicted and actual conversion, tune weights and variables, validate on the test group and publish. An AI tuning agent runs the cycle weekly or monthly for each community.</desc><circle cx="260" cy="260" r="185" fill="none" stroke="#BFD9D7" stroke-width="10"/><polygon points="-11,-11 13,0 -11,11" fill="#007672" transform="translate(368.7 110.3) rotate(36.0)"/><polygon points="-11,-11 13,0 -11,11" fill="#007672" transform="translate(435.9 317.2) rotate(108.0)"/><polygon points="-11,-11 13,0 -11,11" fill="#007672" transform="translate(260.0 445.0) rotate(180.0)"/><polygon points="-11,-11 13,0 -11,11" fill="#007672" transform="translate(84.1 317.2) rotate(252.0)"/><polygon points="-11,-11 13,0 -11,11" fill="#007672" transform="translate(151.3 110.3) rotate(324.0)"/><g><circle cx="260.0" cy="75.0" r="56" fill="#0B2233"/><text x="260.0" y="61.0" text-anchor="middle" fill="#7FD6CF" font-size="13" font-weight="700">1</text><text x="260.0" y="80.0" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">Pull</text><text x="260.0" y="97.0" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="10.5">CRM outcomes</text></g><g><circle cx="435.9" cy="202.8" r="56" fill="#0B2233"/><text x="435.9" y="188.8" text-anchor="middle" fill="#7FD6CF" font-size="13" font-weight="700">2</text><text x="435.9" y="207.8" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">Split</text><text x="435.9" y="224.8" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="10.5">train and test</text></g><g><circle cx="368.7" cy="409.7" r="56" fill="#0B2233"/><text x="368.7" y="395.7" text-anchor="middle" fill="#7FD6CF" font-size="13" font-weight="700">3</text><text x="368.7" y="414.7" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">Compare</text><text x="368.7" y="431.7" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="10.5">predicted vs. actual</text></g><g><circle cx="151.3" cy="409.7" r="56" fill="#0B2233"/><text x="151.3" y="395.7" text-anchor="middle" fill="#7FD6CF" font-size="13" font-weight="700">4</text><text x="151.3" y="414.7" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">Tune</text><text x="151.3" y="431.7" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="10.5">points, weights</text></g><g><circle cx="84.1" cy="202.8" r="56" fill="#0B2233"/><text x="84.1" y="188.8" text-anchor="middle" fill="#7FD6CF" font-size="13" font-weight="700">5</text><text x="84.1" y="207.8" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">Validate</text><text x="84.1" y="224.8" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="10.5">then publish</text></g><circle cx="260" cy="260" r="88" fill="#fff" stroke="#D9D9D7"/><text x="260" y="246" text-anchor="middle" fill="#007672" font-size="11" font-weight="700" letter-spacing="1.5">SCHEDULED</text><text x="260" y="268" text-anchor="middle" fill="#0B2233" font-size="17" font-weight="700">AI tuning agent</text><text x="260" y="288" text-anchor="middle" fill="#5C5E62" font-size="12">weekly or monthly,</text><text x="260" y="304" text-anchor="middle" fill="#5C5E62" font-size="12">per community</text></svg></div>
+        <div class="body-text">
+          <p>The first calibration uses historical won and lost leads. After launch, every inquiry that reaches a final outcome becomes new evidence. The loop compares what the model predicted with what actually happened, tunes the existing variables and considers adding or removing variables.</p>
+          <p>Model Controls keeps the settings visible and lets the team make small manual changes to specific variables. Overall, though, the model can be automated: a scheduled AI process, weekly or monthly, pulls recent CRM results and keeps tuning the model.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="section-inner">
+      <p class="section-label">Each Cycle</p>
+      <h2 class="section-title">Five steps, every week or month</h2>
+<div class="method-steps"><div class="method-step"><span class="step-num">Step 01</span><h3>Pull finalized CRM outcomes</h3><p>Each cycle pulls leads that reached a final outcome, won (deposit or move-in) or lost (with a lost-lead reason), along with the answers, signals and predictions recorded when each lead was scored.</p></div><div class="method-step"><span class="step-num">Step 02</span><h3>Split into training and test groups</h3><p>Finalized leads are divided into a training group used to adjust the model and a held-out test group used only to check whether the adjusted model predicts better.</p></div><div class="method-step"><span class="step-num">Step 03</span><h3>Compare predicted and actual conversion</h3><p>For every variable, the predicted conversion rate is compared with what actually happened. Which answers moved conversion more, or less, than their current points and weights assume?</p></div><div class="method-step"><span class="step-num">Step 04</span><h3>Tune weights and variables</h3><p>Answer points and weights move where predictions and outcomes diverge. Variables that add little are flagged for removal, and new variables are proposed when the CRM data points to a signal the model does not yet capture.</p></div><div class="method-step"><span class="step-num">Step 05</span><h3>Validate, review, then publish</h3><p>The tuned model has to beat the current model on the test group before it goes live. A marketing owner reviews the proposed changes in Model Controls and approves them, and the new version scores the next inquiries.</p></div></div>
+    </div>
+  </section>
+
+  <section class="plain">
+    <div class="section-inner">
+      <p class="section-label">Guardrails</p>
+      <h2 class="section-title">Automated, visible and local</h2>
+<div class="implication-grid"><div class="implication-card"><h3>Scheduled AI tuning</h3><p>An AI agent runs the cycle weekly or monthly: it pulls recent CRM outcomes, runs the comparison, drafts proposed changes with the evidence behind each one, and queues them for review. No one has to remember to recalibrate.</p></div><div class="implication-card"><h3>Model Controls stay in the loop</h3><p>Every setting the agent changes appears in <a href="/case-studies/benchmark-senior-living/model-controls">Model Controls</a> with before and after values. The team can see why the model scores the way it does, make small manual changes, and keep or roll back a change.</p></div><div class="implication-card"><h3>Tuned for each community</h3><p>The same agent can tune a model for each location, so predictions match the care that community offers, its local pricing and distance ranges, and the outcomes its own leads produce. A community without memory care is not tuned on memory care conversions.</p></div><div class="implication-card"><h3>Enough data before a change</h3><p>Communities with few finalized leads keep the shared model until they have enough outcomes to tune reliably. The minimum sample size is set when the system is configured.</p></div><div class="implication-card"><h3>Fair housing checks every cycle</h3><p>Care needs set the care level only, never lead priority. Each cycle checks that tuning has not shifted priority onto care needs or protected-class proxies before a change can be approved.</p></div><div class="implication-card"><h3>What the operator provides</h3><p>CRM access to finalized outcomes (deposit, move-in, lost reason) by community and lead source, and a named owner who approves model changes.</p></div></div>
+    </div>
+  </section>
+
+
+  <section class="plain" aria-label="More from this case study">
+    <div class="section-inner">
+      <div class="pager">
+        <a href="/case-studies/benchmark-senior-living/model-controls"><span>&larr; Previous</span><strong>Model Controls</strong></a>
+        <a class="next" href="/case-studies/benchmark-senior-living/operating-model"><span>Next &rarr;</span><strong>Operating Model</strong></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA STRIP -->
+  <div class="cta-strip">
+    <h3>Want your inquiry and lead score to work as one system?</h3>
+    <p>FutureInSites designs lead scoring systems that connect the inquiry, the CRM and ongoing tuning, with settings your team can see and changes your team approves.</p>
+    <a href="/contact.html">Get in touch →</a>
+  </div>
+
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="/index.html" class="footer-wordmark">FutureInSites</a>
+        <div class="footer-tagline">AI for Small Business</div>
+        <div class="footer-social">
+          <a href="https://www.linkedin.com/company/futureinsites/" target="_blank" rel="noopener" aria-label="FutureInSites on LinkedIn" title="Follow FutureInSites on LinkedIn"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg></a>
+          <a href="https://x.com/FutureInSites" target="_blank" rel="noopener" aria-label="FutureInSites on X" title="Follow FutureInSites on X"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          <a href="https://aigriftreport.substack.com/" target="_blank" rel="noopener" aria-label="FutureInSites on Substack" title="Read FutureInSites on Substack"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M2 2h20v3.2H2V2zm0 5.4h20v3.2H2V7.4zM2 12.8h20V22l-10-5.2L2 22v-9.2z"/></svg></a>
+        </div>
+        <p class="footer-copy">&copy; 2026 FutureInSites LLC<br>New York, NY &nbsp;&middot;&nbsp; Boston, MA</p>
+      </div>
+      <div class="footer-vert-divider"></div>
+      <div class="footer-link-cols">
+        <div class="footer-col">
+          <p class="footer-col-label">Business</p>
+          <ul>
+            <li><a href="/approach.html">How We Work</a></li>
+            <li><a href="/solutions.html">Solutions</a></li>
+            <li><a href="/ai-readiness.html">Assessment</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-label">Company</p>
+          <ul>
+            <li><a href="/our-story.html">Our Story</a></li>
+            <li><a href="/blog/index.html">Blog</a></li>
+            <li><a href="https://aigriftreport.substack.com/" target="_blank" rel="noopener">Substack</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-label">Resources</p>
+          <ul>
+            <li><a href="/case-studies">Case Studies</a></li>
+            <li><a href="/landscape/index.html">AI Landscape</a></li>
+            <li><a href="/landscape/ai-bolt-ons.html">AI Bolt-Ons</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-label">Connect</p>
+          <ul>
+            <li><a href="/contact.html">Contact</a></li>
+            <li><a href="/faq.html">FAQ</a></li>
+            <li><a href="/privacy.html">Privacy</a></li>
+            <li><a href="/careers.html">Careers</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/chat-widget.js" defer data-api-url="../api/chat" data-greeting="Hi! I’m the FutureInSites assistant. Ask me about our services, approach, research, case studies, or anything else published on the site."></script>
+
+  <script src="/case-studies/benchmark-senior-living/nav.js"></script>
+
+</body>
+</html>

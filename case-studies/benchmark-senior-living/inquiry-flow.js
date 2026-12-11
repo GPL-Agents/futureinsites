@@ -1,10 +1,10 @@
-// One inquiry, shared by Inquiry Design (the buyer's view) and the Lead Scorer
-// (Benchmark's view). Both pages read the same steps and the same answers, so
+// The inquiry demo, shared by Inquiry Design (the buyer's view) and the Lead Scorer
+// (the sales view). Both pages read the same steps and the same answers, so
 // moving from one page to the other shows the inquiry exactly where it was.
 // Answers are kept in this browser tab only (sessionStorage): nothing is sent,
 // and closing the tab clears them.
 (function () {
-  const KEY = "benchmarkInquiryState";
+  const KEY = "fisLeadScoringInquiry";
   const model = window.BenchmarkModel;
   const AUTOMATIC = { referral: "Online search", entryPage: "Pricing or cost page", engagement: "Submitted a form only" };
 
@@ -68,11 +68,11 @@
   // helper: what the visitor reads. advisor: what the Lead Scorer explains.
   const steps = [
     { key: "relationship", prompt: "Who are you exploring senior living for?", helper: "This first answer changes the language, proof, and follow-up path.", advisor: "The answer selects the resident, family, or professional journey." },
-    { key: "intent", prompt: "What would be most helpful today?", helper: "Choose what you want next. You can change your mind later.", advisor: "These choices keep Benchmark's current inquiry outcomes." },
-    { key: "trigger", prompt: "What is prompting the search?", helper: "Choose the closest answer. A counselor can add detail later.", advisor: "Choices are worded for each path; each maps to one model value." },
-    { key: "timeline", prompt: "When might a move make sense?", helper: "This helps Benchmark respond at the right pace.", advisor: "This is the strongest early readiness signal in the model." },
+    { key: "intent", prompt: "What would be most helpful today?", helper: "Choose what you want next. You can change your mind later.", advisor: "These choices keep familiar inquiry outcomes." },
+    { key: "trigger", prompt: "What is prompting the search?", helper: "Choose the closest answer. A counselor can add detail later.", advisor: "Choices are worded for each path; each maps to the same model value." },
+    { key: "timeline", prompt: "When might a move make sense?", helper: "This helps the community respond at the right pace.", advisor: "This is the strongest early readiness signal in the model." },
     { key: "careInterest", prompt: "Which kind of support sounds closest?", helper: "This is a preference, not a clinical assessment.", advisor: "This is a stated preference, not a clinical assessment." },
-    { key: "contact", prompt: "Where can Benchmark save your information?", helper: "Your answers are saved so an advisor does not ask them again. Phone is optional.", advisor: "Email first preserves a recoverable lead before requesting a phone number." },
+    { key: "contact", prompt: "Where can we save your information?", helper: "Your answers are saved so an advisor does not ask them again. Phone is optional.", advisor: "Email first preserves a recoverable lead before requesting a phone number." },
     { key: "done", prompt: "", helper: "", advisor: "" }
   ];
 

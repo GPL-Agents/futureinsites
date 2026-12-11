@@ -1,76 +1,87 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Benchmark Model Controls | Benchmark Senior Living Case Study | FutureInSites</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Model Controls | Benchmark Senior Living Lead Scoring Case Study | FutureInSites</title>
+  <meta name="description" content="Model Controls for an AI lead scoring model: settings and thresholds, variable weights and the full answer library, all visible and editable. Simulated data." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Merriweather:wght@400;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
-  <style>
-    * { box-sizing:border-box; }
-    body { margin:0; background:#f5f2ec; color:#15342f; font-family:"DM Sans",Arial,sans-serif; line-height:1.5; }
-    button,input { font:inherit; }
-    .topbar { min-height:62px; padding:0 4vw; display:flex; align-items:center; justify-content:space-between; background:#15342f; color:white; }
-    .brand { color:white; text-decoration:none; font-weight:600; }
-    .nav { display:flex; gap:1rem; }
-    .nav a { color:#cfe1dc; text-decoration:none; font-size:.78rem; }
-    .nav .active { color:white; font-weight:700; }
-    .hero { padding:2.6rem 0 2.2rem; background:#214d44; color:white; }
-    .hero > div { width:min(92%,1180px); margin:auto; display:flex; justify-content:space-between; gap:2rem; align-items:end; }
-    .eyebrow { margin:0 0 .7rem; color:#a8d8cc; text-transform:uppercase; letter-spacing:.16em; font-size:.68rem; font-weight:700; }
-    h1 { margin:.2rem 0 .6rem; font:600 clamp(2.5rem,5vw,4.8rem)/1 "Newsreader",Georgia,serif; letter-spacing:-.03em; }
-    .hero p:last-child { max-width:700px; margin:0; color:#d4e7e2; }
-    .actions { display:flex; gap:.6rem; }
-    .button { padding:.7rem .9rem; border:1px solid #d5824b; border-radius:8px; color:white; background:#d5824b; cursor:pointer; text-decoration:none; font-weight:600; }
-    .button.secondary { color:#d7ebe6; background:transparent; border-color:#7da098; }
-    main { width:min(92%,1180px); margin:auto; padding:2rem 0 4rem; }
-    .savebar { margin-bottom:1rem; padding:1rem 1.2rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; border-radius:12px; background:#ebe6dc; color:#5a6a65; font-size:.78rem; }
-    details { margin-bottom:.8rem; overflow:hidden; border:1px solid #d9d2c7; border-radius:14px; background:white; }
-    summary { padding:1.2rem 1.4rem; cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; font-weight:700; }
-    summary::-webkit-details-marker { display:none; }
-    summary:after { content:"+"; color:#d5824b; font-size:1.3rem; }
-    details[open] summary:after { content:"−"; }
-    .content { padding:0 1.4rem 1.5rem; border-top:1px solid #ece6dc; }
-    .content p,.content li { color:#5f6f6a; font-size:.84rem; }
-    .howgrid { display:grid; grid-template-columns:repeat(2,1fr); gap:.8rem; margin-top:1.2rem; }
-    .howcard { padding:1rem; border-radius:10px; background:#f5f2ec; }
-    .howcard strong { display:block; margin-bottom:.3rem; }
-    .settingsgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:.8rem; margin-top:1.2rem; }
-    .setting { padding:.9rem; background:#f8f6f2; border-radius:10px; }
-    .setting label { display:block; min-height:34px; color:#5f6f6a; font-size:.7rem; }
-    .setting input { width:100%; padding:.55rem; border:1px solid #d6d0c6; border-radius:7px; }
-    .tablewrap { overflow:auto; margin-top:1rem; }
-    table { width:100%; border-collapse:collapse; font-size:.72rem; }
-    th { position:sticky; top:0; padding:.65rem; text-align:left; color:white; background:#214d44; white-space:nowrap; }
-    td { padding:.55rem .65rem; border-bottom:1px solid #ece7df; vertical-align:top; }
-    tbody tr:hover { background:#f7f4ef; }
-    td input { width:54px; padding:.35rem; border:1px solid #d6d0c6; border-radius:5px; }
-    .group { background:#eef3f1; font-weight:700; }
-    .note { color:#788681; font-size:.68rem; }
-    .bucketgrid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1rem; }
-    .bucket { padding:1rem; border-radius:10px; background:#f8f6f2; }
-    .bucket h3 { margin-top:0; font-size:.9rem; }
-    .status { color:#176254; font-weight:700; }
-    @media(max-width:800px){ .hero > div { display:block; } .actions { margin-top:1.4rem; } .settingsgrid { grid-template-columns:1fr 1fr; } .howgrid,.bucketgrid { grid-template-columns:1fr; } }
-    @media(max-width:520px){ .topbar { padding-left:1rem; padding-right:1rem; } .hero > div,main { width:calc(100% - 2rem); } .settingsgrid { grid-template-columns:1fr; } .savebar { align-items:flex-start; flex-direction:column; } }
-  </style>
-  <link rel="stylesheet" href="benchmark-theme.css?v=balanced-heroes">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/case-studies/benchmark-senior-living/case-study.css">
+  <link rel="stylesheet" href="/case-studies/benchmark-senior-living/lead-scoring.css">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/fis-favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/fis-favicon-16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script src="/cookie-banner.js"></script>
   <link rel="canonical" href="https://www.futureinsites.com/case-studies/benchmark-senior-living/model-controls">
+  <meta property="og:title" content="Model Controls | Benchmark Senior Living Lead Scoring Case Study" />
+  <meta property="og:description" content="Model Controls for an AI lead scoring model: settings and thresholds, variable weights and the full answer library, all visible and editable. Simulated data." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.futureinsites.com/case-studies/benchmark-senior-living/model-controls" />
+  <meta property="og:image" content="https://www.futureinsites.com/images/lead-scoring/lead-scorer.png" />
+  <meta name="twitter:card" content="summary_large_image" />
 </head>
 <body>
-<header class="topbar benchmark-header"><a class="benchmark-logo left-logo" href="/case-studies/benchmark-senior-living"><img src="assets/benchmark-logo.png" alt="Benchmark Senior Living"></a><a class="project-credit" href="/case-studies"><strong>FutureInSites</strong><span>Case Study</span></a><nav class="nav benchmark-nav" aria-label="Case study navigation"><a href="/case-studies/benchmark-senior-living">Overview</a><a href="ai-applications">AI Applications</a><a href="inquiry">Inquiry Design</a><a href="lead-scorer">Lead Scorer</a><a class="active" href="model-controls">Model Controls</a><a href="model-tuning">Model Tuning</a><a href="operating-model">Operating Model</a><a href="/case-studies">All Case Studies</a></nav></header>
-  
-  <section class="hero"><div><div><p class="eyebrow">Benchmark scoring workbook</p><h1>Model Controls</h1><p>Edit the assumptions behind the demonstration. Sections mirror the workbook's How to Edit, Settings, weight table, and Answer Library tabs, but collapse to keep the page manageable.</p></div><div class="actions"><button class="button" id="saveButton" type="button">Save controls</button><button class="button secondary" id="resetButton" type="button">Restore defaults</button></div></div></section>
-  <main>
+
+  <!-- NAV -->
+  <nav>
+    <a href="/index.html" class="nav-logo">FutureInSites</a>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Open navigation menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="nav-links-menu">
+      <li><a href="/case-studies/benchmark-senior-living">Overview</a></li>
+      <li><a href="/case-studies/benchmark-senior-living/ai-applications">AI Applications</a></li>
+      <li><a href="/case-studies/benchmark-senior-living/inquiry">Inquiry Design</a></li>
+      <li><a href="/case-studies/benchmark-senior-living/lead-scorer">Lead Scorer</a></li>
+      <li><a href="/case-studies/benchmark-senior-living/model-controls" class="nav-link-active" aria-current="page">Model Controls</a></li>
+      <li><a href="/case-studies/benchmark-senior-living/model-tuning">Model Tuning</a></li>
+      <li><a href="/case-studies/benchmark-senior-living/operating-model">Operating Model</a></li>
+      <li class="nav-more">
+        <a href="#" class="nav-more-btn">More <span class="nav-more-arrow">&#9662;</span></a>
+        <ul class="nav-more-dropdown">
+          <li><a href="/resources.html">Resources</a></li>
+          <li><a href="/careers.html">Careers</a></li>
+          <li><a href="/blog/index.html">Blog</a></li>
+          <li><a href="/faq.html">FAQ</a></li>
+          <li><a href="/ai-readiness.html">Readiness Questionnaire</a></li>
+          <li><a href="/assessment.html">Opportunity Assessment</a></li>
+        </ul>
+      </li>
+    </ul>
+    <a href="/case-studies" class="nav-cta">All Case Studies &rarr;</a>
+  </nav>
+
+
+  <!-- HERO -->
+  <section class="hero sub-hero" aria-label="Hero">
+    <div class="hero-inner">
+      <p class="hero-eyebrow">Lead Scoring Case Study &nbsp;·&nbsp; Benchmark Senior Living &nbsp;·&nbsp; Model Controls</p>
+      <span class="hero-title-main">Model Controls</span>
+      <p class="hero-tagline">Every assumption behind the score, in the open: settings and thresholds, the weight of each variable in each prediction, and the points behind every answer.</p>
+    </div>
+  </section>
+
+  <section class="alt" id="controls">
+    <div class="section-inner wide">
+      <p class="section-label">Live Controls</p>
+      <h2 class="section-title">The scoring workbook, visible and editable</h2>
+      <div class="demo-toolbar">
+        <p class="demo-note">Sections mirror the scoring workbook: how to edit, settings and thresholds, variable weights and the answer library. Save, then open the <a href="/case-studies/benchmark-senior-living/lead-scorer" style="color:var(--accent)">Lead Scorer</a> to see the updated model.</p>
+        <div class="btns"><button class="pill-btn" id="saveButton" type="button">Save controls</button><button class="pill-btn secondary" id="resetButton" type="button">Restore defaults</button></div>
+      </div>
+
     <div class="savebar"><span>Controls are stored only in this browser. Open Lead Scorer after saving to see the updated model.</span><span class="status" id="status">Using workbook defaults</span></div>
 
-    <details open><summary>How to edit and use the model</summary><div class="content"><div class="howgrid">
+    <details open><summary>How to edit and use the model</summary><div class="content"><div class="howgrid" style="margin-top:0">
       <div class="howcard"><strong>Score a lead</strong><span>Use Lead Scorer to answer inquiry questions. Unknown values remain neutral. Predictions, coverage, and margins update immediately.</span></div>
       <div class="howcard"><strong>Change weights</strong><span>Use values from 0 to 10. Zero removes that variable from a prediction. Each prediction normalizes its own weights.</span></div>
       <div class="howcard"><strong>Interpret certainty</strong><span>Coverage measures how much weighted evidence is known. Margin measures the gap between the top two classes.</span></div>
       <div class="howcard"><strong>Use care variables carefully</strong><span>Daily living, memory, and medical needs affect care-level fit only. They do not raise or lower conversion priority.</span></div>
-    </div><p>The scoring model makes its assumptions transparent. Benchmark can calibrate answer points and weights against closed-won and lost leads as part of ongoing CRM model governance.</p></div></details>
+    </div><p>The scoring model makes its assumptions transparent. Answer points and weights are calibrated against closed won and lost leads as part of ongoing model governance.</p></div></details>
 
     <details><summary>Settings and thresholds</summary><div class="content"><div class="settingsgrid">
       <div class="setting"><label>Unknown neutral conversion score</label><input data-setting="neutralConversion" type="number" min="0" max="100"></div>
@@ -85,11 +96,86 @@
     <details><summary>Variable weights</summary><div class="content"><p>Weights are relative within each prediction. The five columns correspond to the workbook's Searching, Driving, Deciding, Convert, and Care Level weights.</p><div class="tablewrap"><table><thead><tr><th>Variable</th><th>Searching</th><th>Driving</th><th>Deciding</th><th>Convert</th><th>Care level</th></tr></thead><tbody id="weightRows"></tbody></table></div></div></details>
 
     <details><summary>Answer Library</summary><div class="content"><p>Each answer distributes role points across Senior, Adult Child, and Caregiver / Other, assigns a conversion score, and distributes care points across four care levels. Unknown answers use the neutral settings.</p><div class="tablewrap"><table><thead><tr><th>Variable</th><th>Answer</th><th>Senior</th><th>Adult child</th><th>Other</th><th>Convert</th><th>IL</th><th>AL</th><th>MC</th><th>SN</th></tr></thead><tbody id="answerRows"></tbody></table></div></div></details>
-  </main>
-  <script src="model-data.js"></script>
+  
+    </div>
+  </section>
+
+
+  <section class="plain" aria-label="More from this case study">
+    <div class="section-inner">
+      <div class="pager">
+        <a href="/case-studies/benchmark-senior-living/lead-scorer"><span>&larr; Previous</span><strong>Lead Scorer</strong></a>
+        <a class="next" href="/case-studies/benchmark-senior-living/model-tuning"><span>Next &rarr;</span><strong>Model Tuning</strong></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA STRIP -->
+  <div class="cta-strip">
+    <h3>Want your inquiry and lead score to work as one system?</h3>
+    <p>FutureInSites designs lead scoring systems that connect the inquiry, the CRM and ongoing tuning, with settings your team can see and changes your team approves.</p>
+    <a href="/contact.html">Get in touch →</a>
+  </div>
+
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="/index.html" class="footer-wordmark">FutureInSites</a>
+        <div class="footer-tagline">AI for Small Business</div>
+        <div class="footer-social">
+          <a href="https://www.linkedin.com/company/futureinsites/" target="_blank" rel="noopener" aria-label="FutureInSites on LinkedIn" title="Follow FutureInSites on LinkedIn"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg></a>
+          <a href="https://x.com/FutureInSites" target="_blank" rel="noopener" aria-label="FutureInSites on X" title="Follow FutureInSites on X"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          <a href="https://aigriftreport.substack.com/" target="_blank" rel="noopener" aria-label="FutureInSites on Substack" title="Read FutureInSites on Substack"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M2 2h20v3.2H2V2zm0 5.4h20v3.2H2V7.4zM2 12.8h20V22l-10-5.2L2 22v-9.2z"/></svg></a>
+        </div>
+        <p class="footer-copy">&copy; 2026 FutureInSites LLC<br>New York, NY &nbsp;&middot;&nbsp; Boston, MA</p>
+      </div>
+      <div class="footer-vert-divider"></div>
+      <div class="footer-link-cols">
+        <div class="footer-col">
+          <p class="footer-col-label">Business</p>
+          <ul>
+            <li><a href="/approach.html">How We Work</a></li>
+            <li><a href="/solutions.html">Solutions</a></li>
+            <li><a href="/ai-readiness.html">Assessment</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-label">Company</p>
+          <ul>
+            <li><a href="/our-story.html">Our Story</a></li>
+            <li><a href="/blog/index.html">Blog</a></li>
+            <li><a href="https://aigriftreport.substack.com/" target="_blank" rel="noopener">Substack</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-label">Resources</p>
+          <ul>
+            <li><a href="/case-studies">Case Studies</a></li>
+            <li><a href="/landscape/index.html">AI Landscape</a></li>
+            <li><a href="/landscape/ai-bolt-ons.html">AI Bolt-Ons</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-label">Connect</p>
+          <ul>
+            <li><a href="/contact.html">Contact</a></li>
+            <li><a href="/faq.html">FAQ</a></li>
+            <li><a href="/privacy.html">Privacy</a></li>
+            <li><a href="/careers.html">Careers</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/chat-widget.js" defer data-api-url="../api/chat" data-greeting="Hi! I’m the FutureInSites assistant. Ask me about our services, approach, research, case studies, or anything else published on the site."></script>
+
+  <script src="/case-studies/benchmark-senior-living/nav.js"></script>
+  <script src="/case-studies/benchmark-senior-living/model-data.js"></script>
   <script>
     const model=window.BenchmarkModel;
-    let saved={}; try{saved=JSON.parse(localStorage.getItem("benchmarkModelControls")||"{}");}catch(e){}
+    let saved={}; try{saved=JSON.parse(localStorage.getItem("fisLeadScoringControls")||"{}");}catch(e){}
     const settings=Object.assign({},model.defaults,saved.settings||{});
     document.querySelectorAll("[data-setting]").forEach(input=>input.value=settings[input.dataset.setting]);
 
@@ -101,10 +187,9 @@
     const rows=[]; model.variables.forEach(v=>{ if(v.options){ v.options.forEach((o,i)=>rows.push(`<tr${i===0?` class="group"`:""}><td>${i===0?v.label:""}</td><td>${o[0]}</td>${o.slice(1).map(n=>`<td>${Number(n).toFixed(Number(n)%1?1:0)}</td>`).join("")}</tr>`)); rows.push(`<tr><td></td><td>Unknown</td><td colspan="8" class="note">Neutral values from Settings</td></tr>`); }}); document.getElementById("answerRows").innerHTML=rows.join("");
 
     function collect(){ const next={settings:{},weights:{}}; document.querySelectorAll("[data-setting]").forEach(i=>next.settings[i.dataset.setting]=Number(i.value)); next.settings.distanceBuckets=settings.distanceBuckets.map(b=>b.slice()); next.settings.budgetBuckets=settings.budgetBuckets.map(b=>b.slice()); document.querySelectorAll("[data-bucket]").forEach(i=>{const value=i.value===""?null:Number(i.value);next.settings[i.dataset.bucket][Number(i.dataset.row)][Number(i.dataset.col)]=value;}); document.querySelectorAll("[data-weight]").forEach(i=>{if(!next.weights[i.dataset.weight])next.weights[i.dataset.weight]=[0,0,0,0,0];next.weights[i.dataset.weight][Number(i.dataset.index)]=Number(i.value);}); return next; }
-    document.getElementById("saveButton").onclick=()=>{localStorage.setItem("benchmarkModelControls",JSON.stringify(collect()));document.getElementById("status").textContent="Controls saved";};
-    document.getElementById("resetButton").onclick=()=>{localStorage.removeItem("benchmarkModelControls");location.reload();};
+    document.getElementById("saveButton").onclick=()=>{localStorage.setItem("fisLeadScoringControls",JSON.stringify(collect()));document.getElementById("status").textContent="Controls saved";};
+    document.getElementById("resetButton").onclick=()=>{localStorage.removeItem("fisLeadScoringControls");location.reload();};
     if(saved.settings||saved.weights)document.getElementById("status").textContent="Using saved browser controls";
   </script>
-  <footer class="page-footer">Lead scoring system designed by FutureInSites in a Boston College MBA project for Benchmark Senior Living. All demo data is simulated.</footer>
 </body>
 </html>
