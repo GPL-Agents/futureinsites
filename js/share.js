@@ -33,11 +33,19 @@
     var method = el.getAttribute('data-share');
     if (method === 'copy') {
       ev.preventDefault();
+      if (el.classList.contains('is-copied')) return;
       copy(location.href.split('#')[0]).then(function () {
-        var old = el.textContent;
-        el.textContent = 'Copied';
+        var status = document.querySelector('[data-share-status]');
         el.classList.add('is-copied');
-        setTimeout(function () { el.textContent = old; el.classList.remove('is-copied'); }, 1800);
+        el.setAttribute('aria-label', 'Link copied');
+        el.setAttribute('title', 'Link copied');
+        if (status) status.textContent = 'Link copied';
+        setTimeout(function () {
+          el.classList.remove('is-copied');
+          el.setAttribute('aria-label', 'Copy link');
+          el.setAttribute('title', 'Copy link');
+          if (status) status.textContent = '';
+        }, 2000);
         track('copy_link');
       }).catch(function () { track('copy_failed'); });
       return;

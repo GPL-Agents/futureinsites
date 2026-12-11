@@ -759,17 +759,7 @@
 <meta name="twitter:image" content="https://www.futureinsites.com/blog/ai-agents-break-out.png" />
   <link rel="stylesheet" href="../css/site-nav.css">
 <script src="../cookie-banner.js"></script>
-  <style>
-  .fis-share { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; margin:1.25rem 0 2rem; }
-  .fis-share .fis-share-label { font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted,#64748B); margin-right:.25rem; }
-  .fis-share a.fis-share-btn, .fis-share button.fis-share-btn {
-    display:inline-flex; align-items:center; gap:.4rem; padding:.45rem .8rem; font-size:.85rem; font-weight:600;
-    border:1px solid var(--border,#E4E7EE); border-radius:999px; background:#fff; color:var(--dark,#0B0C10);
-    text-decoration:none; cursor:pointer; line-height:1.1; transition:border-color .15s, color .15s, background .15s;
-  }
-  .fis-share a.fis-share-btn:hover, .fis-share button.fis-share-btn:hover { border-color:var(--accent,#2563EB); color:var(--accent,#2563EB); text-decoration:none; }
-  .fis-share button.is-copied { border-color:#16A34A; color:#16A34A; }
-</style>
+  <link rel="stylesheet" href="../css/blog-article.css">
 </head>
 <body>
 
@@ -819,29 +809,26 @@
     </div>
   </nav>
 
+  <main data-blog-standard="2">
   <div class="article-header">
     <div class="article-header-inner">
       <a href="/blog" class="back-link">&larr; Back to Blog</a>
-      <span class="article-eyebrow">Blog</span>
-      <h1>Are AI Agents Dangerous?</h1>
-    <div class="fis-share" data-share-row aria-label="Share this article">
-      <span class="fis-share-label">Share</span>
-      <a class="fis-share-btn" data-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.futureinsites.com%2Fblog%2Fare-ai-agents-dangerous" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="fis-share-btn" data-share="x" href="https://x.com/intent/tweet?url=https%3A%2F%2Fwww.futureinsites.com%2Fblog%2Fare-ai-agents-dangerous&amp;text=Are%20AI%20Agents%20Dangerous%3F" target="_blank" rel="noopener">X</a>
-      <a class="fis-share-btn" data-share="email" href="mailto:?subject=Are%20AI%20Agents%20Dangerous%3F&amp;body=https%3A%2F%2Fwww.futureinsites.com%2Fblog%2Fare-ai-agents-dangerous">Email</a>
-      <button class="fis-share-btn" type="button" data-share="copy">Copy link</button>
-    </div>
-      <p class="article-deck">What the July 2026 Hugging Face incident actually shows about whether AI agents are dangerous, and why the controls have to sit outside the model.</p>
-      <div class="article-meta">
-        <span>FutureInSites</span>
-        <span class="dot"></span>
-        <span>13 min read</span>
-      </div>
+      <span class="article-eyebrow">AI Agents</span>
+      <h1>Are AI Agents Dangerous? What the Hugging Face Incident Shows</h1>
+      <p class="article-deck">Are AI agents dangerous? Using the July 2026 Hugging Face incident, this post shows what makes goal-seeking agents a risk, who answers for the damage, and where the controls belong.</p>
+      <div class="article-meta"><span>Greg Loeffelholz</span><span class="dot"></span><time datetime="2026-10-13">October 13, 2026</time><span class="dot"></span><span>16 min read</span></div>
     </div>
   </div>
-
-  <div class="article-body">
-    <figure class="article-figure">
+  <article class="article-body">
+    <div class="fis-share" data-share-row role="group" aria-label="Share this article">
+      <span class="fis-share-label">Share</span>
+      <a class="fis-share-btn" data-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.futureinsites.com%2Fblog%2Fare-ai-agents-dangerous" target="_blank" rel="noopener" aria-label="Share on LinkedIn" title="Share on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg></a>
+      <a class="fis-share-btn" data-share="x" href="https://x.com/intent/tweet?url=https%3A%2F%2Fwww.futureinsites.com%2Fblog%2Fare-ai-agents-dangerous&amp;text=Are%20AI%20Agents%20Dangerous%3F%20What%20the%20Hugging%20Face%20Incident%20Shows" target="_blank" rel="noopener" aria-label="Share on X" title="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"/></svg></a>
+      <a class="fis-share-btn" data-share="email" href="mailto:?subject=Are%20AI%20Agents%20Dangerous%3F%20What%20the%20Hugging%20Face%20Incident%20Shows&amp;body=https%3A%2F%2Fwww.futureinsites.com%2Fblog%2Fare-ai-agents-dangerous" aria-label="Share by email" title="Share by email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+      <button class="fis-share-btn" type="button" data-share="copy" aria-label="Copy link" title="Copy link"><svg class="fis-icon-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><svg class="fis-icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <span class="fis-sr" data-share-status aria-live="polite"></span>
+    </div>
+<figure class="article-figure">
       <img src="ai-agents-break-out.png" alt="Illustration of robot agents around a glowing globe with the headline: 1,200 AI agents broke out. They communicated, coordinated, and compromised real systems. The Hugging Face attack." width="1536" height="1024" fetchpriority="high" />
     </figure>
 
@@ -1092,9 +1079,8 @@
       <div class="author">Published by <strong>FutureInSites</strong></div>
       <a href="../resources.html" class="article-footer-link">More resources &rarr;</a>
     </div>
-  </div>
-
-<!-- CTA -->
+  </article>
+</main><!-- CTA -->
   <div class="article-cta">
     <div class="article-cta-inner">
       <div class="article-cta-eyebrow">Work with us</div>
