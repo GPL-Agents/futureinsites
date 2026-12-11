@@ -563,7 +563,8 @@
         <a href="../solutions.html" class="nav-more-btn">Business <span class="nav-more-arrow">&#9662;</span></a>
         <ul class="nav-more-dropdown">
           <li><a href="../approach.html">How We Work</a></li>
-          <li><a href="../solutions.html">Our Solutions</a></li>
+          <li><a href="../solutions.html">AI Solutions</a></li>
+          <li><a href="../websites.html">Websites &amp; Apps</a></li>
           <li><a href="../ai-readiness.html">Readiness Questionnaire</a></li>
           <li><a href="../assessment.html">Opportunity Assessment</a></li>
         </ul>
@@ -692,19 +693,6 @@
       .catch(() => {
         document.getElementById('blog-list').innerHTML = '<div class="blog-empty">Unable to load posts. Check back soon.</div>';
       });
-  </script>
-  <script>
-    document.querySelectorAll('.nav-more-btn').forEach(function(btn) {
-      btn.addEventListener('click', function(e) {
-        e.preventDefault();
-        btn.closest('.nav-more').classList.toggle('open');
-      });
-    });
-    document.addEventListener('click', function(e) {
-      if (!e.target.closest('.nav-more')) {
-        document.querySelectorAll('.nav-more.open').forEach(function(el) { el.classList.remove('open'); });
-      }
-    });
   </script>
 <script src="../js/site-nav.js"></script>
 </body>
