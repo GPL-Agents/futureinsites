@@ -61,6 +61,11 @@
   ],
   "redirects": [
     {
+      "source": "/case-studies/lead-scoring-system",
+      "destination": "/case-studies/benchmark-senior-living",
+      "permanent": true
+    },
+    {
       "source": "/lakevillepilates",
       "destination": "/lakevillepilates/",
       "permanent": false
