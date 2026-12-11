@@ -836,6 +836,14 @@
 
 <p>When the inquiry form and the lead score are built separately, the form collects answers, the CRM scores them, and neither learns from the other. This design makes them one system. Different people get questions in their own terms while the model captures the same underlying evidence, every score shows its reasoning, and closed outcomes improve both the scoring and the questions.</p>
 
+<h2>The lead scoring trade-off</h2>
+
+<p>Lead scoring approaches sit on a spectrum between two poles. A predictive model updates itself but can be hard to explain. HubSpot's documentation says of its predictive scoring that it is not possible to know exactly how each input contributes to a contact's score (<a href="https://knowledge.hubspot.com/properties/determine-likelihood-to-close-with-predictive-lead-scoring" target="_blank" rel="noopener">HubSpot</a>). Salesforce goes further toward explanation: each Einstein lead score shows the field values with the largest positive and negative effects (<a href="https://help.salesforce.com/s/articleView?id=sf.einstein_sales_els_how_it_works.htm&amp;language=en_US&amp;type=5" target="_blank" rel="noopener">Salesforce</a>). HubSpot can also use AI to recommend scoring criteria and points that a team then edits (<a href="https://knowledge.hubspot.com/scoring/build-lead-scores-with-ai" target="_blank" rel="noopener">HubSpot</a>).</p>
+
+<p>A rules-based score sits at the other pole. It is easy to read because a person wrote every rule, and it changes only when someone remembers to change it.</p>
+
+<p>In the documentation reviewed, none of these approaches reaches back into the form that captured the lead. That is the gap this design closes: the inquiry and the score learn from the same outcomes.</p>
+
 <h2>A layer, not a new sales process</h2>
 
 <p>The model sits between the places lead data comes from (web forms, calls, site behavior, chat) and the CRM, or connects to each of them directly. Sales keeps the same CRM, the same pipeline stages and the same follow-up steps. What changes is what arrives with each lead: a score, a set of predictions about who the lead is, and a clear view of how complete that picture is. That makes it a fit for a small business with one inquiry form and a shared inbox, and for an enterprise with several brands, regions and CRM instances. The same structure can apply in any industry where buyers start with an inquiry.</p>
@@ -862,25 +870,17 @@
 
 <p>Tuning goes beyond adjusting weights across the board. AI can adjust weights for each persona, and it can review the inquiry itself: proposing clearer wording for a question, a different order when an early question predicts less than a later one, or a replacement for a question that adds little. Every proposed change goes to a person for review and approval before it goes live. The same closed outcomes that tune the weights show which questions earn their place, so the score and the inquiry improve together.</p>
 
+<h2>What sales sees, and what it never penalizes</h2>
+
+<p>Each lead reaches the CRM with a score, a tier and the predictions behind them. Every prediction carries two numbers: coverage, which says how much of the weighted evidence is known, and margin, which says how far the leading answer is ahead of the next one. Every field is tagged by where it came from, whether the form, automatic capture from the website or an entry the rep made on a call. A rep can trace any score back to the answers that produced it.</p>
+
+<p>Missing data is treated as unknown, not as a bad answer. A lead that has not been asked about budget is not marked down for it. Its score holds steady, its coverage stays low, and both update the moment the answer arrives. Low certainty is labeled rather than hidden, so a rep knows when a prediction is a guess. Confirmed mismatches still count: a lead that is out of range on something that matters can be capped, but only once the mismatch is known.</p>
+
 <h2>A worked example: Benchmark Senior Living</h2>
 
-<p>Our team designed this system for Benchmark Senior Living in a Boston College MBA project. The sections below show how each piece looked in that design.</p>
+<p>Our team designed this system for Benchmark Senior Living in a Boston College MBA project, using simulated data. Sixteen signals feed five predictions: who is searching, who is driving the decision, who decides, the level of care needed, and how likely the lead is to convert.</p>
 
-<h3>Generated once, then tuned on a schedule</h3>
-
-<p>In the Benchmark design, 16 signals from the inquiry form, calls, web behavior and the CRM feed five predictions: who is searching, who is driving the decision, who decides, the level of care needed, and how likely the lead is to convert. Each prediction comes with its own certainty.</p>
-
-<p>The first version gets calibrated on historical won and lost leads. After launch, an AI agent runs on a weekly or monthly schedule. It pulls every lead that has reached a final outcome from the CRM and splits them into a training group and a held-out test group. Then it compares predicted conversion with actual conversion for every variable. It adjusts points and weights where the two diverge, flags variables that add little, and proposes new ones when the CRM data shows a signal the model doesn't capture yet. A tuned version goes live only if it beats the current model on the test group and a marketing owner approves it. Nobody has to remember to recalibrate.</p>
-
-<p>The same agent can tune a separate model for each location, so predictions match the care that community offers, its local pricing and distance ranges, and the outcomes its own leads produce. A community with too few finalized leads keeps the shared model until it has enough history of its own.</p>
-
-<h3>One inquiry, written for each buyer</h3>
-
-<p>Benchmark's site chat offered the same path to every visitor, whether an older adult planning their own move or an adult child worried about a parent. The design replaces that with an inquiry for each type of buyer. The first question asks who is searching, and the answer sets the path: one for prospective residents, one for adult children and other family or friends, and a referral path for care professionals.</p>
-
-<p>Each path gathers the same signals the model needs, but phrases the questions and answers for the person reading them. Asked what is prompting the search, a resident sees choices like "Home upkeep is becoming a burden" and "More connection, activities, or purpose." An adult child sees "A safety or caregiving concern" and "Memory or cognitive changes" near the top of the list. Each answer maps to the same model value. The framing behind each step shifts as well: the resident path leads with independence, lifestyle, relief from home upkeep, clear costs and proof from peers, while the adult child path leads with safety, future care, financial clarity, logistics and evidence the parent keeps control.</p>
-
-<p>Because every path feeds the same variables, the model can score a lead no matter which persona starts the conversation, and no visitor has to answer in someone else's terms. Four strong signals come before contact details: relationship, help wanted, what triggered the search, and timeline. After that, each question is chosen to reduce the largest remaining uncertainty, so a first visit never turns into an intake interview.</p>
+<p>The inquiry branches by persona. Asked what is prompting the search, a prospective resident sees choices like "Home upkeep is becoming a burden," while an adult child sees "A safety or caregiving concern" near the top of the list. Each answer maps to the same model value, so scoring works whichever persona makes first contact.</p>
 
 <figure class="article-figure figure-pair">
 <div class="figure-pair-grid">
@@ -889,30 +889,45 @@
 </div>
 <figcaption>The same question on two paths. The answers are worded for each buyer, and each one maps to the same model value.</figcaption></figure>
 
-<p>Every answer becomes a timestamped signal on one lead record, and the score recalculates after the web inquiry, the advisor call, the tour and each follow-up email. Some topics are better handled in conversation than on a web form, such as who pays, who gives final approval, family agreement, budget, distance and care needs. The advisor adds those on the call. The tuning cycle closes the loop by showing which questions actually predict a move-in and which ones can go.</p>
+<p>Missing answers stay neutral rather than counting against a lead, and every prediction shows its coverage and margin. A scheduled agent tunes the model weekly or monthly for each community, and a tuned version goes live only if it beats the current one on a held-out test group and a marketing owner approves it. Care needs set the care level and never lead priority, which keeps the model within fair housing rules.</p>
 
-<h3>Missing data stays neutral</h3>
+<p>The <a href="/case-studies/lead-scoring-system">full case study</a> walks through the weights, the answer library, the thresholds and the tuning loop.</p>
 
-<p>A blank answer counts as neutral in this design, never as a bad answer. Coverage is tracked separately and measures how much of the weighted evidence is known. Margin measures how far the top answer leads the next one. When certainty falls below the threshold, the prediction is held back or clearly labeled as low certainty.</p>
+<h2>Not just a senior living story</h2>
 
-<p>So a lead that nobody has asked about budget isn't marked down for it. Its score holds steady and its coverage stays low, and both update the moment the answer comes in. Hard limits still apply: a known mismatch on distance, budget or care caps the lead at Nurture. Only a confirmed mismatch triggers the cap, not a missing answer.</p>
+<p>Senior living is a useful test because the person inquiring is often not the person who will move in, and several family members can shape the decision. The same pattern appears in any purchase that involves more than one person.</p>
 
-<h3>What the sales team sees</h3>
+<p>A software company might hear from an end user, a manager who owns the budget and an IT reviewer. The predictions shift to deal size, decision maker and buying timeline, and the inquiry asks each of them in their own terms. A home services company could separate homeowners from property managers. A professional services firm could tell an individual client from a referring partner. In each case the structure stays the same: personas, predictions, an answer library and thresholds, all mapped to one shared model and tuned on closed outcomes.</p>
 
-<figure class="article-figure"><img src="lead-scoring-scorer-demo.png" alt="The Lead Scorer demo: five prediction cards, each with coverage and margin, above the prospect inquiry and a CRM lead profile whose fields are tagged form, automatic or manual." width="2440" height="2000" loading="lazy" />
-<figcaption>Five predictions, each with coverage and margin, next to the lead record that drives them.</figcaption></figure>
+<h2>How to start</h2>
 
-<p>Each prediction appears with its coverage and margin. Every field on the lead record is tagged by where it came from: the form, automatic capture from the website, or manual entry by an advisor. Score, role and care level pass to the CRM along with a follow-up priority and response time. Role determines which follow-up journey the lead gets. Hot leads, scored 70 or above with high certainty, get called first.</p>
+<ol>
+<li><strong>Name the personas.</strong> List who inquires, who influences and who decides. They are often different people.</li>
+<li><strong>List the signals.</strong> Start with what the form, calls, site and CRM already capture, then note what is missing.</li>
+<li><strong>Write the answer library.</strong> Map every answer to the value it scores, then word it for each persona.</li>
+<li><strong>Set thresholds and starting weights.</strong> Treat them as assumptions to be tested, not conclusions.</li>
+<li><strong>Map every variable to a CRM field.</strong> Scores and predictions should land where the sales team already works.</li>
+<li><strong>Calibrate on past outcomes.</strong> Use historical won and lost leads before the first live inquiry is scored.</li>
+<li><strong>Schedule the tuning.</strong> Review proposed question changes alongside weight changes, and approve each one before it goes live.</li>
+</ol>
 
-<p>All the settings stay visible. The team can see why a lead scored where it did and make small manual changes to a specific variable. Every change the agent proposes is shown with its before and after values, and the team can keep it or roll it back.</p>
+<h2>What this does not prove</h2>
 
-<h3>Guardrails built in</h3>
-
-<p>Care needs set the care level and never lead priority, which keeps the model within fair housing rules. The score guides follow-up only. It never decides admissions, pricing, eligibility or care. Each tuning cycle checks that priority hasn't drifted toward care needs or protected-class proxies before any change can be approved.</p>
+<p>The Benchmark design uses simulated data, and there are no deployment results to report. The weights, thresholds and answer points are starting assumptions informed by research, meant to be calibrated on a business's own won and lost leads. AI-proposed changes to question wording and order describe what the system can do; they were not part of the Benchmark design. Whether the closed loop improves conversion for a given business is something its own outcomes will show.</p>
 
 <h2>The upside</h2>
 
 <p>The upside is an inquiry and a lead score that improve together, added without rebuilding the sales process around them. A small business gets prioritized follow-up and a clearer view of who is inquiring. An enterprise gets one transparent model that can be tuned by persona, brand or location. In either case, the sales team works the strongest leads first and can see why each one ranks where it does, and every closed deal makes both the score and the questions better.</p>
+
+
+<h2>References</h2>
+
+<ul>
+<li><a href="https://knowledge.hubspot.com/properties/determine-likelihood-to-close-with-predictive-lead-scoring" target="_blank" rel="noopener">HubSpot: Determine likelihood to close with predictive lead scoring</a></li>
+<li><a href="https://knowledge.hubspot.com/scoring/build-lead-scores-with-ai" target="_blank" rel="noopener">HubSpot: Build lead scores with AI</a></li>
+<li><a href="https://help.salesforce.com/s/articleView?id=sf.einstein_sales_els_how_it_works.htm&amp;language=en_US&amp;type=5" target="_blank" rel="noopener">Salesforce: How Einstein Lead Scoring works</a></li>
+<li><a href="/case-studies/lead-scoring-system">FutureInSites: One Inquiry, One Model (case study)</a></li>
+</ul>
 </article></main>
 
 <!-- CTA -->

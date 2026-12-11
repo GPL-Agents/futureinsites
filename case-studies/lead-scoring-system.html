@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One Inquiry, One Model: A Lead Scoring System That Learns | FutureInSites</title>
+  <meta name="description" content="A lead scoring system where the inquiry form and the score work as one: persona-specific questions on a shared model, predictions that show their reasoning, and scheduled tuning that improves both. Configured for Benchmark Senior Living with simulated data." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #171A20;
+      --accent:   #007672;
+      --accent-dim: rgba(0,118,114,0.08);
+      --bg:          #FFFFFF;
+      --bg-alt:      #F4F4F4;
+      --bg-hero:     #0B2233;
+      --border:      rgba(23,26,32,0.12);
+      --border-solid: #D9D9D7;
+      --muted:       #5C5E62;
+      --font:        'Inter', system-ui, -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg-alt);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 17px;
+      font-weight: 400;
+      line-height: 1.7;
+      overflow-x: clip;
+    }
+
+    /* ─── NAV (minimal, case-study reader style) ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 2.5rem;
+      height: 56px;
+      background: #FFFFFF;
+      border-bottom: 1px solid rgba(23,26,32,0.12);
+    }
+
+    .nav-logo {
+      font-family: var(--font);
+      font-size: 0.875rem;
+      font-weight: 400;
+      letter-spacing: 0;
+      color: var(--muted);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: color 0.2s;
+      position: absolute;
+      left: 2.5rem;
+    }
+
+    .nav-logo:hover { color: var(--ink); }
+
+    .nav-logo::before {
+      content: '';
+      display: inline-block;
+      width: 18px;
+      height: 1px;
+      background: var(--ink);
+      flex-shrink: 0;
+      transition: width 0.2s;
+    }
+
+    .nav-logo:hover::before { width: 24px; }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+      position: relative;
+      padding-bottom: 2px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent);
+      transition: width 0.22s ease;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.nav-link-active::after { width: 100%; }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-links a.nav-link-active { color: var(--accent); font-weight: 500; }
+
+    .nav-cta {
+      position: absolute;
+      right: 2.5rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      background: var(--accent);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.5rem 1.4rem;
+      border-radius: 100px;
+      transition: opacity 0.2s;
+    }
+
+    .nav-cta:hover { opacity: 0.85; }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 6rem 2rem 0;
+      background: var(--bg-hero);
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 30%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 320px;
+      background: radial-gradient(ellipse at center, rgba(227,25,55,0.10) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 10;
+      max-width: 860px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 2rem;
+    }
+
+    .hero-wordmark {
+      font-family: var(--font);
+      font-weight: 800;
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      letter-spacing: 0.4em;
+      color: var(--accent);
+      text-transform: uppercase;
+      text-indent: 0.4em;
+      margin-bottom: 2rem;
+    }
+
+    .hero-title-main {
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.05;
+      display: block;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+    }
+
+    .hero-tagline {
+      font-size: clamp(0.85rem, 1.5vw, 1.05rem);
+      font-weight: 300;
+      color: rgba(255,255,255,0.65);
+      margin: 2rem auto 0;
+      max-width: 760px;
+      line-height: 1.6;
+      letter-spacing: 0.01em;
+      white-space: normal;
+      text-wrap: balance;
+    }
+
+    .hero-chart {
+      margin: 3rem auto 0;
+      max-width: 860px;
+      width: 100%;
+      padding-bottom: 4rem;
+    }
+
+    .hero-chart img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      border-radius: 12px;
+      opacity: 0.95;
+    }
+
+    /* ─── QUOTE STRIP ─── */
+    .quote-strip {
+      position: relative;
+      background: var(--ink);
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    .quote-strip blockquote {
+      font-size: clamp(1rem, 2vw, 1.35rem);
+      font-weight: 300;
+      color: rgba(255,255,255,0.88);
+      max-width: 860px;
+      margin: 0 auto 1rem;
+      line-height: 1.65;
+      letter-spacing: 0.01em;
+    }
+
+    .quote-strip cite {
+      display: block;
+      font-size: 0.7rem;
+      font-style: normal;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-top: 1.4rem;
+    }
+
+    /* ─── SECTIONS ─── */
+    section {
+      position: relative;
+      padding: 5.5rem 2rem;
+    }
+
+    .section-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.9rem;
+      display: block;
+      line-height: 1.05;
+    }
+
+    .section-title {
+      font-size: clamp(1.9rem, 3.8vw, 2.8rem);
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 2px;
+      background: var(--accent);
+      margin-top: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .section-intro {
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--muted);
+      max-width: 720px;
+      line-height: 1.85;
+      margin-bottom: 3rem;
+    }
+
+    /* ─── EXEC SUMMARY ─── */
+    .exec-summary { background: var(--bg); border-top: 1px solid var(--border); }
+
+    .thesis-block {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 2px;
+      padding: 2rem 2.2rem;
+      margin-bottom: 3rem;
+      font-size: 1.02rem;
+      color: var(--ink);
+      line-height: 1.85;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.2rem;
+      margin-bottom: 3rem;
+    }
+
+    .stat-card {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-bottom: 2px solid var(--accent);
+      border-radius: 2px;
+      padding: 1.8rem 1.4rem;
+      text-align: center;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(23,26,32,0.08);
+    }
+
+    .stat-number {
+      font-size: 2.1rem;
+      font-weight: 300;
+      color: var(--ink);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+      display: block;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .priorities-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+
+    .priority-card {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 1.8rem 1.6rem;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .priority-card:hover {
+      border-color: var(--ink);
+      transform: translateY(-3px);
+    }
+
+    .priority-num {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--muted);
+      line-height: 1;
+      margin-bottom: 0.7rem;
+      letter-spacing: -0.02em;
+    }
+
+    .priority-card h3 {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+
+    .priority-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ─── METHODOLOGY ─── */
+    .methodology { background: var(--bg-alt); }
+
+    .body-text p { color: var(--ink); line-height: 1.95; margin-bottom: 1.6rem; font-size: 1.06rem; }
+    .body-text p strong { font-weight: 700; }
+
+    .method-steps {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.2rem;
+      margin: 2rem 0 3rem;
+    }
+
+    .method-step {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 1.6rem 1.6rem;
+    }
+
+    .method-step .step-num {
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+
+    .method-step h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+
+    .method-step p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .tool-stack {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 2px;
+      padding: 1.6rem 1.8rem;
+      margin-top: 2rem;
+    }
+
+    .tool-stack .tool-stack-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    .tool-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tool-pill {
+      font-size: 0.78rem;
+      color: var(--ink);
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.85rem;
+      border-radius: 100px;
+      font-weight: 500;
+    }
+
+    /* ─── FIGURE / CHART PANEL ─── */
+    .chart-panel {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+      margin: 2rem 0;
+    }
+
+    .chart-panel img {
+      width: 100%;
+      display: block;
+    }
+
+    .chart-caption {
+      padding: 1rem 1.2rem;
+      font-size: 0.74rem;
+      color: var(--muted);
+      line-height: 1.55;
+      border-top: 1px solid var(--border);
+    }
+
+    .chart-caption strong { color: var(--ink); font-weight: 600; }
+
+    /* Two-up chart grid */
+    .chart-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin: 2rem 0;
+    }
+
+    .chart-grid-2 .chart-panel { margin: 0; }
+
+    /* ─── FINDINGS ─── */
+    .findings { background: var(--bg); }
+
+    .finding-callout {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 2px;
+      padding: 1.6rem 1.8rem;
+      margin: 2rem 0;
+      font-size: 0.98rem;
+      color: var(--ink);
+      line-height: 1.75;
+    }
+
+    .finding-callout strong { font-weight: 700; }
+
+    /* ─── MODEL COMPARISON TABLE ─── */
+    .model-comparison { background: var(--bg-alt); }
+
+    .model-table-wrap { overflow-x: auto; }
+
+    .model-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin: 2rem 0;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .model-table th {
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: left;
+      padding: 0.9rem 1rem;
+      border-bottom: 2px solid var(--accent);
+      background: var(--bg-alt);
+      white-space: nowrap;
+    }
+
+    .model-table td {
+      padding: 1.1rem 1rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+
+    .model-table tr:last-child td { border-bottom: none; }
+
+    .model-table .model-name {
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .verdict-badge {
+      display: inline-block;
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.22rem 0.7rem;
+      border-radius: 100px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .v-fit  { background: var(--accent); color: #fff; }
+    .v-meh  { background: rgba(23,26,32,0.18); color: var(--ink); }
+    .v-miss { background: rgba(23,26,32,0.45); color: #fff; }
+
+    /* ─── IMPLICATIONS ─── */
+    .implications { background: var(--bg); }
+
+    .implication-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.4rem;
+      margin-top: 2rem;
+    }
+
+    .implication-card {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 2px;
+      padding: 1.8rem 1.6rem;
+    }
+
+    .implication-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.6rem;
+      line-height: 1.3;
+    }
+
+    .implication-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ─── CTA FOOTER ─── */
+    .cta-strip {
+      background: var(--ink);
+      padding: 4.5rem 2rem;
+      text-align: center;
+    }
+
+    .cta-strip h3 {
+      font-size: clamp(1.4rem, 2.6vw, 1.8rem);
+      font-weight: 600;
+      color: #FFFFFF;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      margin-bottom: 0.9rem;
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-strip p {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.55);
+      max-width: 640px;
+      margin: 0 auto 2rem;
+      line-height: 1.7;
+    }
+
+    .cta-strip a {
+      display: inline-block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      background: var(--accent);
+      text-decoration: none;
+      padding: 0.7rem 1.7rem;
+      border-radius: 100px;
+      transition: opacity 0.2s;
+    }
+
+    .cta-strip a:hover { opacity: 0.85; }
+
+    /* ─── FOOTER ─── */
+    /* ─── FOOTER ─── */
+    footer {
+      background: #FFFFFF;
+      border-top: 1px solid #DCE5F0;
+      padding: 56px 5% 24px;
+    }
+
+    .footer-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 220px 1px 1fr;
+      gap: 0 3rem;
+      align-items: start;
+    }
+
+    .footer-brand {}
+
+    .footer-vert-divider {
+      background: #DCE5F0;
+      align-self: stretch;
+    }
+
+    .footer-link-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 0 2rem;
+    }
+
+    .footer-wordmark {
+      font-family: 'Manrope', system-ui, sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      margin-bottom: 0.35rem;
+      display: inline-block;
+      text-decoration: none;
+      background: linear-gradient(90deg, #00dae7 0%, #1c52e8 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .footer-tagline {
+      font-size: 0.72rem;
+      color: #64748B;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.06em;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .footer-social a {
+      color: #64748B;
+      display: inline-flex;
+      transition: color 0.2s;
+    }
+
+    .footer-social a:hover { color: #1769E0; }
+
+    /* Footer brand column: keep every child flush to the same left edge */
+    .footer-brand { text-align: left; }
+    .footer-brand > * { text-indent: 0; margin-left: 0; }
+    .footer-social { justify-content: flex-start; align-items: center; padding-left: 0; }
+
+
+    .footer-social svg { width: 18px; height: 18px; fill: currentColor; display: block; }
+
+    .footer-copy {
+      font-size: 0.68rem;
+      color: #64748B;
+      line-height: 1.7;
+    }
+
+    .footer-col-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #1769E0;
+      margin-bottom: 0.85rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 0.55rem;
+    }
+
+    .footer-col ul a {
+      color: #0B234A;
+      text-decoration: none;
+      font-size: 0.82rem;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul a:hover { color: #1769E0; }
+
+    @media (max-width: 760px) {
+      .footer-inner {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      .footer-vert-divider {
+        height: 1px;
+        align-self: auto;
+        margin: 1.75rem 0;
+      }
+      .footer-link-cols {
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+        gap: 1.5rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .footer-link-cols {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .priorities-list { grid-template-columns: 1fr; }
+      .method-steps { grid-template-columns: 1fr; }
+      .implication-grid { grid-template-columns: 1fr; }
+      .chart-grid-2 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      nav { padding: 0 1.2rem; }
+      .nav-logo { left: 1.2rem; }
+      .nav-links { display: none; }
+      section { padding: 4rem 1.4rem; }
+      .hero { padding: 5rem 1.4rem 0; }
+      .hero-wordmark { letter-spacing: 0.3em; }
+    }
+  
+    /* ï¿½ï¿½ï¿½ MORE DROPDOWN ï¿½ï¿½ï¿½ */
+    .nav-more { position: relative; }
+    .nav-more-btn { cursor: pointer; user-select: none; }
+    .nav-more-btn .nav-more-arrow { font-size: 0.6rem; margin-left: 2px; display: inline-block; transition: transform 0.2s; }
+    .nav-more.open .nav-more-btn .nav-more-arrow { transform: rotate(180deg); }
+    .nav-more-dropdown {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #12141A;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px;
+      padding: 0.4rem 0;
+      min-width: 150px;
+      list-style: none;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+      z-index: 300;
+      margin-top: 2px;
+    }
+    .nav-more-dropdown li { margin: 0; padding: 0; }
+    .nav-more-dropdown a {
+      display: block;
+      padding: 0.55rem 1.2rem;
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: color 0.2s, background 0.15s;
+    }
+    .nav-more-dropdown a:hover {
+      color: #FFFFFF;
+      background: rgba(255,255,255,0.04);
+    }
+    .nav-more.open .nav-more-dropdown { display: block; }
+    /* Mobile: expand inline */
+    @media (max-width: 640px) {
+      .nav-more-dropdown {
+        position: static;
+        transform: none;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        padding: 0 0 0 1rem;
+        min-width: auto;
+        margin-top: 0;
+      }
+      .nav-more-dropdown a {
+        padding: 0.5rem 0;
+        font-size: 0.85rem;
+      }
+    }    .hero-title-main, .section-title, h1, h2, h3, .cta-strip h3 { text-wrap: balance; }
+    .chart-panel img.narrow { max-width: 600px; margin: 0 auto; display: block; }
+    .sim-note { background: var(--accent-dim); border-left: 3px solid var(--accent); padding: 1rem 1.25rem; border-radius: 6px; font-size: 0.95rem; line-height: 1.6; margin: 0 0 1.75rem; }
+    .chart-caption a, .body-text a { color: var(--accent); }
+    .body-text p, .thesis-block, .priority-card p, .method-step p, .implication-card p { text-wrap: pretty; }
+  </style>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/fis-favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../images/fis-favicon-16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="../cookie-banner.js"></script>
+  <link rel="canonical" href="https://www.futureinsites.com/case-studies/lead-scoring-system">
+  <meta property="og:title" content="One Inquiry, One Model: A Lead Scoring System That Learns" />
+  <meta property="og:description" content="A lead scoring system where the inquiry form and the score work as one: persona-specific questions on a shared model, predictions that show their reasoning, and scheduled tuning that improves both. Configured for Benchmark Senior Living with simulated data." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://www.futureinsites.com/case-studies/lead-scoring-system" />
+  <meta property="og:image" content="https://www.futureinsites.com/images/lead-scoring/lead-scorer.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="../index.html" class="nav-logo">FutureInSites</a>
+    <ul class="nav-links">
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#problem">Problem</a></li>
+      <li><a href="#system">System</a></li>
+      <li><a href="#inquiry">Inquiry</a></li>
+      <li><a href="#tuning">Tuning</a></li>
+      <li><a href="#applying">Applying</a></li>
+          <li class="nav-more">
+        <a href="#" class="nav-more-btn">More <span class="nav-more-arrow">&#9662;</span></a>
+        <ul class="nav-more-dropdown">
+          <li><a href="../resources.html">Resources</a></li>
+          <li><a href="../careers.html">Careers</a></li>
+          <li><a href="../blog/index.html">Blog</a></li>
+          <li><a href="../faq.html">FAQ</a></li>
+          <li><a href="../ai-readiness.html">Readiness Questionnaire</a></li>
+          <li><a href="../assessment.html">Opportunity Assessment</a></li>
+        </ul>
+      </li></ul>
+    <a href="index.html" class="nav-cta">All Case Studies →</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" aria-label="Hero">
+    <div class="hero-inner">
+
+      <p class="hero-eyebrow">Sales &amp; Marketing Systems &nbsp;·&nbsp; Prepared by FutureInSites &nbsp;·&nbsp; December 2026</p>
+
+      <div class="hero-wordmark">LEAD SCORING</div>
+
+      <span class="hero-title-main">One Inquiry, One Model</span>
+
+      <p class="hero-tagline">A lead scoring system where the inquiry and the score work as one, show their reasoning, and improve together from closed outcomes. Configured for Benchmark Senior Living with simulated data.</p>
+
+      <div class="hero-chart">
+        <img src="../images/lead-scoring/lead-scorer.png" alt="Lead Scorer demo: five prediction cards with coverage and margin above a prospect inquiry and a CRM lead profile whose fields are tagged form, automatic or manual">
+      </div>
+
+    </div>
+  </section>
+
+  <!-- QUOTE STRIP -->
+  <div class="quote-strip">
+    <blockquote>
+      "Lead scoring that explains itself, improves the questions, and learns from outcomes. The inquiry a buyer fills in and the score a sales team relies on are designed as one system, so every closed deal makes both of them better."
+    </blockquote>
+    <cite>FutureInSites &nbsp;·&nbsp; December 2026</cite>
+  </div>
+
+  <!-- EXEC SUMMARY -->
+  <section class="exec-summary" id="summary">
+    <div class="section-inner">
+      <p class="section-label">Executive Summary</p>
+      <h2 class="section-title">The inquiry and the score, built as one system</h2>
+
+      <div class="sim-note"><strong>About this case study.</strong> The system was designed in a Boston College MBA project that proposed an AI-centered marketing approach for Benchmark Senior Living. The model, the demos and every number shown here use simulated data. No Benchmark customer or business data appears on this page.</div>
+
+      <div class="thesis-block">
+        When an inquiry form and a lead score are built separately, the form collects answers, the CRM scores them, and neither learns from the other. This system connects them. <strong>Every question exists because the model needs it, and every answer maps to a scoring value and a CRM field.</strong><br><br>
+        Different people get questions in their own terms while the model captures the same underlying evidence. Each prediction shows how much is known and how confident it is. A scheduled AI agent compares predictions with closed outcomes, proposes changes to <strong>both the scoring and the questions</strong>, and a person approves each change before it goes live. The sales process stays as it is: the system sits between lead sources and the CRM.
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <span class="stat-number">16</span>
+          <div class="stat-label">Signals from Form,<br>Calls, Web and CRM</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">5</span>
+          <div class="stat-label">Predictions<br>per Lead</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">3</span>
+          <div class="stat-label">Persona<br>Paths</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">1</span>
+          <div class="stat-label">Shared<br>Data Model</div>
+        </div>
+      </div>
+
+      <p class="section-label" style="margin-bottom:1.2rem;">Three Key Ideas</p>
+      <div class="priorities-list">
+        <div class="priority-card">
+          <div class="priority-num">01</div>
+          <h3>The form and the score are one system</h3>
+          <p>Each question feeds a variable, each answer carries points, and each field lands in the CRM. Sales can trace any score back to the answers behind it.</p>
+        </div>
+        <div class="priority-card">
+          <div class="priority-num">02</div>
+          <h3>Personas change the wording, not the data</h3>
+          <p>A prospective resident and an adult child see different answer choices for the same question. Both map to the same model value, so scoring works whichever persona makes first contact.</p>
+        </div>
+        <div class="priority-card">
+          <div class="priority-num">03</div>
+          <h3>Closed outcomes improve both sides</h3>
+          <p>The tuning cycle adjusts points and weights, flags variables that add little and proposes new ones. The same evidence shows which questions earn their place on the inquiry.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="model-comparison" id="problem">
+    <div class="section-inner">
+      <p class="section-label">The Problem</p>
+      <h2 class="section-title">Lead scoring usually forces a trade-off</h2>
+
+      <div class="body-text">
+        <p>A predictive score updates itself but can be hard to explain. HubSpot's documentation says of its own predictive model that it is not possible to break down how each input contributes to a contact's score. A rules-based score is easy to read, but it changes only when someone updates the rules. Salesforce Einstein sits between the two: each score shows the field values with the largest positive and negative effects.</p>
+        <p>In the vendor documentation reviewed, none of these approaches feeds back into the form that captured the lead. Readability alone is not the distinction. The closed loop between inquiry and score is.</p>
+      </div>
+
+      <div class="model-table-wrap">
+        <table class="model-table">
+          <thead>
+            <tr><th>Approach</th><th>Readable by sales</th><th>Stays current</th><th>Improves the inquiry</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="model-name">Predictive, automatic</td><td>Varies by platform</td><td>Yes, retrained by the platform</td><td>Not in the documentation reviewed</td></tr>
+            <tr><td class="model-name">Rules-based, manual</td><td>Yes, every rule is visible</td><td>Only on manual updates</td><td>Not in the documentation reviewed</td></tr>
+            <tr><td class="model-name">This system</td><td>Yes, every variable maps to a question and a CRM field</td><td>Yes, tuned on closed outcomes with human approval</td><td>Yes, proposes rewording, reordering, adding or dropping questions</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="chart-caption">Sources: <a href="https://knowledge.hubspot.com/properties/determine-likelihood-to-close-with-predictive-lead-scoring" target="_blank" rel="noopener">HubSpot predictive lead scoring</a>, <a href="https://knowledge.hubspot.com/scoring/build-lead-scores-with-ai" target="_blank" rel="noopener">HubSpot AI lead scores</a>, <a href="https://help.salesforce.com/s/articleView?id=sf.einstein_sales_els_how_it_works.htm&amp;language=en_US&amp;type=5" target="_blank" rel="noopener">Salesforce Einstein Lead Scoring</a>.</p>
+
+    </div>
+  </section>
+
+  <!-- HOW IT WAS BUILT -->
+  <section class="methodology" id="system">
+    <div class="section-inner">
+      <p class="section-label">How the System Was Built</p>
+      <h2 class="section-title">Six steps from buyer research to a scoring loop</h2>
+
+      <div class="body-text">
+        <p>The model lives in a scoring workbook with tabs for settings, weights and an answer library, and the demos run the same logic in the browser. The steps below apply to any business; the details show how each one was configured for senior living.</p>
+      </div>
+
+      <div class="method-steps">
+        <div class="method-step">
+          <span class="step-num">Step 01</span>
+          <h3>Define who buys and who decides</h3>
+          <p>Senior living inquiries come from three kinds of people: older adults planning their own move, adult children and other family researching for a parent, and care professionals making a referral. Each one needs a different conversation.</p>
+        </div>
+        <div class="method-step">
+          <span class="step-num">Step 02</span>
+          <h3>Choose the signals</h3>
+          <p>Sixteen signals come from the inquiry form, advisor calls, site behavior and the CRM: relationship, trigger, timeline, referral source, entry page, distance, budget, family agreement and care needs among them.</p>
+        </div>
+        <div class="method-step">
+          <span class="step-num">Step 03</span>
+          <h3>Write the answer library</h3>
+          <p>Each answer distributes role points across the persona types, assigns a conversion score and spreads care points across four care levels. Unknown answers fall back to neutral settings.</p>
+        </div>
+        <div class="method-step">
+          <span class="step-num">Step 04</span>
+          <h3>Set weights and thresholds</h3>
+          <p>Every variable carries a weight from 0 to 10 in each prediction, and zero removes it. Thresholds set the Hot and Warm tiers and the coverage and margin a prediction needs before it counts as high certainty.</p>
+        </div>
+        <div class="method-step">
+          <span class="step-num">Step 05</span>
+          <h3>Design the persona paths</h3>
+          <p>The first question asks who is searching, and the answer selects the path. Four strong signals come before contact details, and later questions are chosen to reduce the largest remaining uncertainty.</p>
+        </div>
+        <div class="method-step">
+          <span class="step-num">Step 06</span>
+          <h3>Calibrate, then keep tuning</h3>
+          <p>The first calibration uses historical won and lost leads. After launch, a scheduled AI agent compares predictions with closed outcomes and queues proposed changes for review.</p>
+        </div>
+      </div>
+
+      <div class="tool-stack">
+        <span class="tool-stack-label">Components</span>
+        <div class="tool-pills">
+          <span class="tool-pill">Scoring workbook</span>
+          <span class="tool-pill">Answer library</span>
+          <span class="tool-pill">Persona inquiry flow</span>
+          <span class="tool-pill">Lead Scorer</span>
+          <span class="tool-pill">Model Controls</span>
+          <span class="tool-pill">Scheduled tuning agent</span>
+          <span class="tool-pill">CRM field mapping</span>
+          <span class="tool-pill">JavaScript</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- INQUIRY -->
+  <section class="findings" id="inquiry">
+    <div class="section-inner">
+      <p class="section-label">Part A</p>
+      <h2 class="section-title">One inquiry, written for each buyer</h2>
+
+      <div class="body-text">
+        <p>Each path gathers the same signals but phrases the questions and answers for the person reading them. Asked what is prompting the search, a prospective resident sees choices like "Home upkeep is becoming a burden" and "More connection, activities, or purpose." An adult child sees "A safety or caregiving concern" and "Memory or cognitive changes" near the top of the list. <strong>Each answer maps to the same model value.</strong></p>
+        <p>The framing behind each step shifts as well. The resident path leads with independence, lifestyle, relief from home upkeep, clear costs and proof from peers. The adult child path leads with safety, future care, financial clarity, logistics and evidence the parent keeps control. Because every path feeds the same variables, no visitor has to answer in someone else's terms and the model still gets what it needs.</p>
+      </div>
+
+      <div class="chart-grid-2">
+        <div class="chart-panel">
+          <img src="../images/lead-scoring/inquiry-resident.png" alt="Inquiry demo on the prospective resident path, step 3 of 7: What is prompting the search? Answers lead with connection, activities or purpose and home upkeep">
+          <p class="chart-caption"><strong>Fig. 1:</strong> Prospective resident path. Answers lead with lifestyle and convenience.</p>
+        </div>
+        <div class="chart-panel">
+          <img src="../images/lead-scoring/inquiry-adult-child.png" alt="The same question on the adult child path, with answers led by a safety or caregiving concern and memory or cognitive changes">
+          <p class="chart-caption"><strong>Fig. 2:</strong> Adult child path. The same question, with answers led by safety and memory concerns.</p>
+        </div>
+      </div>
+
+      <div class="body-text">
+        <p>Every answer becomes a timestamped signal on one lead record, and the score recalculates after the web inquiry, the advisor call, the tour and each follow-up email. Topics better handled in conversation, such as who pays, who gives final approval, family agreement, budget, distance and care needs, are added by the advisor on the call.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MODEL -->
+  <section class="model-comparison" id="model">
+    <div class="section-inner">
+      <p class="section-label">Part B</p>
+      <h2 class="section-title">Five predictions, not one score</h2>
+
+      <div class="body-text">
+        <p>The model predicts who is searching, who is driving the decision, who decides, the level of care needed and how likely the lead is to convert. Each prediction normalizes its own weights, so a variable can matter a great deal for one prediction and not at all for another. Move timeline, distance and budget drive conversion; daily living, memory and medical needs drive care level only.</p>
+      </div>
+
+      <div class="chart-panel">
+        <img src="../images/lead-scoring/variable-weights.png" alt="Variable weights table: sixteen variables with weights from 0 to 10 across the Searching, Driving, Deciding, Convert and Care level predictions">
+        <p class="chart-caption"><strong>Fig. 3:</strong> Variable weights. Each column is one prediction; zero removes a variable from it.</p>
+      </div>
+
+      <div class="chart-panel">
+        <img src="../images/lead-scoring/answer-library.png" alt="Answer library table: each answer assigns role points, a conversion score and care-level points, with unknown answers using neutral values">
+        <p class="chart-caption"><strong>Fig. 4:</strong> Answer library. Each answer distributes role points, a conversion score and care points. Persona-specific wording maps back to these rows.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MISSING DATA + SALES VIEW -->
+  <section class="findings" id="sales">
+    <div class="section-inner">
+      <p class="section-label">Part C</p>
+      <h2 class="section-title">Missing data stays neutral, and sales sees why</h2>
+
+      <div class="body-text">
+        <p>A blank answer counts as neutral, never as a bad answer. Coverage measures how much of the weighted evidence is known, and margin measures how far the top answer leads the next one. Below the certainty threshold, a prediction is held back or clearly labeled. A lead nobody has asked about budget is not marked down for it: its score holds steady, its coverage stays low, and both update when the answer arrives. A known mismatch on distance, budget or care still caps the lead at Nurture.</p>
+      </div>
+
+      <div class="chart-panel">
+        <img src="../images/lead-scoring/settings-thresholds.png" alt="Settings and thresholds: unknown neutral conversion score 50, Hot tier minimum 70, Warm tier minimum 50, high certainty coverage 0.75 and margin 20, low certainty coverage below 0.5 and margin below 10">
+        <p class="chart-caption"><strong>Fig. 5:</strong> Settings and thresholds, all visible and editable.</p>
+      </div>
+
+      <div class="body-text">
+        <p>In the Lead Scorer, each prediction appears with its coverage and margin, and every field on the lead record is tagged by source: the form, automatic capture from the website, or manual entry by an advisor. Score, role and care level pass to the CRM with a follow-up priority and response time. Role selects the follow-up journey, and Hot leads, scored 70 or above with high certainty, are called first.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TUNING -->
+  <section class="model-comparison" id="tuning">
+    <div class="section-inner">
+      <p class="section-label">Part D</p>
+      <h2 class="section-title">A scheduled loop that tunes the model and the inquiry</h2>
+
+      <div class="chart-panel">
+        <img class="narrow" src="../images/lead-scoring/tuning-loop.png" alt="Five-step tuning loop around a scheduled AI tuning agent: pull CRM outcomes, split train and test, compare predicted versus actual, tune points and weights, validate then publish">
+        <p class="chart-caption"><strong>Fig. 6:</strong> The tuning cycle, run weekly or monthly for each community.</p>
+      </div>
+
+      <div class="body-text">
+        <p>Each cycle pulls leads that reached a final outcome, won or lost, with the answers and predictions recorded when they were scored. It splits them into a training group and a held-out test group, then compares predicted with actual conversion for every variable. Points and weights move where the two diverge, weak variables are flagged, and new ones are proposed when the CRM data points to a signal the model does not capture.</p>
+        <p>A tuned version goes live only if it beats the current model on the test group and a marketing owner approves it. Every change appears in Model Controls with before and after values, and the team can keep it or roll it back. Each community can carry its own tuned model; one with too few finalized leads keeps the shared model until it has enough history.</p>
+        <p>The same evidence applies to the inquiry. Beyond the Benchmark design, the system can propose clearer wording for a question, a different order when an early question predicts less than a later one, or a replacement for a question that adds little, with the same human approval.</p>
+      </div>
+
+      <div class="body-text">
+        <p><strong>Guardrails.</strong> Care needs set the care level and never lead priority, which keeps the model within fair housing rules. The score guides follow-up only; it never decides admissions, pricing, eligibility or care. Each tuning cycle checks that priority has not drifted toward care needs or protected-class proxies before any change can be approved.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- APPLYING -->
+  <section class="implications" id="applying">
+    <div class="section-inner">
+      <p class="section-label">Applying It</p>
+      <h2 class="section-title">The same system, configured for another business</h2>
+
+      <div class="body-text">
+        <p>Senior living needed resident and family personas, five predictions and a care-level guardrail. Another business keeps the structure and swaps the configuration: its own personas, predictions, answer library and thresholds.</p>
+      </div>
+
+      <div class="implication-grid">
+        <div class="implication-card">
+          <h3>Small business</h3>
+          <p>One inquiry form and a shared inbox are enough to start. The system ranks who to call first, records what is still unknown, and shows which questions on the form are worth keeping.</p>
+        </div>
+        <div class="implication-card">
+          <h3>Enterprise</h3>
+          <p>Several brands, regions and CRM instances can share one transparent model, tuned by persona, brand or location, with every change reviewed before it goes live.</p>
+        </div>
+        <div class="implication-card">
+          <h3>Other industries</h3>
+          <p>Wherever buyers start with an inquiry and more than one person shapes the decision, the predictions change: deal size, decision maker, product line or buying timeline in place of care level.</p>
+        </div>
+      </div>
+
+      <div class="body-text" style="margin-top:2rem;">
+        <p>Read the companion article: <a href="../blog/ai-generated-lead-scoring-model.html">Your Lead Form and Lead Score Should Be One System</a>.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA STRIP -->
+  <div class="cta-strip">
+    <h3>Want your inquiry and lead score to work as one system?</h3>
+    <p>FutureInSites designs lead scoring systems that connect the inquiry, the CRM and ongoing tuning, with settings your team can see and changes your team approves.</p>
+    <a href="../contact.html">Get in touch →</a>
+  </div>
+
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="../index.html" class="footer-wordmark">FutureInSites</a>
+        <div class="footer-tagline">AI for Small Business</div>
+        <div class="footer-social">
+          <a href="https://www.linkedin.com/company/futureinsites/" target="_blank" rel="noopener" aria-label="FutureInSites on LinkedIn" title="Follow FutureInSites on LinkedIn"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg></a>
+          <a href="https://x.com/FutureInSites" target="_blank" rel="noopener" aria-label="FutureInSites on X" title="Follow FutureInSites on X"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          <a href="https://aigriftreport.substack.com/" target="_blank" rel="noopener" aria-label="FutureInSites on Substack" title="Read FutureInSites on Substack"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M2 2h20v3.2H2V2zm0 5.4h20v3.2H2V7.4zM2 12.8h20V22l-10-5.2L2 22v-9.2z"/></svg></a>
+        </div>
+        <p class="footer-copy">&copy; 2026 FutureInSites LLC<br>New York, NY &nbsp;&middot;&nbsp; Boston, MA</p>
+      </div>
+      <div class="footer-vert-divider"></div>
+      <div class="footer-link-cols">
+        <div class="footer-col">
+          <p class="footer-col-label">Business</p>
+          <ul>
+            <li><a href="../approach.html">How We Work</a></li>
+            <li><a href="../solutions.html">Solutions</a></li>
+            <li><a href="../ai-readiness.html">Assessment</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-label">Company</p>
+          <ul>
+            <li><a href="../our-story.html">Our Story</a></li>
+            <li><a href="../blog/index.html">Blog</a></li>
+            <li><a href="https://aigriftreport.substack.com/" target="_blank" rel="noopener">Substack</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-label">Resources</p>
+          <ul>
+            <li><a href="index.html">Case Studies</a></li>
+            <li><a href="../landscape/index.html">AI Landscape</a></li>
+            <li><a href="../landscape/ai-bolt-ons.html">AI Bolt-Ons</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-label">Connect</p>
+          <ul>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../faq.html">FAQ</a></li>
+            <li><a href="../privacy.html">Privacy</a></li>
+            <li><a href="../careers.html">Careers</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../js/chat-widget.js" defer data-api-url="../api/chat" data-greeting="Hi! I’m the FutureInSites assistant. Ask me about our services, approach, research, case studies, or anything else published on the site."></script>
+
+</body>
+</html>
