@@ -1758,24 +1758,26 @@
       .nav-cta { right: 1rem; padding: 0.45rem 0.82rem; font-size: 0.72rem; }
     }
     /* --- Monthly update capture --- */
-    .fis-sub { background:#0B0C10; color:#F8FAFC; padding:2.2rem 1.5rem; border-top:1px solid rgba(255,255,255,.08); }
-    .fis-sub-inner { max-width:1080px; margin:0 auto; display:grid; grid-template-columns:1.1fr .9fr; gap:2rem; align-items:center; }
-    .fis-sub-eyebrow { font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:#2DD4FF; font-weight:700; margin-bottom:.4rem; }
-    .fis-sub h2 { font-family:'Manrope',sans-serif; font-size:1.45rem; line-height:1.25; margin-bottom:.5rem; color:#fff; }
-    .fis-sub p { font-size:.92rem; color:#A9B4C4; max-width:52ch; }
+    .fis-sub { max-width:1080px; margin:1.2rem auto 2.4rem; padding:0 1.5rem; }
+    .fis-sub-inner { display:grid; grid-template-columns:1.05fr .95fr; gap:2rem; align-items:center; padding:1.8rem 2rem; background:#fff; border:1px solid var(--border); border-radius:14px; }
+    .fis-sub-eyebrow { font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:700; margin-bottom:.4rem; }
+    .fis-sub h2 { font-family:'Manrope',sans-serif; font-size:1.45rem; line-height:1.25; margin-bottom:.5rem; color:var(--dark); }
+    .fis-sub p { font-size:.92rem; color:#475569; max-width:52ch; }
     .fis-sub-form { display:flex; flex-direction:column; gap:.6rem; }
     .fis-sub-row { display:flex; gap:.5rem; }
-    .fis-sub-form input[type=email] { flex:1; min-width:0; padding:.7rem .85rem; border-radius:8px; border:1px solid #2A2F3A; background:#12141A; color:#fff; font-size:.95rem; }
+    .fis-sub-form input[type=email] { flex:1; min-width:0; padding:.7rem .85rem; border-radius:8px; border:1px solid #CBD5E1; background:#fff; color:var(--dark); font-size:.95rem; }
     .fis-sub-form input[type=email]:focus { outline:2px solid #2563EB; outline-offset:1px; border-color:#2563EB; }
     .fis-sub-form button { padding:.7rem 1.1rem; border-radius:8px; border:0; background:#2563EB; color:#fff; font-weight:700; font-size:.95rem; cursor:pointer; white-space:nowrap; }
+    .fis-sub-form button:hover { background:#1D4ED8; }
     .fis-sub-form button:disabled { opacity:.7; cursor:default; }
-    .fis-sub-cats { border:0; margin:.15rem 0 0; padding:0; display:flex; flex-wrap:wrap; gap:.35rem .9rem; }
-    .fis-sub-cats legend { font-size:.75rem; color:#8B97A8; padding:0; margin-bottom:.3rem; }
-    .fis-sub-cats label { font-size:.8rem; color:#C7D0DC; display:inline-flex; align-items:center; gap:.35rem; cursor:pointer; }
+    .fis-sub-cats { border:0; margin:.15rem 0 0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:.4rem .9rem; }
+    .fis-sub-cats legend { font-size:.75rem; color:#64748B; padding:0; margin-bottom:.3rem; }
+    .fis-sub-cats label { font-size:.8rem; color:#334155; display:inline-flex; align-items:center; gap:.35rem; cursor:pointer; }
     .fis-sub-cats input { accent-color:#2563EB; }
-    .fis-sub-status { min-height:1.1rem; font-size:.82rem; color:#8B97A8; }
-    .fis-sub-status.is-ok { color:#4ADE80; }
-    .fis-sub-status.is-error { color:#F87171; }
+    .fis-sub-note { font-size:.78rem; color:#64748B; margin:.1rem 0 0; }
+    .fis-sub-status { min-height:1.1rem; font-size:.82rem; color:#64748B; }
+    .fis-sub-status.is-ok { color:#15803D; }
+    .fis-sub-status.is-error { color:#B91C1C; }
     .fis-hp { position:absolute !important; left:-9999px !important; width:1px; height:1px; opacity:0; }
     .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
 
@@ -1792,8 +1794,9 @@
     .fis-exit .fis-sub-status { color:#64748B; }
     body.fis-modal-open { overflow:hidden; }
     @media (max-width:820px) {
-      .fis-sub-inner { grid-template-columns:1fr; gap:1.2rem; }
+      .fis-sub-inner { grid-template-columns:1fr; gap:1.2rem; padding:1.25rem; }
       .fis-sub-row { flex-direction:column; }
+      .fis-sub-cats { grid-template-columns:1fr; }
       .fis-sub-form button { width:100%; }
     }
 
@@ -1869,34 +1872,6 @@
       <p>A categorized reference of AI companies, from frontier model labs to applied AI software. Built for executives evaluating where to invest, partner, or build.</p>
     </div>
   </div>
-
-  <!-- MONTHLY UPDATE -->
-  <section class="fis-sub" id="subscribe" aria-labelledby="fis-sub-title">
-    <div class="fis-sub-inner">
-      <div class="fis-sub-copy">
-        <p class="fis-sub-eyebrow">Monthly update</p>
-        <h2 id="fis-sub-title">One email a month. What changed in the landscape.</h2>
-        <p>The same notes we post to LinkedIn and Facebook, plus what we added, removed, or re-categorized. No marketing, no list sharing, unsubscribe anytime.</p>
-      </div>
-      <form class="fis-sub-form" id="fis-sub-form" novalidate>
-        <label class="sr-only" for="fis-sub-email">Email address</label>
-        <div class="fis-sub-row">
-          <input id="fis-sub-email" name="email" type="email" required autocomplete="email" placeholder="you@company.com">
-          <button type="submit">Notify me</button>
-        </div>
-        <fieldset class="fis-sub-cats">
-          <legend>Optional: what do you care about?</legend>
-          <label><input type="checkbox" name="category" value="models"> Models and labs</label>
-          <label><input type="checkbox" name="category" value="agents"> Agents and automation</label>
-          <label><input type="checkbox" name="category" value="infrastructure"> Infrastructure</label>
-          <label><input type="checkbox" name="category" value="applications"> Business apps</label>
-          <label><input type="checkbox" name="category" value="governance"> Governance</label>
-        </fieldset>
-        <input class="fis-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <p class="fis-sub-status" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-  </section>
 
   <!-- INTRO STRIP -->
   <div class="intro-strip">
@@ -2058,12 +2033,40 @@
       <ul>
         <li>December edition is live: 316 vendors across 14 categories.</li>
         <li>AI Bolt-Ons added as a companion reference for tools that attach to platforms you already run.</li>
-        <li>Same summary goes out by email each month, and is posted to LinkedIn and Facebook.</li>
+        <li>Subscribers get the new edition first, with the updated landscape image and an outline of the additions and changes. Subscribe below.</li>
       </ul>
       <p class="fis-wn-archive">Previous months: <a href="../archive/landscape/2026-11/ai-vendor-landscape.html">November 2026</a> &middot; <a href="../archive/landscape/2026-10/ai-vendor-landscape.html">October 2026</a> &middot; <a href="../archive/landscape/2026-09/ai-vendor-landscape.html">September 2026</a></p>
     </div>
   </section>
 
+  <!-- MONTHLY UPDATE -->
+  <section class="fis-sub" id="subscribe" aria-labelledby="fis-sub-title">
+    <div class="fis-sub-inner">
+      <div class="fis-sub-copy">
+        <p class="fis-sub-eyebrow">Monthly email</p>
+        <h2 id="fis-sub-title">The monthly AI landscape update</h2>
+        <p>Be the first to know each month when the new landscape is posted. The email includes the updated landscape image and an outline of the additions and changes across the AI landscape, plus the newest AI tools, technology, solutions, and businesses worth a closer look.</p>
+      </div>
+      <form class="fis-sub-form" id="fis-sub-form" novalidate>
+        <label class="sr-only" for="fis-sub-email">Email address</label>
+        <div class="fis-sub-row">
+          <input id="fis-sub-email" name="email" type="email" required autocomplete="email" placeholder="you@company.com">
+          <button type="submit">Get the monthly update</button>
+        </div>
+        <fieldset class="fis-sub-cats">
+          <legend>Optional: which parts do you follow?</legend>
+          <label><input type="checkbox" name="category" value="models"> Models and labs</label>
+          <label><input type="checkbox" name="category" value="agents"> Agents and automation</label>
+          <label><input type="checkbox" name="category" value="infrastructure"> Infrastructure</label>
+          <label><input type="checkbox" name="category" value="applications"> Business apps</label>
+          <label><input type="checkbox" name="category" value="governance"> Governance</label>
+        </fieldset>
+        <input class="fis-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="fis-sub-note">One email at the start of each month. Unsubscribe anytime.</p>
+        <p class="fis-sub-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
   <section class="category" id="frontier">
       <div class="category-header">
         <span class="category-label">01</span>
@@ -4772,14 +4775,14 @@
   <div class="fis-exit" id="fis-exit" hidden role="dialog" aria-modal="true" aria-labelledby="fis-exit-title">
     <div class="fis-exit-card">
       <button class="fis-exit-close" type="button" data-close-exit aria-label="Close">&times;</button>
-      <p class="fis-sub-eyebrow">Before you go</p>
-      <h2 id="fis-exit-title">Get the landscape update once a month</h2>
-      <p>One email, tied to the monthly refresh. New vendors, removals, and what changed. No marketing, address never shared.</p>
+      <p class="fis-sub-eyebrow">Monthly email</p>
+      <h2 id="fis-exit-title">The monthly AI landscape update</h2>
+      <p>Be the first to know each month when the new landscape is posted. You will get the updated image and an outline of the additions and changes across the AI landscape.</p>
       <form class="fis-sub-form" id="fis-exit-form" novalidate>
         <label class="sr-only" for="fis-exit-email">Email address</label>
         <div class="fis-sub-row">
           <input id="fis-exit-email" name="email" type="email" required autocomplete="email" placeholder="you@company.com">
-          <button type="submit">Notify me</button>
+          <button type="submit">Get the monthly update</button>
         </div>
         <input class="fis-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="fis-sub-status" role="status" aria-live="polite"></p>

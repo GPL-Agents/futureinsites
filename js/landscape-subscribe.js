@@ -1,5 +1,5 @@
 // /landscape subscription capture: inline form + exit-intent modal.
-// One email per month. No marketing, address never shared.
+// A monthly email about new AI tools, technology, and market changes.
 (function () {
   var STORAGE_KEY = 'fis-landscape-exit-v1';
   var SEEN_KEY = 'fis-landscape-subscribed-v1';
@@ -41,18 +41,18 @@
       }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j.ok, error: j.error }; }); })
         .then(function (res) {
           if (res.ok) {
-            if (status) { status.textContent = 'You are on the list. One email a month, nothing else.'; status.className = 'fis-sub-status is-ok'; }
+            if (status) { status.textContent = 'You are on the list. You will get the next landscape as soon as it is posted.'; status.className = 'fis-sub-status is-ok'; }
             try { localStorage.setItem(SEEN_KEY, '1'); } catch (e) {}
             track('sign_up', { method: 'landscape_monthly', form_source: source });
             form.reset();
-            if (button) { button.textContent = 'Subscribed'; setTimeout(function () { button.disabled = false; button.textContent = 'Notify me'; }, 4000); }
+            if (button) { button.textContent = 'Subscribed'; setTimeout(function () { button.disabled = false; button.textContent = 'Get the monthly update'; }, 4000); }
           } else {
             if (status) { status.textContent = res.error || 'Could not save that. Try again, or email strategy@futureinsites.com.'; status.className = 'fis-sub-status is-error'; }
-            if (button) { button.disabled = false; button.textContent = 'Notify me'; }
+            if (button) { button.disabled = false; button.textContent = 'Get the monthly update'; }
           }
         }).catch(function () {
           if (status) { status.textContent = 'Network error. Try again in a moment.'; status.className = 'fis-sub-status is-error'; }
-          if (button) { button.disabled = false; button.textContent = 'Notify me'; }
+          if (button) { button.disabled = false; button.textContent = 'Get the monthly update'; }
         });
     });
   }
