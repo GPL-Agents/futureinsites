@@ -495,8 +495,12 @@
     .cs-card.leadscore:hover { border-color: rgba(0,118,114,0.55); transform: translateY(-2px); }
     .cs-card.leadscore .cs-tag { color: #4FC3BE; background: rgba(0,118,114,0.18); border-color: rgba(0,118,114,0.42); }
     .cs-card.leadscore .cs-card-visual { background: #0B2233; }
-    .cs-leadscore-wordmark { font-family: 'Inter', system-ui, -apple-system, sans-serif; font-weight: 800; letter-spacing: 0.3em; font-size: 1.2rem; color: #4FC3BE; text-transform: uppercase; text-indent: 0.3em; line-height: 1.3; text-align: center; }
+    .cs-leadscore-wordmark { font-family: 'Inter', system-ui, -apple-system, sans-serif; font-weight: 800; letter-spacing: 0.3em; font-size: 1.6rem; color: #4FC3BE; text-transform: uppercase; text-indent: 0.3em; line-height: 1.3; text-align: center; }
 
+    .cs-card.leadscore .cs-img-stack img.cs-shot { height: 150px; object-position: center top; }
+    .cs-card.leadscore .cs-card-visual { justify-content: flex-start; padding-top: 2.6rem; }
+    .cs-leadscore-logo { background: #FFFFFF; border-radius: 8px; padding: 0.7rem 1.1rem; width: 100%; }
+    .cs-leadscore-logo img { display: block; width: 100%; height: auto; }
     /* Tesla wordmark */
     .cs-tesla-wordmark {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -693,51 +697,6 @@
   <!-- CASE STUDIES LIST -->
   <div class="cs-list">
 
-    <!-- Lead Scoring System Case Study -->
-    <div class="cs-card leadscore">
-      <div class="cs-card-content">
-        <span class="cs-tag">Sales &amp; Marketing Systems</span>
-        <div class="cs-client">Benchmark Senior Living (simulated data) &nbsp;·&nbsp; Lead Scoring / CRM</div>
-        <h2>One inquiry, one model, five predictions.</h2>
-        <p>A lead scoring system where the inquiry form and the score work as one. Persona-specific questions feed a shared model, every prediction shows its reasoning, and a scheduled AI agent proposes changes to both the scoring and the questions for human approval.</p>
-
-        <div class="cs-metrics-mini">
-          <div class="cs-metric-mini">
-            <span class="val">16</span>
-            <span class="lbl">Signals Scored</span>
-          </div>
-          <div class="cs-metric-mini">
-            <span class="val">5</span>
-            <span class="lbl">Predictions per Lead</span>
-          </div>
-          <div class="cs-metric-mini">
-            <span class="val">3</span>
-            <span class="lbl">Persona Paths</span>
-          </div>
-          <div class="cs-metric-mini">
-            <span class="val">1</span>
-            <span class="lbl">Shared Data Model</span>
-          </div>
-        </div>
-
-        <div class="cs-pills">
-          <span class="cs-pill">Lead Scoring</span>
-          <span class="cs-pill">Persona Inquiry Design</span>
-          <span class="cs-pill">CRM Integration</span>
-          <span class="cs-pill">Scheduled Model Tuning</span>
-          <span class="cs-pill">Human Approval</span>
-        </div>
-
-        <a href="lead-scoring-system.html" class="cs-cta">Read Full Case Study →</a>
-      </div>
-
-      <div class="cs-card-visual">
-        <div class="cs-leadscore-wordmark">Lead<br>Scoring</div>
-        <div class="cs-visual-label">Sales &amp; Marketing Systems · December 2026<br>Inquiry, CRM and Tuning</div>
-      </div>
-    </div>
-
-
     <!-- Practice section label: Enterprise AI Strategy -->
     <div class="cs-practice-label">
       <span class="practice-name">Enterprise AI Strategy</span>
@@ -792,6 +751,60 @@
           <img src="../images/lululemon-1-1653574674022.webp" alt="lululemon" />
           <img src="../images/Lululemon-p-1080.jpg" alt="lululemon" />
           <img src="../images/maxresdefault.jpg" alt="lululemon" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Practice section label: Sales & Customer Experience -->
+    <div class="cs-practice-label" style="margin-top:3.5rem;">
+      <span class="practice-name">Sales &amp; Customer Experience</span>
+      <span class="practice-desc">Inquiry design, lead scoring and CRM systems that connect the customer experience to the sales process</span>
+    </div>
+
+    <!-- Lead Scoring System Case Study -->
+    <div class="cs-card leadscore">
+      <div class="cs-card-content">
+        <span class="cs-tag">Lead Scoring System</span>
+        <div class="cs-client">Benchmark Senior Living &nbsp;·&nbsp; Simulated Data</div>
+        <h2>One inquiry, one model, five predictions.</h2>
+        <p>A lead scoring system where the inquiry form and the score work as one. Persona-specific questions feed a shared model, every prediction shows its reasoning, and a scheduled AI agent proposes changes to both the scoring and the questions for human approval.</p>
+
+        <div class="cs-metrics-mini">
+          <div class="cs-metric-mini">
+            <span class="val">16</span>
+            <span class="lbl">Signals Scored</span>
+          </div>
+          <div class="cs-metric-mini">
+            <span class="val">5</span>
+            <span class="lbl">Predictions per Lead</span>
+          </div>
+          <div class="cs-metric-mini">
+            <span class="val">3</span>
+            <span class="lbl">Persona Paths</span>
+          </div>
+          <div class="cs-metric-mini">
+            <span class="val">1</span>
+            <span class="lbl">Shared Data Model</span>
+          </div>
+        </div>
+
+        <div class="cs-pills">
+          <span class="cs-pill">Lead Scoring</span>
+          <span class="cs-pill">Persona Inquiry Design</span>
+          <span class="cs-pill">CRM Integration</span>
+          <span class="cs-pill">Scheduled Model Tuning</span>
+          <span class="cs-pill">Human Approval</span>
+        </div>
+
+        <a href="lead-scoring-system.html" class="cs-cta">Read Full Case Study →</a>
+      </div>
+
+      <div class="cs-card-visual">
+        <div class="cs-leadscore-logo"><img src="../images/lead-scoring/benchmark-logo.png" alt="Benchmark Senior Living"></div>
+        <div class="cs-visual-label">Lead Scoring · December 2026<br>Sales &amp; Customer Experience</div>
+        <div class="cs-img-stack">
+          <img src="../images/lead-scoring/benchmark-billboard.png" alt="Benchmark Senior Living billboard: Every smile has a story behind it" loading="lazy" />
+          <img class="cs-shot" src="../images/lead-scoring/lead-scorer.png" alt="Lead Scorer demo showing five predictions with coverage and margin" loading="lazy" />
         </div>
       </div>
     </div>
