@@ -273,11 +273,15 @@
     }
     .vendor-search input {
       width: 100%;
-      padding: 0.85rem 1.2rem 0.85rem 2.8rem;
+      padding: 0.85rem 1.2rem 0.85rem 3.2rem;
       font-size: 1rem;
       border: 2px solid var(--cyan);
       border-radius: 100px;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232DD4FF' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'/><path d='m21 21-4.3-4.3'/></svg>");
+      background-repeat: no-repeat;
+      background-position: 1.15rem center;
+      background-size: 18px 18px;
       color: var(--dark);
       font-family: inherit;
       box-shadow: 0 0 0 4px rgba(45,212,255,0.12);
@@ -287,19 +291,6 @@
       outline: none;
       border-color: var(--accent);
       box-shadow: 0 0 0 4px rgba(37,99,235,0.18);
-    }
-    .vendor-search::before {
-      content: '';
-      position: absolute;
-      left: 3rem;
-      top: 50%;
-      width: 18px;
-      height: 18px;
-      transform: translateY(-50%);
-      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232DD4FF' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'/><path d='m21 21-4.3-4.3'/></svg>");
-      background-repeat: no-repeat;
-      background-size: contain;
-      pointer-events: none;
     }
     .vendor-search-empty {
       max-width: 720px;
@@ -686,6 +677,8 @@
       nav { padding: 0 1.5rem; }
       .nav-links { display: none; }
       .vendor-grid { grid-template-columns: 1fr; }
+      .vendor-search { flex-direction: column; }
+      .vendor-search select, .vendor-search input { width: 100%; }
       .intro-stat { border-right: none; padding: 0.4rem 0; }
       .cat-nav { padding: 0.6rem 1rem; }
     }
@@ -1781,6 +1774,30 @@
     .fis-hp { position:absolute !important; left:-9999px !important; width:1px; height:1px; opacity:0; }
     .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
 
+    /* Notes link and reading modal */
+    .arch-notes-link { background:none; border:0; padding:0; font:inherit; font-size:.78rem; font-weight:600; color:var(--cyan); cursor:pointer; text-decoration:underline; text-underline-offset:3px; }
+    .arch-notes-link:hover { color:#FFFFFF; }
+    .fis-wn-link { background:none; border:0; padding:0; font:inherit; font-size:.9rem; font-weight:700; color:var(--accent); cursor:pointer; text-decoration:underline; text-underline-offset:3px; }
+    .fis-wn-link:hover { color:#1D4ED8; }
+    .fis-notes { position:fixed; inset:0; z-index:2100; background:rgba(6,8,12,.74); display:flex; align-items:center; justify-content:center; padding:1.2rem; }
+    .fis-notes[hidden] { display:none; }
+    .fis-notes-card { position:relative; width:100%; max-width:680px; max-height:calc(100vh - 3rem); overflow-y:auto; background:#FFFFFF; color:var(--dark); border-radius:14px; padding:2rem 2.2rem 1.8rem; box-shadow:0 30px 80px rgba(0,0,0,.4); }
+    .fis-notes-close { position:absolute; top:.7rem; right:.7rem; width:36px; height:36px; display:flex; align-items:center; justify-content:center; background:#F1F5F9; color:#475569; border:0; border-radius:50%; font-size:1.2rem; line-height:1; cursor:pointer; }
+    .fis-notes-close:hover { background:#E2E8F0; color:var(--dark); }
+    .fis-notes-eyebrow { font-size:.72rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:.5rem; }
+    .fis-notes-card h2 { font-family:'Manrope',sans-serif; font-size:1.5rem; line-height:1.25; margin:0 0 .8rem; color:var(--dark); }
+    .fis-notes-card p { font-size:.95rem; line-height:1.65; color:#334155; margin:0 0 .9rem; }
+    .fis-notes-card ul { margin:0 0 1rem 1.2rem; }
+    .fis-notes-card li { font-size:.95rem; line-height:1.65; color:#334155; margin-bottom:.8rem; }
+    .fis-notes-card strong { color:var(--dark); }
+    .fis-notes-cta { margin-top:1.2rem; padding-top:1rem; border-top:1px solid var(--border); }
+    .fis-notes-cta a { font-weight:700; color:var(--accent); text-decoration:none; }
+    .fis-notes-cta a:hover { text-decoration:underline; }
+    @media (max-width:560px) {
+      .fis-notes-card { padding:1.5rem 1.25rem 1.4rem; }
+      .fis-notes-card h2 { font-size:1.3rem; }
+    }
+
     /* Exit-intent modal */
     .fis-exit { position:fixed; inset:0; z-index:900; background:rgba(6,8,12,.72); display:flex; align-items:center; justify-content:center; padding:1.2rem; }
     .fis-exit[hidden] { display:none; }
@@ -1898,6 +1915,7 @@
         <span class="arch-label">Current Edition</span>
         <span class="arch-version"><a href="../archive/landscape/2026-12/ai-vendor-landscape.html" class="arch-version-link">December 2026</a></span>
       </div>
+      <button type="button" class="arch-notes-link" data-open-notes>What's new in December</button>
       <details class="arch-past-dd">
         <summary class="arch-past-summary">Past editions (5)</summary>
         <div class="arch-dd-menu"><a href="../archive/landscape/2026-11/ai-vendor-landscape.html">November 2026</a>
@@ -2009,7 +2027,7 @@
 
     <!-- VENDOR SEARCH -->
     <div class="vendor-search" style="margin-bottom:2.2rem; max-width:920px; display:flex; gap:0.7rem; align-items:center;">
-        <select id="category-filter" aria-label="Filter by category" style="flex:0 0 auto; min-width:190px; padding:0.78rem 1rem; font-size:0.95rem; border:2px solid var(--cyan); border-radius:100px; background:var(--bg); color:var(--dark); font-family:inherit;">
+        <select id="category-filter" aria-label="Filter by category" style="flex:0 0 auto; width:240px; padding:0.85rem 1rem; font-size:1rem; border:2px solid var(--cyan); border-radius:100px; background:var(--bg); color:var(--dark); font-family:inherit;">
         <option value="">All categories</option>
         <option value="#frontier">Frontier Models</option>
         <option value="#open-source">Open-Source &amp; Specialists</option>
@@ -2059,11 +2077,9 @@
         <h2 id="fis-wn-title">What's new this month</h2>
         <span class="fis-wn-date"><time datetime="2026-12">December 2026</time></span>
       </div>
-      <ul>
-        <li>December edition is live: 316 vendors across 14 categories.</li>
-        <li>AI Bolt-Ons added as a companion reference for tools that attach to platforms you already run.</li>
-        <li>Subscribers get the new edition first, with the updated landscape image and an outline of the additions and changes.</li>
-      </ul>
+      <p class="fis-wn-lede">December 2026 edition of the AI Vendor Landscape is live: <strong>316 vendors across 14 categories</strong>, with 11 new entries this month.</p>
+      <p>Agents are turning into teams, agent cost control became a category, and sales is where agents landed first. The full notes also cover new media models and the 57 AI Bolt-Ons.</p>
+      <p><button type="button" class="fis-wn-link" data-open-notes>Read the December notes</button></p>
       <p class="fis-wn-archive">Previous months: <a href="../archive/landscape/2026-11/ai-vendor-landscape.html">November 2026</a> &middot; <a href="../archive/landscape/2026-10/ai-vendor-landscape.html">October 2026</a> &middot; <a href="../archive/landscape/2026-09/ai-vendor-landscape.html">September 2026</a></p>
     </div>
   </section>
@@ -4772,6 +4788,25 @@
 </script>
 
 
+  <!-- DECEMBER NOTES -->
+  <div class="fis-notes" id="fis-notes" hidden role="dialog" aria-modal="true" aria-labelledby="fis-notes-title">
+    <div class="fis-notes-card" role="document">
+      <button type="button" class="fis-notes-close" data-close-notes aria-label="Close December notes">&times;</button>
+      <p class="fis-notes-eyebrow">December 2026</p>
+      <h2 id="fis-notes-title">What changed in the AI landscape</h2>
+      <p>December 2026 edition of the AI Vendor Landscape is live: <strong>316 vendors across 14 categories</strong>, with 11 new entries this month.</p>
+      <p><strong>Three things stand out.</strong></p>
+      <ul>
+        <li><strong>Agents are turning into teams.</strong> MyClaw runs always-on teammates with their own roles, tools and model choices. Reinventing.AI published eight open-source "AI employee" packages covering 59 scheduled business routines. Plurai adds a self-improvement layer that maps an agent, then stresses it against the tools it calls.</li>
+        <li><strong>Agent cost control became a category.</strong> Naviga caps spend, attributes it per task and routes requests, which matters as soon as an assistant can loop on its own.</li>
+        <li><strong>Sales is where agents landed first.</strong> Alsona hunts buying signals, Tobira turns a website into a selling agent, Maven AGI brings multi-step reasoning to enterprise service.</li>
+      </ul>
+      <p><strong>On the media side,</strong> Viddo fronts 76 video, image and audio models, Motionflare turns a URL into a brand film, and Wanaka Studio turns an idea into a playable 3D world.</p>
+      <p>The AI Bolt-Ons list is at 57, with Product Hunt's MCP server and Viddo added.</p>
+      <p class="fis-notes-cta"><a href="#subscribe">Get the monthly update by email</a></p>
+    </div>
+  </div>
+
   <!-- EXIT-INTENT -->
   <div class="fis-exit" id="fis-exit" hidden role="dialog" aria-modal="true" aria-labelledby="fis-exit-title">
     <div class="fis-exit-card">
@@ -4790,6 +4825,36 @@
       </form>
     </div>
   </div>
+  <script>
+  (function () {
+    var modal = document.getElementById('fis-notes');
+    if (!modal) return;
+    var lastFocus = null;
+    function open() {
+      lastFocus = document.activeElement;
+      modal.hidden = false;
+      document.body.classList.add('fis-modal-open');
+      var close = modal.querySelector('.fis-notes-close');
+      if (close) close.focus();
+    }
+    function close() {
+      modal.hidden = true;
+      document.body.classList.remove('fis-modal-open');
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    document.querySelectorAll('[data-open-notes]').forEach(function (el) {
+      el.addEventListener('click', function (e) { e.preventDefault(); open(); });
+    });
+    modal.querySelectorAll('[data-close-notes]').forEach(function (el) {
+      el.addEventListener('click', close);
+    });
+    modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) close(); });
+    modal.querySelectorAll('a[href="#subscribe"]').forEach(function (el) {
+      el.addEventListener('click', function () { close(); });
+    });
+  })();
+  </script>
   <script src="../js/landscape-subscribe.js" defer></script>
 </body>
 </html>
