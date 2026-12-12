@@ -372,6 +372,7 @@
       .nav-links.open .nav-search { display: none; }
     }
 
+  
     /* All Case Studies link */
     .nav-cta {
       position: absolute;
@@ -379,7 +380,7 @@
       font-size: 0.72rem;
       font-weight: 600;
       color: #FFFFFF;
-      background: var(--lulu);
+      background: #140F0F;
       text-decoration: none;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -388,7 +389,8 @@
       transition: opacity 0.2s;
     }
     .nav-cta:hover { opacity: 0.8; }
-    @media (max-width: 1280px) { .nav-cta { display: none; } }
+    .nav-links .nav-search { position: relative; right: auto; }
+    @media (max-width: 1360px) { .nav-cta { display: none; } }
   </style>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
