@@ -20,6 +20,7 @@ const EXCLUDE = new Set([
   // Case studies keep their own footers
   'case-studies/lululemon.html', 'case-studies/tesla.html', 'case-studies/oracle.html',
   'case-studies/alphabet.html', 'case-studies/bibliography.html',
+  'case-studies/lululemon/detail.html', 'case-studies/lululemon/sources.html',
   // Unlisted personal pages ("Shared by direct link only")
   'greg.html', 'hire-greg.html',
 ]);

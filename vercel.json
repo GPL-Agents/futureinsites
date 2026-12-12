@@ -252,22 +252,42 @@
     },
     {
       "source": "/detail",
-      "destination": "/case-studies/detail",
+      "destination": "/case-studies/lululemon/detail",
       "permanent": true
     },
     {
       "source": "/detail.html",
-      "destination": "/case-studies/detail",
+      "destination": "/case-studies/lululemon/detail",
       "permanent": true
     },
     {
       "source": "/bibliography",
-      "destination": "/case-studies/bibliography",
+      "destination": "/case-studies/lululemon/sources",
       "permanent": true
     },
     {
       "source": "/bibliography.html",
-      "destination": "/case-studies/bibliography",
+      "destination": "/case-studies/lululemon/sources",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/detail",
+      "destination": "/case-studies/lululemon/detail",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/detail.html",
+      "destination": "/case-studies/lululemon/detail",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/bibliography",
+      "destination": "/case-studies/lululemon/sources",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/bibliography.html",
+      "destination": "/case-studies/lululemon/sources",
       "permanent": true
     },
     {
