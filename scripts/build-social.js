@@ -51,7 +51,7 @@ async function makeDefault() {
     <rect width="1200" height="630" fill="url(#g)"/>
     <circle cx="1050" cy="90" r="180" fill="#2563EB" opacity="0.18"/>
     <text x="80" y="300" font-family="Manrope,Inter,Arial,sans-serif" font-size="64" font-weight="800" fill="#FFFFFF">FutureInSites</text>
-    <text x="80" y="360" font-family="Inter,Arial,sans-serif" font-size="30" fill="#94A3B8">AI for Small Business</text>
+    <text x="80" y="360" font-family="Inter,Arial,sans-serif" font-size="30" fill="#94A3B8">AI Strategy & Engineering</text>
     <rect x="80" y="420" width="120" height="6" fill="#2DD4FF"/>
   </svg>`;
   await sharp(Buffer.from(svg)).jpeg({ quality: 88 }).toFile(out);

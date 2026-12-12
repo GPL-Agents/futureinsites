@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200" role="img" aria-labelledby="title desc">
   <title id="title">FutureInSites</title>
-  <desc id="desc">FutureInSites, AI for Small Business</desc>
+  <desc id="desc">FutureInSites, AI Strategy &amp; Engineering</desc>
   <defs>
     <linearGradient id="brandGradient" x1="190" y1="180" x2="1010" y2="1020" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#2DD4FF"/>
@@ -26,5 +26,5 @@
     <circle cx="26" cy="74" r="4.5" fill="url(#brandGradient)"/>
   </g>
   <text x="600" y="650" text-anchor="middle" fill="url(#brandGradient)" font-family="Manrope, Arial, sans-serif" font-size="112" font-weight="800" letter-spacing="-3">FutureInSites</text>
-  <text x="600" y="750" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="43" font-weight="500" letter-spacing="4">AI FOR SMALL BUSINESS</text>
+  <text x="600" y="750" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="43" font-weight="500" letter-spacing="4">AI STRATEGY &amp; ENGINEERING</text>
 </svg>
