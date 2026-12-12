@@ -30,7 +30,7 @@ footer {
   color: transparent;
   -webkit-text-fill-color: transparent;
 }
-.footer-tagline { font-size: 0.72rem; color: #64748B; margin-bottom: 1.5rem; letter-spacing: 0.06em; }
+.footer-tagline { font-size: 0.68rem; color: #64748B; margin-bottom: 1.5rem; letter-spacing: 0.04em; }
 .footer-social { display: flex; gap: 1rem; margin-bottom: 1.75rem; }
 .footer-social a { color: #64748B; display: inline-flex; transition: color 0.2s; }
 .footer-social a:hover { color: #1769E0; }
